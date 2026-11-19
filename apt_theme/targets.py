@@ -8,6 +8,9 @@ DEFAULTS = {"windows_terminal": 20, "siyuan": 64, "typora": 40, "powerpoint": 24
             "svg": 40, "syntax_highlighting": 32, "data_visualization": 48, "website": 112, "kmindz": 40, "markdown": 40, "codemirror5": 40, "codemirror6": 40}
 ANSI = ("black", "red", "green", "yellow", "blue", "magenta", "cyan", "white")
 SYNTAX = ("keyword", "string", "number", "function", "type", "operator", "constant", "comment")
+TEXT_LIGHTNESS_DELTA = .385
+HOVER_LIGHTNESS_THRESHOLD = .85
+HOVER_CHROMA_SCALE = .70
 
 
 def slug(name):
@@ -20,12 +23,19 @@ def adapt(colors, roles, target, budget):
     def add(name, role, purpose, lightness=None, chroma=1, minimum=None, bg="background"):
         source = colors[roles[role]]
         c = dict(source) if lightness is None and chroma == 1 else derive(source, lightness, chroma)
+        delta = 0.0
         if minimum:
             check_bg = tokens.get(bg, background)
             if target not in ("windows_terminal", "alacritty") and bg == "background":
                 surfaces = [tokens[k] for k in ("background", "panel", "elevated") if k in tokens]
                 check_bg = max(surfaces or [background], key=lambda item: item["oklch"][0])
-            c = readable(c, check_bg, minimum)
+            if minimum >= 4.5 and "elevated" in tokens:
+                delta = TEXT_LIGHTNESS_DELTA
+            c = readable(c, check_bg, minimum, min_lightness_delta=delta)
+        if name.endswith("_hover") and c["oklch"][0] > HOVER_LIGHTNESS_THRESHOLD:
+            c = derive(source, c["oklch"][0], chroma * HOVER_CHROMA_SCALE)
+            if minimum:
+                c = readable(c, check_bg, minimum, min_lightness_delta=delta)
         c["origin"] = {"source": roles[role], "purpose": purpose,
                        "requested_oklch": c.get("requested_oklch", source["oklch"]),
                        "gamut_mapped": c.get("gamut_mapped", False),

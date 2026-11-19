@@ -3421,3 +3421,7 @@ dist/
 !/evidence/theme-refinement-2026-11-02/browser/
 /evidence/theme-refinement-2026-11-02/browser/*
 !/evidence/theme-refinement-2026-11-02/browser/browser.json
+
+# Reusable, importable SiYuan visual fixture and its diagnostic attachments.
+!/docs/examples/siyuan-visual-test/
+/docs/examples/siyuan-visual-test/*.zip

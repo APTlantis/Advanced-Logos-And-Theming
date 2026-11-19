@@ -376,6 +376,10 @@ path = "docs/SIYUAN-STYLING.md"
 reason = "2026-11-02 component refinement, token budgets and native acceptance limits"
 
 [[secondary]]
+path = "docs/examples/siyuan-visual-test/SiYuan-Visual-Test.md"
+reason = "Importable single-page content fixture, native setup, 13 content checks, 25 UI checks and exact-identity comparison log"
+
+[[secondary]]
 path = "tools/check_theme_refinement.cjs"
 reason = "Offline browser behavior and installed KMind theme validator regression"
 

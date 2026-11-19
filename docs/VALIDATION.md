@@ -1,5 +1,16 @@
 # Current validation and evidence limits
 
+2026-11-08 semantic token constraints: 44 focused pipeline, converter, SiYuan,
+Typora, website, KMind and browser-theme tests passed outside the managed
+sandbox. The first sandbox run encountered the PowerPoint repair hard-link
+`WinError 5`; the outside-sandbox run passed that check. New regression cases
+check exported RGB contrast and the 0.385 text lightness delta across hues and
+targets, 0.70 high-lightness hover chroma requests, and canonical immutability.
+The [current output contract](OUTPUT-REFERENCE.md#semantic-text-constraints--2026-11-08)
+records the exact scope. Existing runs and public assets were not regenerated;
+native theme import/rendering was not performed. Parent/root registrations and
+discovery priorities remain unchanged.
+
 The [2026-11-02 refinement acceptance](../evidence/theme-refinement-2026-11-02/acceptance.json) records KMind compatibility, scoped SiYuan styling, the three-theme pilot, preservation checks, and source/browser/installed-wheel gates. Native application import/apply/rendering remains pending. The [2026-10-25 stabilization acceptance record](../evidence/stabilization-2026-10-25.json) remains the stabilization verification index. It separates the original 59-test baseline, complete generation/import hash comparisons, current regression tests, installed-wheel resource/use checks, actual SESM validation and offline browser rendering. Earlier evidence below remains attached to its original source/artifacts.
 
 Real tracing fidelity, native SVG editor import and downstream application acceptance are not established by static, stub or browser checks. No theme installation/activation, public asset changes or publication occurred. [Stabilization findings](STABILIZATION-AUDIT.md).

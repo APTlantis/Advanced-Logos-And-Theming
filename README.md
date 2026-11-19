@@ -56,7 +56,15 @@ SVG wrapping preserves raster bytes; tracing requires VTracer 1.0.0-alpha.4 and 
 
 The older `scripts/generate_atlas.py` is the asset/catalog atlas and writes `assets/palette-atlas.html`; it is separate from the theme-run `atlas` command.
 
+Analyze a palette with `python tools/analyze_palette.py palette.toml`. Add `--output-json reports/audit.json`, `--output-markdown reports/audit.md`, or both to save UTF-8 reports; missing parent directories are created. Filenames inherit the input manifest's parent directory name: `output/dnf-Zig/palette.toml` produces `reports/dnf-Zig-audit.json` and `reports/dnf-Zig-audit.md`. This lets batches share the same output arguments across distinct parent directory names. Existing reports for the same parent name and output filename are replaced. Console output remains unchanged (`--json` selects JSON on stdout).
+
+Named target palettes support any nonzero token count and use their filename without `-palette.toml` as the report prefix: `apt-Ada/siyuan/apt-ada-siyuan-palette.toml` produces `apt-ada-siyuan-audit.json` and `.md`. Use a quoted glob such as `"output/*/siyuan/*siyuan-palette.toml"` for all SiYuan palettes, or `"output/dnf-Zig/**/*siyuan-palette.toml"` for recursive matching within one run. Each match gets separate report files; filename collisions and unmatched patterns fail before writing. JSON stdout contains one object for a single match and an array for multiple matches. The token count includes aliases sharing the same hex value; these recommendations do not validate existing native target role usage.
+
+Every token group under `[palette]` is read (`canonical` and `derived` in target palettes). `--mode auto` (default) audits a target palette's own `[roles.tokens]` and recomputes its `[validation].checks` pairs from hex values, flagging failures and disagreements with the recorded ratios; manifests without declared roles (the 32-color source `palette.toml`) get the heuristic recommendations. Force either with `--mode declared` or `--mode recommend`. With several matches, files without colors (for example illustrative `syntax_highlighting/sources/palette.toml`) are skipped with a warning, a batch summary is printed (`--summary-only` hides per-palette detail), and `audit-summary.json`/`.md` are written beside the per-palette reports. Recomputed ratios are static checks, not native rendering evidence.
+
 ## Verification and recovery
+
+Future generation/import applies the [semantic text constraints](docs/OUTPUT-REFERENCE.md#semantic-text-constraints--2026-11-08): a minimum 0.385 OKLCH lightness delta for non-terminal semantic text, plus 0.70 source chroma for hover text above L=0.85. Exported sRGB contrast checks and gamut mapping remain authoritative safeguards; existing runs are preserved.
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v

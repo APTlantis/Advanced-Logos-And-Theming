@@ -14,6 +14,8 @@ All component rules are scoped beneath `html[data-theme-mode='dark']`. No global
 
 ## Output and acceptance
 
+The [importable visual test specimen](examples/siyuan-visual-test/SiYuan-Visual-Test.md) provides one reusable notebook page with H1–H6, inline formatting, nested lists/tasks, tables, code, callouts, math, Mermaid, images, native setup slots, 13 content checks, 25 UI checks, and repeatable screenshot/results records. Its companion ZIP contains the same Markdown plus small local diagnostic attachments. Native database/reference/embed/media objects require the documented one-time setup. [Fixture validation](examples/siyuan-visual-test/validation.json) records installed-Lute conversion only; no notebook import or native visual pass is implied. CSS refinements remain shared in `apt_theme/siyuan.py`; a future Atlas coverage report must distinguish emitted mappings from actual native test evidence.
+
 Native package members remain `theme.css`, `theme.json`, `README.md`, `icon.png`, and `preview.png`. An additional version-prefixed `examples.html` is an external standalone browser specimen and is excluded from the native ZIP. The generic review page links it through the artifact manifest.
 
 Selectors were inspected in installed SiYuan 3.8.9 desktop assets. This establishes source compatibility, not native rendering. Contrast checks name component foreground/surface pairs, nested surfaces, selection, primary fills, and focus/boundary indicators. Explicit user colors and arbitrary third-party content are outside generated-color contrast guarantees.

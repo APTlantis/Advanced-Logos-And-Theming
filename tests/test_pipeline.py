@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from apt_theme.cli import main
-from apt_theme.colors import derive, distance, from_rgb, lab
+from apt_theme.colors import contrast, derive, distance, from_rgb, lab, readable
 from apt_theme.extraction import extract, load_palette, rgb_labs, select
 from apt_theme.semantics import assign, hue_distance
 from apt_theme.targets import DEFAULTS, adapt, export
@@ -107,6 +107,43 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(changed["gamut_mapped"])
         self.assertEqual(changed["requested_oklch"][2], source["oklch"][2])
         self.assertLess(hue_distance(changed["oklch"][2], source["oklch"][2]), 1.5)
+
+    def test_exported_text_lightness_floor_and_contrast_across_hues(self):
+        background = derive(from_rgb([25, 31, 40]), .28)
+        for rgb in ([255, 0, 0], [0, 255, 0], [0, 0, 255], [128, 128, 128]):
+            source = from_rgb(rgb)
+            token = readable(source, background, min_lightness_delta=.385)
+            self.assertGreaterEqual(token["oklch"][0] - background["oklch"][0], .385)
+            self.assertGreaterEqual(contrast(token, background), 4.5)
+        roles, _ = assign(self.colors)
+        for target, budget in DEFAULTS.items():
+            result = adapt(self.colors, roles, target, budget)
+            if target in ("windows_terminal", "alacritty"):
+                continue
+            tokens = result["tokens"]
+            for check in result["checks"]:
+                if check["required"] == 4.5:
+                    fg, bg = tokens[check["foreground"]], tokens[check["background"]]
+                    if bg["oklch"][0] <= .40:
+                        self.assertGreaterEqual(fg["oklch"][0] - bg["oklch"][0], .385,
+                                                (target, check))
+                    self.assertGreaterEqual(contrast(fg, bg), 4.5)
+
+    def test_high_lightness_hover_chroma_attenuation(self):
+        roles, _ = assign(self.colors)
+        for rgb in ([255, 200, 0], [255, 80, 80], [80, 200, 255]):
+            colors = copy.deepcopy(self.colors)
+            # Force a bright semantic source whose hover crosses L=.85.
+            source = derive(from_rgb(rgb), .86)
+            colors[roles["primary"]] = source
+            before = copy.deepcopy(colors)
+            for target in ("siyuan", "typora"):
+                token = adapt(colors, roles, target, DEFAULTS[target])["tokens"]["primary_hover"]
+                self.assertGreater(token["oklch"][0], .85)
+                self.assertAlmostEqual(token["origin"]["requested_oklch"][1],
+                                       source["oklch"][1] * .70)
+                self.assertEqual(token["origin"]["requested_oklch"][2], source["oklch"][2])
+            self.assertEqual(colors, before)
 
     def test_native_exports_and_canonical_immutability(self):
         before = copy.deepcopy(self.colors)

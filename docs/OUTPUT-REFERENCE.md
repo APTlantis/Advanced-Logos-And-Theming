@@ -1,5 +1,23 @@
 # Current output reference
 
+## Semantic text constraints — 2026-11-08
+
+For non-terminal targets, semantic text requiring 4.5:1 contrast uses a minimum
+OKLCH lightness delta of 0.385 against its checked dark surface. Shared text uses
+the brightest background/panel/elevated surface; explicit surface variants use
+their named background. Thus a surface at L=0.28 requires text at L>=0.665.
+The floor is checked after sRGB byte quantization, alongside measured WCAG 2.1
+contrast. It is a design constraint, not a hue-independent replacement for WCAG
+relative luminance. Non-text boundaries retain their 3:1 contract; terminal
+adaptation retains its existing behavior.
+
+Semantic `*_hover` text above L=0.85 requests 0.70 times its source chroma
+(in addition to any explicitly requested chroma scale). SiYuan/Typora retain
+their existing +0.055 hover lightness step. Hue-preserving sRGB gamut mapping
+remains necessary for colors outside the gamut after attenuation; requested
+OKLCH and the mapping flag remain in token provenance. Canonical colors are
+unchanged. These rules affect future generation/import, not historical runs.
+
 Stabilization review: **2026-10-25**. The fifteen theme targets and their payload contracts remain unchanged. CLI orchestration is now in `apt_theme/pipeline.py`, native writer dispatch is in `apt_theme/exporters.py`, and shared staging is in `apt_theme/transactions.py`. [Architecture](ARCHITECTURE.md).
 
 [OUTPUT-NAMING.md](OUTPUT-NAMING.md) is the authority for current filenames and manifest discovery. Historical generic filenames below describe logical/native roles. “Current” counts and example snapshots in dated material refer to their original dates. The separate [SVG finishing command](SVG-FINISHING.md) produces selected SVGs, an exact SESM registry and a finishing receipt in a fresh directory; it does not alter the theme run schema or target manifests.

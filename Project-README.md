@@ -8,6 +8,8 @@ The pipeline preserves original source bytes and selects/imports exactly 32 cano
 
 ## Read first
 
+- [Semantic text constraints](docs/OUTPUT-REFERENCE.md#semantic-text-constraints--2026-11-08): minimum 0.385 lightness delta, high-lightness hover chroma attenuation and retained measured sRGB contrast validation. [Validation](docs/VALIDATION.md) records 44 passing focused tests; historical runs and native acceptance remain separate.
+
 - [SiYuan component styling](docs/SIYUAN-STYLING.md) and [KMind compatibility](docs/KMINDZ-TARGET.md): 2026-11-02 output refinement, with a fresh three-theme pilot and [separate evidence](evidence/theme-refinement-2026-11-02/acceptance.json). No installation, activation, publication, or historical-run replacement.
 
 - [Eight visual documentation volumes](docs/documentation-suite/visual-volumes-2026-10-31/README.md): dated 2026-10-31, with editable slides, illustrated guides, offline specimens, and separate validation records. Historical presentations and source runs remain preserved.

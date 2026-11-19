@@ -45,12 +45,16 @@ def derive(source, lightness=None, chroma_scale=1.0):
     return from_rgb(rgb, requested_oklch=requested, gamut_mapped=mapped)
 
 
-def readable(source, background, minimum=4.5):
-    if contrast(source, background) >= minimum:
+def readable(source, background, minimum=4.5, min_lightness_delta=0.0):
+    floor = background["oklch"][0] + min_lightness_delta if min_lightness_delta else 0.0
+    if contrast(source, background) >= minimum and source["oklch"][0] >= floor:
         return dict(source)
     # Find the smallest useful lightness adjustment, retaining source hue.
-    for step in range(1, 101):
-        candidate = derive(source, source["oklch"][0] + step / 100)
-        if contrast(candidate, background) >= minimum:
+    start = max(source["oklch"][0], floor)
+    for step in range(101):
+        candidate = derive(source, start + step / 100)
+        # Check the quantized exported color, not just requested OKLCH.
+        if (contrast(candidate, background) >= minimum
+                and candidate["oklch"][0] >= floor):
             return candidate
     return derive(source, .99)

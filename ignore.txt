@@ -10,7 +10,7 @@ apt-theme generate assets\sources\apt-spark-logo.png --output output\apt-Spark -
 apt-theme generate assets\sources\apt-swift-logo.png --output output\apt-Swift --name 'Aptlantis-Swift' --overwrite --theme-version 1
 apt-theme generate assets\sources\apt-blueslate-logo.png --output output\apt-BlueSlate --name 'Aptlantis-BlueSlate' --overwrite --theme-version 1
 apt-theme generate assets\sources\apt-codex-logo.png --output output\apt-Codex --name 'Aptlantis-Codex' --overwrite --theme-version 1
-apt-theme generate assets\sources\apt-zig-dark-logo.png --output output\apt-Zig-Dark --name 'Aptlantis-Zig-Dark' --overwrite --theme-version 1
+apt-theme generate assets\sources\apt-zig-dark-logo.png --output output\apt-Zig-Dark-2 --name 'Aptlantis-Zig-Dark-2' --overwrite --theme-version 1
 
 apt-theme generate assets\sources\dnf-ada-logo.png --output output\dnf-Ada --name 'Aptlantis-Ada' --overwrite --theme-version 2
 apt-theme generate assets\sources\dnf-assembly-logo.png --output output\dnf-Assembly --name 'Aptlantis-Assembly' --overwrite --theme-version 2
@@ -22,11 +22,28 @@ apt-theme generate assets\sources\dnf-flathub-logo.png --output output\dnf-Flath
 apt-theme generate assets\sources\dnf-fsharp-logo.png --output output\dnf-Fsharp --name 'Aptlantis-Fsharp' --overwrite
 apt-theme generate assets\sources\dnf-julia-logo.png --output output\dnf-Julia --name 'Aptlantis-Julia' --overwrite
 apt-theme generate assets\sources\dnf-neonink-logo.png --output output\dnf-NeonInk --name 'Aptlantis-NeonInk' --overwrite
-apt-theme generate assets\sources\dnf-php-logo.png --output output\dnf-PHP --name 'Aptlantis-PHP' --overwrite
+python tools/analyze_palette.py "D:\CTS\Logos-And-Theming\output\dnf-PHP\*siyuan-palette.toml" --output-json "S:\Report\typora\audit.json" --output-markdown "S:\Report\typora\audit.md"
 apt-theme generate assets\sources\dnf-powershell-logo.png --output output\dnf-PowerShell --name 'Aptlantis-PowerShell' --overwrite
 apt-theme generate assets\sources\dnf-qbasic-logo.png --output output\dnf-QBasic --name 'Aptlantis-QBasic' --overwrite
 apt-theme generate assets\sources\dnf-r-logo.png --output output\dnf-R --name 'Aptlantis-R' --overwrite
 apt-theme generate assets\sources\dnf-scratch-logo.png --output output\dnf-Scratch --name 'Aptlantis-Scratch' --overwrite
 apt-theme generate assets\sources\dnf-zig-logo.png --output output\dnf-Zig --name 'Aptlantis-Zig' --overwrite
+apt-theme generate assets\sources\dnf-crystal-logo.png --output output\dnf-Crystal --name 'Aptlantis-Crystal' --overwrite --theme-version 2
 
 apt-theme generate assets\sources\rpm-blackgold-logo.png --output output\rpm-BlackGold --name 'Aptlantis-BlackGold' --overwrite --theme-version 3
+
+
+apt-theme generate assets\sources\dnf-php-logo.png --output S:\Output\rpm-PHP --name 'Aptlantis-PHP' --overwrite
+apt-theme generate assets\sources\dnf-fsharp-logo.png --output S:\Output\rpm-Fsharp --name 'Aptlantis-Fsharp' --overwrite
+apt-theme generate assets\sources\apt-racket-logo.png --output S:\Output\dnf-Racket --name 'Aptlantis-Racket' --overwrite
+apt-theme generate assets\sources\apt-qbasic-logo.png --output S:\Output\rpm-QBasic --name 'Aptlantis-QBasic' --overwrite
+
+apt-theme generate assets\sources\apt-neonink-logo.png --output S:\Output\yum-NeonInk --name 'Aptlantis-NeonInk' --overwrite
+apt-theme generate assets\sources\apt-factor-logo.png --output S:\Output\dnf-Factor --name 'Aptlantis-Factor' --overwrite
+apt-theme generate assets\sources\rpm-blackgold-logo.png --output S:\Output\rpm-BlackGold --name 'Aptlantis-BlackGold' --overwrite
+apt-theme generate assets\sources\apt-clojure-logo.png --output S:\Output\rpm-Clojure --name 'Aptlantis-Clojure' --overwrite
+
+
+python tools/analyze_palette.py "D:\CTS\Logos-And-Theming\output\dnf-PHP\*siyuan-palette.toml" --output-json "S:\Report\typora\audit.json" --output-markdown "S:\Report\typora\audit.md"
+
+

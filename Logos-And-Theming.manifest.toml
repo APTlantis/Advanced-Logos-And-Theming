@@ -60,6 +60,7 @@ hosting_guide = "docs/HOSTING.md"
 typora_review = "docs/TYPORA-REVIEW.md"
 kmindz_reference = "docs/KMINDZ-TARGET.md"
 siyuan_styling_reference = "docs/SIYUAN-STYLING.md"
+siyuan_visual_fixture = "docs/examples/siyuan-visual-test/SiYuan-Visual-Test.md"
 output_reference = "docs/OUTPUT-REFERENCE.md"
 testing_reference = "docs/TESTING-REFERENCE.md"
 
