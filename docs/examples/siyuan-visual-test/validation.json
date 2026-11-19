@@ -1,0 +1,72 @@
+{
+  "fixture": "SiYuan-Visual-Test.md",
+  "fixture_sha256": "4d2aecddcbd7f5eb161e08f285822a2641d3e38d42c0bb0011287e29116f25fb",
+  "parser_source": "C:/Users/Administrator/AppData/Local/Programs/SiYuan/resources/stage/protyle/js/lute/lute.min.js",
+  "parser_sha256": "e82574aadf20b98ddead00df68a48614d9492ad48e634a53f13cac1d6a5816e8",
+  "settings": [
+    "GFMTable",
+    "GFMTaskListItem",
+    "GFMStrikethrough",
+    "ProtyleWYSIWYG",
+    "InlineMath",
+    "Mark",
+    "Sup",
+    "Sub",
+    "Footnotes",
+    "Callout"
+  ],
+  "headings": [
+    {
+      "level": 1,
+      "count": 2
+    },
+    {
+      "level": 2,
+      "count": 17
+    },
+    {
+      "level": 3,
+      "count": 1
+    },
+    {
+      "level": 4,
+      "count": 1
+    },
+    {
+      "level": 5,
+      "count": 1
+    },
+    {
+      "level": 6,
+      "count": 1
+    }
+  ],
+  "block_types": {
+    "NodeHeading": 23,
+    "NodeParagraph": 108,
+    "NodeTable": 9,
+    "NodeList": 11,
+    "NodeListItem": 50,
+    "NodeHTMLBlock": 1,
+    "NodeThematicBreak": 1,
+    "NodeCodeBlock": 8,
+    "NodeBlockquote": 2,
+    "NodeCallout": 5,
+    "NodeMathBlock": 3
+  },
+  "images": 2,
+  "content_checks": 13,
+  "ui_checks": 25,
+  "native_page_import": "not performed; user requested a Markdown handoff",
+  "native_rendering": "not tested",
+  "native_database_references_embeds_media": "require the one-time setup documented in S11",
+  "shared_template": "apt_theme/siyuan.py remains the common semantic-token-driven mapping; no per-theme CSS fork created",
+  "attachments": {
+    "assets/neutral-fixture.png": "892dbd1a93107d529ec6707ce849910de19bdd42dbecdfe2a760be3f9118010c",
+    "assets/neutral-fixture.svg": "3afefbd94b319c304a16ed48ff6159fbfacd8a5461170eb103ef4e71203a70c0",
+    "assets/quiet-tone.wav": "9f1008c7a66f92506685a842666166b948307cfcb8a36f6c8003687ad983c291"
+  },
+  "bundle_sha256": "eeef91d4340009ee3ae64b54d4bd4629ac7f27b115aec220d144877fc44f0a56",
+  "local_links_resolve": 3,
+  "zip_matches_sources": true
+}
