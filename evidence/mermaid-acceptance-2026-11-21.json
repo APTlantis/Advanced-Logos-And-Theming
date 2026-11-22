@@ -1,0 +1,116 @@
+{
+  "schema": "aptlantis.mermaid-acceptance.v1",
+  "date": "2026-11-21",
+  "project": "Logos-And-Theming",
+  "package_version": "0.1.0",
+  "stage": "local-pilot",
+  "authorized_scope": "Add Mermaid as sixteenth default target; no collection regeneration, native installation or public-copy changes",
+  "contract": "docs/MERMAID-TARGET.md",
+  "default_targets": 16,
+  "token_budget": 24,
+  "named_tokens": 22,
+  "tests": {
+    "command": ".\\.venv\\Scripts\\python.exe -m unittest tests.test_mermaid tests.test_pipeline tests.test_logo_tools tests.test_output_names -v",
+    "passed": 32,
+    "failed": 0,
+    "elapsed_seconds": 45.159,
+    "environment": "outside managed sandbox",
+    "sandbox_limit": "Initial 29-test pipeline/converter/naming run: 28 passed, one hard-link WinError 5 in PowerPoint metadata repair. Isolated and final outside-sandbox reruns passed. Three new Mermaid tests also passed inside the sandbox."
+  },
+  "skill_validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "Unknown themeVariable \"clusterBorder\" - may be ignored by Mermaid renderer",
+      "Unknown themeVariable \"actorBorder\" - may be ignored by Mermaid renderer",
+      "Unknown themeVariable \"actorTextColor\" - may be ignored by Mermaid renderer",
+      "Unknown themeVariable \"actorLineColor\" - may be ignored by Mermaid renderer",
+      "Unknown themeVariable \"signalColor\" - may be ignored by Mermaid renderer",
+      "Unknown themeVariable \"signalTextColor\" - may be ignored by Mermaid renderer",
+      "Unknown themeVariable \"labelBoxBkgColor\" - may be ignored by Mermaid renderer",
+      "Unknown themeVariable \"labelBoxBorderColor\" - may be ignored by Mermaid renderer",
+      "Unknown themeVariable \"labelTextColor\" - may be ignored by Mermaid renderer",
+      "Unknown themeVariable \"noteBorderColor\" - may be ignored by Mermaid renderer",
+      "Unknown themeVariable \"noteTextColor\" - may be ignored by Mermaid renderer",
+      "Unknown themeVariable \"darkMode\" - may be ignored by Mermaid renderer"
+    ],
+    "warnings_review": "These 12 variables are documented in official Mermaid theming reference, beyond the skill validator allowlist. Retained after official contract verification and local rendering; no skill files changed."
+  },
+  "render": {
+    "renderer": "bundled Mermaid from local artifact-tool",
+    "artifact_tool_version": "2.8.188",
+    "runtime_file": "C:/Users/Administrator/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/@oai/artifact-tool/dist/chunks/mermaid.core-G4ZLASRN.mjs",
+    "runtime_sha256": "db5edaab4c65a8eb8220a771cf5cfda980e02510739a085c8d481f886cf7b00c",
+    "browser": "156.0.8078.4",
+    "families": [
+      "flowchart",
+      "sequence",
+      "class",
+      "state",
+      "er"
+    ],
+    "parsed_and_rendered": 5,
+    "external_requests": [],
+    "errors": [],
+    "sandbox_limit": "Chromium launch blocked inside sandbox; rendering completed outside it.",
+    "harness": "Local loopback HTTP serves existing bundle; removes Node createRequire shim for browser execution. No dependencies downloaded. Test host applies exported canvas background.",
+    "artifacts": {
+      "flowchart.svg": "ff94c4c2ec10b16c90050dcdfe7639cdec2a42c91f45ef22e20e287e51d12024",
+      "flowchart.png": "c3969dbb76fecdc63bef1df70b3d2f3246eb41f972050dc0207aea680d31fda2",
+      "sequence.svg": "7d7e59f1377346be0e6c1f2af2287e6dbb4a730eda833bd8c6a74fd5fde0bcca",
+      "sequence.png": "272b1001400ff5c7395a0f5a34648feb8d1990ab99e96cd05ca05c9782c09a3a",
+      "class.svg": "faf5f2c5d7080565ab84ff3cb2e851dd994e2175a04b60d749c4160904be1d79",
+      "class.png": "1f2713374f548e7bfa810f939690eb2d8f43b2b8395b2ad8499ac5e33c223dad",
+      "state.svg": "aaed64d673e40f80bb01746eb12482caf67b9c435cc67f359160674a2b8cbfa0",
+      "state.png": "87c6db7fd61bba1c32adcf7cc9e95763d5d8c2ba8327f55d80a32936da6ea9d7",
+      "er.svg": "5d37edc93b30d99189f0dedf61f1a7b1f9d3ee05d5ef00ad6747210bc82d2629",
+      "er.png": "e55ac4ba8119d019d0650943ec9353c748cf936f85e512879bcef2462e1eb1cf"
+    },
+    "local_directory": ".build/mermaid-2026-11-21",
+    "visual_review": "Five distinct families render with preserved fixture entities/relationships; final flowchart/class/sequence inspected with dark host canvas and system font; initial state/ER specimens inspected as well. This is local bundled-renderer evidence, not host application acceptance."
+  },
+  "wheel": {
+    "file": ".build/mermaid-2026-11-21/final-wheel/aptlantis_theme_pipeline-0.1.0-py3-none-any.whl",
+    "sha256": "c076d496416c0b10031cb27d040ac0224a3514843859de5088a47e19e7c7dd2d",
+    "isolated_module": ".build/mermaid-2026-11-21/final-installed/apt_theme/mermaid.py",
+    "installed_artifacts_byte_equal_to_source": true,
+    "compared_target_files": 16,
+    "network_downloads": false
+  },
+  "preservation": {
+    "canonical_rgb_ids_preserved": true,
+    "input_bytes_preserved": true,
+    "deterministic_artifacts": true,
+    "all_five_identity_prefixes_tested": true,
+    "historical_runs_and_archives_modified": false,
+    "public_asset_copies_modified": false,
+    "unrelated_worktree_changes_preserved": [
+      ".output.txt",
+      "ignore.txt"
+    ]
+  },
+  "native_host_application_acceptance": "pending",
+  "installation": "not performed",
+  "publication": "not performed",
+  "limits": [
+    "Generation writes source only and does not render.",
+    "Full diagram-family/property coverage and host-derived colors are outside acceptance.",
+    "CLI config shape verified; mmdc executable itself was not run.",
+    "The whole project suite was not rerun; listed 32 focused tests cover the change.",
+    "Parent manifests and D-drive index need no update because identity, ownership, registration and roots are unchanged."
+  ],
+  "references": [
+    "https://mermaid.js.org/config/theming.html",
+    "https://mermaid.js.org/config/configuration.html"
+  ],
+  "source_hashes": {
+    "apt_theme/mermaid.py": "5d89872c9934588b7f9946661635741fcc104f969ce9c03576d3f5aacc3e16d8",
+    "apt_theme/targets.py": "7f67e7b4e88aa1ac9f1fe53fc458d651fd263d2b01df5d6d8505c3edba9dad6b",
+    "apt_theme/exporters.py": "20a4540cdc3d471b970262487c9a46e342e50e2a016752f4289055c2b7a74747",
+    "apt_theme/output_names.py": "c0e33960abfb1b4988c103ac900319d8c93272e740deed52657ff44b702c253e",
+    "apt_theme/report.py": "b606a6ecf57eeddcdd66b02c5786e4c77e8aee6ba86fdf9a33f9746cf4dd99bd",
+    "tests/test_mermaid.py": "960be55a9da966707c27943d99c3423c84ea9539ea3e3b0895f8c434568c1dd5",
+    "tests/test_pipeline.py": "ea99b60c667c78b4bf38151010151f6fc700c85947deefd60daf4d5076c37efd",
+    "profiles.toml": "72fa1e245f427f594507775582849d1b51ba03026ea0bf3a3cec4a8ffcfc083a"
+  }
+}
