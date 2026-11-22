@@ -29,7 +29,10 @@ def export(result, directory, name, canonical, source_hash, identity=None, theme
     directory.mkdir(parents=True)
     tokens, target = result["tokens"], result["target"]
     h = lambda key: tokens[key]["hex"]
-    if target == "kmindz":
+    if target == "mermaid":
+        from .mermaid import export_mermaid
+        export_mermaid(result, directory, name)
+    elif target == "kmindz":
         from .kmindz import export_kmindz
         export_kmindz(result, directory, name)
     elif target in ("markdown", "codemirror5", "codemirror6"):

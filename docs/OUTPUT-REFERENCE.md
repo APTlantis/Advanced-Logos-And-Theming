@@ -30,7 +30,7 @@ Chromatic Atlas (2026-10-16) adds collection-level `index.html`, `styles.css`, `
 
 # Markdown and editor outputs — 2026-10-16
 
-The current set has fifteen defaults. `markdown`, `codemirror5` and `codemirror6` each use 39 named colors within a 40-color budget and emit palette/swatch artifacts. [Exact files, native interfaces, rendering and acceptance limits](MARKDOWN-EDITORS.md). Earlier dated tables retain their original inventory.
+The 2026-10-16 set had fifteen defaults; the 2026-11-21 [Mermaid addition](MERMAID-TARGET.md) brings defaults to sixteen. `markdown`, `codemirror5` and `codemirror6` each use 39 named colors within a 40-color budget and emit palette/swatch artifacts. [Exact files, native interfaces, rendering and acceptance limits](MARKDOWN-EDITORS.md). Earlier dated tables retain their original inventory.
 
 # Pipeline outputs and exporter reference
 
@@ -54,12 +54,13 @@ Read alongside [commands](COMMAND-CONTRACT.md), [testing](TESTING-REFERENCE.md),
 
 The [website target reference](WEBSITE-TARGET.md) specifies native browser CSS, exact artifacts, 89 required tokens, integration markup and suitability limits. Its implementation is `apt_theme/website.py`; generation emits per-target palettes through the common exporter. The preserved legacy palette transformer is independently runnable and is not called by the current engine.
 
-`apt-theme generate` starts from an image; `apt-theme import` starts from a 32-entry palette. Both run the same semantic mapping, adaptation, export and reporting stages. All fifteen IDs in [`DEFAULTS`](../apt_theme/targets.py) are selected by default. `--targets` accepts a comma-separated, unique subset of those exact IDs. Unsupported or duplicate IDs fail before export.
+`apt-theme generate` starts from an image; `apt-theme import` starts from a 32-entry palette. Both run the same semantic mapping, adaptation, export and reporting stages. All sixteen IDs in [`DEFAULTS`](../apt_theme/targets.py) are selected by default. `--targets` accepts a comma-separated, unique subset of those exact IDs. Unsupported or duplicate IDs fail before export.
 
 For current filenames, the shared identity resolver supplies `<prefix>-<theme>` using the exact generation evidence; see [output naming](OUTPUT-NAMING.md). The generic native filenames in this reference describe logical roles, not additional compatibility copies. Each target remains in its own directory.
 
 | App/type | Target ID | Default token budget | Current default named count | Primary output |
 |---|---|---:|---:|---|
+| Mermaid configuration and sources | `mermaid` | 24 | 22 | Native JSON config, frontmatter/init fragments and five `.mmd` specimens; [contract](MERMAID-TARGET.md) |
 | Windows Terminal | `windows_terminal` | 20 | 20 | `windows-terminal.json` color scheme |
 | SiYuan | `siyuan` | 64 | 62 | Dark theme folder and `package.zip` |
 | Typora | `typora` | 40 | 40 | `<slug>.css` |

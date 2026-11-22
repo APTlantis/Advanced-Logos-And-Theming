@@ -1,6 +1,6 @@
 # Current command contract
 
-Package **0.1.0**, reviewed **2026-10-25**. Commands are `generate`, `import`, `atlas` and `finish`. The fifteen theme target IDs and existing generate/import/Atlas streams, exit statuses and overwrite behavior are unchanged by stabilization. [Architecture](ARCHITECTURE.md).
+Package **0.1.0**, reviewed **2026-11-21**. Commands are `generate`, `import`, `atlas` and `finish`. The authorized [Mermaid addition](MERMAID-TARGET.md) brings defaults to sixteen. Existing generate/import/Atlas streams, exit statuses and overwrite behavior remain unchanged. [Architecture](ARCHITECTURE.md).
 
 Both generation entry points accept `--theme-version {1,2,3,4,5}` and require consistent identity evidence. Resolve actual target files through `run.json.artifact_manifests`; [OUTPUT-NAMING.md](OUTPUT-NAMING.md) supersedes historical generic target filenames and compatibility-copy examples below. Run-root filenames and required native package members retain their documented fixed names.
 

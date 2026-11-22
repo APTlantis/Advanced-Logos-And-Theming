@@ -72,6 +72,8 @@ def review(directory, name, colors, candidates, roles, notices, results, diagnos
             pieces.append('<p><a href="kmindz/' + html.escape(result['kmindz']['package'], quote=True) + '" download>Download KMind package</a> · <a href="kmindz/' + html.escape(result['kmindz']['preview'], quote=True) + '">Authored dark hierarchy preview</a></p>')
         if "examples" in result:
             pieces.append('<p><a href="' + result['target'] + '/' + html.escape(result['artifact_paths']['examples.html'], quote=True) + '">Open visual examples</a></p>')
+        if result["target"] == "mermaid":
+            pieces.append('<p><a href="mermaid/' + html.escape(result['artifact_paths']['examples.html'], quote=True) + '">Mermaid configuration and example source</a>. This source preview does not render Mermaid; host application acceptance remains pending.</p>')
         style = f'background:{t["background"]["hex"]};color:{t["foreground"]["hex"]};padding:24px;border-radius:8px'
         if result["target"] in ("windows_terminal", "alacritty"):
             from .targets import ANSI

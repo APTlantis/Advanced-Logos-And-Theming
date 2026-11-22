@@ -37,3 +37,6 @@ budget = 40
 budget = 40
 [profiles.codemirror6]
 budget = 40
+
+[profiles.mermaid]
+budget = 24

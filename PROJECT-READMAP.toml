@@ -3,7 +3,7 @@ version = "1.0"
 
 [project]
 name = "Logos-And-Theming"
-generated_by = "Source-checked evaluator preparation 2026-10-10; Typora discovery extension 2026-10-11; dated operator presentation discovery 2026-10-17; version-aware naming discovery 2026-10-18; stabilization and SVG finishing 2026-10-25; visual documentation collection 2026-10-31; KMind compatibility and SiYuan component refinement 2026-11-02"
+generated_by = "Source-checked evaluator preparation 2026-10-10; Typora discovery extension 2026-10-11; dated operator presentation discovery 2026-10-17; version-aware naming discovery 2026-10-18; stabilization and SVG finishing 2026-10-25; visual documentation collection 2026-10-31; KMind compatibility and SiYuan component refinement 2026-11-02; authorized Mermaid output 2026-11-21"
 
 [budget]
 analyzer_file_budget = 25
@@ -38,7 +38,7 @@ reason = "Discovery contract and bounded selection scope"
 [[priority]]
 path = "README.md"
 rank = 6
-reason = "Setup, fifteen targets, operator commands and recovery"
+reason = "Setup, sixteen targets, operator commands and recovery"
 
 [[priority]]
 path = "docs/EVALUATOR-START.md"
@@ -73,7 +73,7 @@ reason = "Package version, runtime dependencies and bundled resources"
 [[priority]]
 path = "profiles.toml"
 rank = 13
-reason = "Extraction, semantics and fifteen target budgets"
+reason = "Extraction, semantics and sixteen target budgets"
 
 [[priority]]
 path = "apt_theme/cli.py"
@@ -298,7 +298,7 @@ reason = "Version-aware authoritative filenames, native exceptions and v2 manife
 
 [[secondary]]
 path = "tests/test_output_names.py"
-reason = "Five-version fifteen-target naming, local references, identities and native exceptions"
+reason = "Five-version sixteen-target naming, local references, identities and native exceptions"
 
 
 [[secondary]]
@@ -386,3 +386,19 @@ reason = "Offline browser behavior and installed KMind theme validator regressio
 [[evidence]]
 path = "evidence/theme-refinement-2026-11-02/acceptance.json"
 reason = "Three-theme pilot, unchanged palettes/public assets, source/browser/wheel evidence and native limits"
+
+[[secondary]]
+path = "apt_theme/mermaid.py"
+reason = "Authorized native Mermaid config exporter, semantic mappings and source specimens"
+
+[[secondary]]
+path = "tests/test_mermaid.py"
+reason = "Native config, palette preservation, deterministic fragments and CLI discovery"
+
+[[secondary]]
+path = "docs/MERMAID-TARGET.md"
+reason = "Mermaid native contract, exact artifacts and host acceptance limits"
+
+[[evidence]]
+path = "evidence/mermaid-acceptance-2026-11-21.json"
+reason = "Focused target/pipeline/converter checks and distinct renderer/host limits"

@@ -1,6 +1,6 @@
 # Logos-And-Theming
 
-Local image-to-theme engine and artwork utilities. Package **0.1.0**, **local pilot**. As of **2026-10-25**, exporter expansion is paused while existing outputs are refined. This stabilization adds clearer code boundaries and a separate SVG finishing workflow; the fifteen theme targets remain unchanged.
+Local image-to-theme engine and artwork utilities. Package **0.1.0**, **local pilot**. The **2026-11-21** authorized Mermaid addition brings the default output list to sixteen. Other exporter expansion remains paused while existing outputs are refined. SVG finishing remains an independent workflow.
 
 Start with [architecture](docs/ARCHITECTURE.md), [the stabilization audit](docs/STABILIZATION-AUDIT.md), [command contracts](docs/COMMAND-CONTRACT.md) and [output naming](docs/OUTPUT-NAMING.md). [Project records](Project-README.md) distinguish implementation from native acceptance.
 
@@ -22,11 +22,13 @@ Artwork versions 1–5 use `apt`, `dnf`, `rpm`, `yum`, `eopkg`. Explicit and inf
 
 ## Existing theme targets
 
+[Mermaid](docs/MERMAID-TARGET.md) adds a reusable base-theme JSON configuration, frontmatter and legacy init fragments, and five complete diagram sources. Generation needs no Mermaid runtime; host rendering and visual acceptance remain separate.
+
 The [2026-11-02 output refinement](docs/SIYUAN-STYLING.md) adds scoped SiYuan component mappings and [KMind Zen compatibility](docs/KMINDZ-TARGET.md). Review the fresh [three-theme pilot](pilot/theme-refinement-2026-11-02-review/index.html); existing runs and public copies remain unchanged. Native import/apply/rendering remains pending.
 
-All fifteen generate by default. Select a comma-separated subset with `--targets`:
+All sixteen generate by default. Select a comma-separated subset with `--targets`:
 
-`windows_terminal,siyuan,typora,powerpoint,alacritty,notepad_plus_plus,sublime_text,svg,syntax_highlighting,data_visualization,website,kmindz,markdown,codemirror5,codemirror6`
+`windows_terminal,siyuan,typora,powerpoint,alacritty,notepad_plus_plus,sublime_text,svg,syntax_highlighting,data_visualization,website,kmindz,markdown,codemirror5,codemirror6,mermaid`
 
 Each selected target emits native payloads, provenance-bearing palette TOML, swatch PNG, tokens and validation. Run-root `palette.toml`, `palette.png`, diagnostics, provenance, `review.html` and `run.json` remain stable. Resolve target filenames through `run.json.artifact_manifests`; freely named files use the resolved version prefix, while required native package members stay fixed. [Native contracts and limits](docs/OUTPUT-REFERENCE.md).
 

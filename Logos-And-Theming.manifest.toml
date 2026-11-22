@@ -3,7 +3,7 @@ schema = "APTlantis Entity Manifest"
 schema_version = "2.4"
 manifest_type = "project"
 canonical_name = "Logos-And-Theming.manifest.toml"
-last_updated = "2026-11-02"
+last_updated = "2026-11-21"
 maintainer = "Herb"
 
 [entity]
@@ -28,7 +28,7 @@ additional_standard_paths = ["D:/.city_hall/WGS/README.md", "D:/.city_hall/PPS/R
 inherits_from = "D:/CTS/CTS.manifest.toml"
 
 [lifecycle]
-notes = "Exporter expansion paused for output refinement and bounded stabilization; SVG finishing is a separate asset utility."
+notes = "Mermaid authorized as the sixteenth default target on 2026-11-21; other exporter expansion remains paused. SVG finishing is a separate asset utility."
 state = "active"
 created = "2026-10-08"
 last_updated = "2026-10-25"
@@ -44,6 +44,7 @@ stabilization_audit = "docs/STABILIZATION-AUDIT.md"
 svg_finishing_reference = "docs/SVG-FINISHING.md"
 output_naming_reference = "docs/OUTPUT-NAMING.md"
 chromatic_atlas_reference = "docs/CHROMATIC-ATLAS.md"
+mermaid_reference = "docs/MERMAID-TARGET.md"
 markdown_editors_reference = "docs/MARKDOWN-EDITORS.md"
 project_readmap = "PROJECT-READMAP.toml"
 evaluator_start = "docs/EVALUATOR-START.md"
@@ -70,6 +71,7 @@ related_projects = ["SESM-Metadata-Embedder"]
 child_projects = []
 
 [verification]
+mermaid_evidence = "evidence/mermaid-acceptance-2026-11-21.json"
 theme_refinement_evidence = "evidence/theme-refinement-2026-11-02/acceptance.json"
 visual_documentation_evidence = "docs/documentation-suite/visual-volumes-2026-10-31/validation/delivery.json"
 stabilization_evidence = "evidence/stabilization-2026-10-25.json"

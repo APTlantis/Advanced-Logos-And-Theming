@@ -1,10 +1,10 @@
 # Logos-And-Theming
 
-Reviewed **2026-11-02**. Owner: Herb. CTS project group, **0.1.0 local pilot**. Exporter expansion is paused for output refinement and codebase stabilization. Identity, physical root, ownership and release stage remain unchanged.
+Reviewed **2026-11-21**. Owner: Herb. CTS project group, **0.1.0 local pilot**. Mermaid is an authorized sixteenth target; other exporter expansion remains paused for output refinement and codebase stabilization. Identity, physical root, ownership and release stage remain unchanged.
 
 The group owns image-to-theme generation, artwork/catalogs, ICO/SVG conversion and atlas utilities. SVG metadata authoring remains independently governed by [SESM-Metadata-Embedder](../SESM-Metadata-Embedder/README.md). Finishing integrates that tool through its existing explicit root/configuration/write interface; it does not absorb the sibling project.
 
-The pipeline preserves original source bytes and selects/imports exactly 32 canonical colors. Semantic roles and dark target adaptation remain separate, without new hue families. Fifteen existing targets retain their native contracts, naming, token budgets and package resources. `finish` is an independent command for explicitly selected existing PNGs, with preview by default and fresh staged output on `--write`.
+The pipeline preserves original source bytes and selects/imports exactly 32 canonical colors. Semantic roles and dark target adaptation remain separate, without new hue families. The fifteen existing targets retain their native contracts, naming, token budgets and package resources. The additional [Mermaid target](docs/MERMAID-TARGET.md) writes native configuration and diagram sources using the same dark palette lineage. `finish` is an independent command for explicitly selected existing PNGs, with preview by default and fresh staged output on `--write`.
 
 ## Read first
 

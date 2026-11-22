@@ -267,6 +267,11 @@ class PipelineTests(unittest.TestCase):
                 self.assertTrue((destination / result["artifact_paths"]["dependencies.json"]).is_file())
                 if target == "codemirror6":
                     self.assertIn("export const extension=", (destination / result["artifact_paths"]["theme.mjs"]).read_text())
+            elif target == "mermaid":
+                native = json.loads((destination / result["artifact_paths"]["config.json"]).read_text())
+                self.assertEqual(native["theme"], "base")
+                self.assertEqual(native["themeVariables"]["primaryColor"], result["tokens"]["panel"]["hex"])
+                self.assertEqual(len(list(destination.glob("*.mmd"))), 7)
             elif target == "kmindz":
                 native = json.loads((destination / result["artifact_paths"]["KMINDS.json"]).read_text())
                 self.assertEqual(native["kind"], "kmind.theme-package")

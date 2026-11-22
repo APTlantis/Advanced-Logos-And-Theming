@@ -7985,3 +7985,9 @@ dist/
 /RECORDS/gen-two/rpm-Crystal/md/rpm-crystal-typora-audit.md
 /RECORDS/gen-two/rpm-Crystal/md/rpm-crystal-website-audit.md
 /RECORDS/gen-two/rpm-Crystal/md/rpm-crystal-windows-terminal-audit.md
+
+# Mermaid target source, contract and acceptance (2026-11-21).
+!/apt_theme/mermaid.py
+!/tests/test_mermaid.py
+!/docs/MERMAID-TARGET.md
+!/evidence/mermaid-acceptance-2026-11-21.json

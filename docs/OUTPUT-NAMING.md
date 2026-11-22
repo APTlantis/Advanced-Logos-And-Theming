@@ -2,6 +2,8 @@
 
 Current contract: 2026-10-18, with the native KMind extension correction on 2026-11-02. This supersedes the 2026-10-16 compatibility-copy convention for future `generate` and `import` runs. Existing generated runs, Atlas snapshots, recovery archives, dated presentations and public copies remain untouched.
 
+Mermaid addition (2026-11-21): logical `config.json` resolves to `<prefix>-<theme>-mermaid.json`; configuration fragments and complete `.mmd` specimens receive distinct role suffixes. [Contract](MERMAID-TARGET.md).
+
 ## Artwork generation identity
 
 | Theme version | Prefix |

@@ -1,5 +1,7 @@
 # Current validation and evidence limits
 
+**2026-11-21 Mermaid addition:** 32 focused tests passed outside the sandbox. The first sandbox run passed 28 of 29 pipeline/converter/naming tests; PowerPoint metadata repair encountered the sandbox's hard-link `WinError 5` and passed outside it. All three new Mermaid tests passed. Five source fixtures parsed and rendered with the local bundled Mermaid runtime in Chromium, without external requests; visual review checked flowchart branching, sequence messages, class relationship, state progression and ER entities. The final installed wheel produced the same 16 target files as source generation. [Acceptance](../evidence/mermaid-acceptance-2026-11-21.json), [native contract and renderer limits](MERMAID-TARGET.md). Native host import/rendering remains pending. Historical runs, artwork, archives and public copies were preserved. Parent manifests and the D-drive index need no changes: identity, ownership, registration and roots are unchanged.
+
 2026-11-08 semantic token constraints: 44 focused pipeline, converter, SiYuan,
 Typora, website, KMind and browser-theme tests passed outside the managed
 sandbox. The first sandbox run encountered the PowerPoint repair hard-link

@@ -11,6 +11,7 @@ apt-theme generate assets\sources\apt-swift-logo.png --output output\apt-Swift -
 apt-theme generate assets\sources\apt-blueslate-logo.png --output output\apt-BlueSlate --name 'Aptlantis-BlueSlate' --overwrite --theme-version 1
 apt-theme generate assets\sources\apt-codex-logo.png --output output\apt-Codex --name 'Aptlantis-Codex' --overwrite --theme-version 1
 apt-theme generate assets\sources\apt-zig-dark-logo.png --output output\apt-Zig-Dark-2 --name 'Aptlantis-Zig-Dark-2' --overwrite --theme-version 1
+apt-theme generate assets\sources\apt-Aptlantis-logo.png --output output\Aptlantis-Logo --name 'Aptlantis-DesignSystem' --overwrite --theme-version 1
 
 apt-theme generate assets\sources\dnf-ada-logo.png --output output\dnf-Ada --name 'Aptlantis-Ada' --overwrite --theme-version 2
 apt-theme generate assets\sources\dnf-assembly-logo.png --output output\dnf-Assembly --name 'Aptlantis-Assembly' --overwrite --theme-version 2

@@ -5,7 +5,7 @@ from .colors import contrast, derive, readable
 
 DEFAULTS = {"windows_terminal": 20, "siyuan": 64, "typora": 40, "powerpoint": 24,
             "alacritty": 20, "notepad_plus_plus": 32, "sublime_text": 40,
-            "svg": 40, "syntax_highlighting": 32, "data_visualization": 48, "website": 112, "kmindz": 40, "markdown": 40, "codemirror5": 40, "codemirror6": 40}
+            "svg": 40, "syntax_highlighting": 32, "data_visualization": 48, "website": 112, "kmindz": 40, "markdown": 40, "codemirror5": 40, "codemirror6": 40, "mermaid": 24}
 ANSI = ("black", "red", "green", "yellow", "blue", "magenta", "cyan", "white")
 SYNTAX = ("keyword", "string", "number", "function", "type", "operator", "constant", "comment")
 TEXT_LIGHTNESS_DELTA = .385

@@ -18,7 +18,7 @@ class ArtifactNames:
             "notepad_plus_plus": native + ".xml", "sublime_text": native + ".sublime-color-scheme",
             "typora": native + ".css", "powerpoint": native + ".xml",
             "markdown": "markdown.css", "codemirror5": "theme.css", "codemirror6": "theme.mjs",
-            "website": "theme.css", "syntax_highlighting": "prism.css",
+            "website": "theme.css", "syntax_highlighting": "prism.css", "mermaid": "config.json",
             "data_visualization": native + ".mplstyle", "siyuan": "package.zip",
         }.get(target)
         self.paths, self.roles, self.exceptions = {}, {}, {}

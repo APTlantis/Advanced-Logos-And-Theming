@@ -6,7 +6,7 @@ Owner: Herb. Current stabilization decision: **2026-10-25**. Package 0.1.0 remai
 
 Produce image-derived dark themes from an independent canonical 32-color palette, with separate semantic assignments and hue-preserving native target adaptation. Preserve original artwork/provenance and verified recovery evidence.
 
-Pause new exporters and broad feature expansion. Review and improve the current structure in bounded batches while the operator tightens individual outputs. Retain all fifteen target IDs and application acceptance limits. Add a separate explicit-selection PNG-to-SVG finishing command that invokes the independently governed SESM embedder.
+The 2026-11-21 user request authorizes the bounded [Mermaid exporter](docs/MERMAID-TARGET.md) as a sixteenth default target. Other new exporters and broad feature expansion remain paused. Review and improve the current structure in bounded batches while the operator tightens individual outputs. Retain all fifteen target IDs and application acceptance limits. Add a separate explicit-selection PNG-to-SVG finishing command that invokes the independently governed SESM embedder.
 
 ## Implementation boundaries
 
