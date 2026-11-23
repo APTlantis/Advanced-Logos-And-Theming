@@ -8,6 +8,12 @@ The pipeline preserves original source bytes and selects/imports exactly 32 cano
 
 ## Read first
 
+- [Soft-ceiling comparison](pilot/surface-chroma-2026-11-23-soft-ceiling/index.html): five outputs for each of five themes, using T=.035/k=.25 for the additional output. Previous artifacts are preserved; [evidence](evidence/surface-chroma-2026-11-23-soft-ceiling/acceptance.json) separates static/browser results from native judgement.
+
+- [Five-theme surface comparison](pilot/surface-chroma-2026-11-23-codex/index.html): 2026-11-23 adds the user-supplied audited apt-Codex SiYuan output; previous four comparisons and supplied original artifacts remain byte-preserved. [Extension evidence](evidence/surface-chroma-2026-11-23-codex/acceptance.json).
+
+- [Surface chroma experiment](docs/SURFACE-CHROMA.md): authorized 2026-11-22, optional SiYuan-only conditioning and a fresh 16-variant comparison using the published marketplace BlueSlate control. Default output is byte-preserved; native judgement remains pending.
+
 - [Semantic text constraints](docs/OUTPUT-REFERENCE.md#semantic-text-constraints--2026-11-08): minimum 0.385 lightness delta, high-lightness hover chroma attenuation and retained measured sRGB contrast validation. [Validation](docs/VALIDATION.md) records 44 passing focused tests; historical runs and native acceptance remain separate.
 
 - [SiYuan component styling](docs/SIYUAN-STYLING.md) and [KMind compatibility](docs/KMINDZ-TARGET.md): 2026-11-02 output refinement, with a fresh three-theme pilot and [separate evidence](evidence/theme-refinement-2026-11-02/acceptance.json). No installation, activation, publication, or historical-run replacement.

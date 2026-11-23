@@ -35,6 +35,10 @@ def build(args):
     targets = args.targets.split(",")
     if len(set(targets)) != len(targets) or any(t not in DEFAULTS for t in targets):
         raise ValueError("Targets must be unique names from " + ", ".join(DEFAULTS))
+    from .surface_chroma import condition, validate_multiplier
+    surface_chroma = validate_multiplier(getattr(args, "surface_chroma", 1.0))
+    if surface_chroma != 1 and "siyuan" not in targets:
+        raise ValueError("--surface-chroma requires the siyuan target")
     imported = load_palette(source) if args.command == "import" else None
     name = args.name or (imported[1].get("theme", {}).get("name") if imported else None) or source.stem
     identity = resolve_identity(name, args.theme_version, source, imported[1] if imported else None)
@@ -62,6 +66,7 @@ def build(args):
         "target_oklch_lightness": semantic_settings.get("background_lightness", .20),
         "darkest_hex": min(colors.values(), key=lambda c: c["oklch"][0])["hex"]}
     results = [adapt(colors, roles, target, int(config.get("profiles", {}).get(target, {}).get("budget", DEFAULTS[target]))) for target in targets]
+    results = [condition(result, surface_chroma) if result["target"] == "siyuan" else result for result in results]
     output.parent.mkdir(parents=True, exist_ok=True)
     with staged_directory(output, prefix="apt-build-", overwrite=args.overwrite) as stage:
         stage.mkdir()

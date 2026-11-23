@@ -2,6 +2,8 @@
 
 Current refinement: 2026-11-02. This is one restrained dark style, with no intensity preset. Canonical palette values and global semantic assignments remain unchanged. `apt_theme/siyuan.py` owns component mappings and authored offline specimens; `targets.py` owns palette adaptation and budgets, and `exporters.py` retains native packaging.
 
+The separately authorized [2026-11-22 surface chroma experiment](SURFACE-CHROMA.md) optionally conditions eligible surface roles after adaptation. Default styling stays byte-identical; protected shared-token foreground/state/code/feedback uses retain original colors. It is a comparison experiment, not a replacement styling preset.
+
 ## Mapping contract
 
 Palette tokens, semantic aliases, and native component selectors are separate. The default budget remains 64; the current default uses 62 named tokens. Budgets from the existing 22-token minimum use deterministic base-token fallbacks. Aliases do not count as new palette colors. `tokens.json.siyuan` records the versioned mapping, actual selectors, token references, status collision, and pending native acceptance.

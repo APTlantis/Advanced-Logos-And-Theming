@@ -3,7 +3,7 @@ schema = "APTlantis Entity Manifest"
 schema_version = "2.4"
 manifest_type = "project"
 canonical_name = "Logos-And-Theming.manifest.toml"
-last_updated = "2026-11-21"
+last_updated = "2026-11-23"
 maintainer = "Herb"
 
 [entity]
@@ -44,6 +44,7 @@ stabilization_audit = "docs/STABILIZATION-AUDIT.md"
 svg_finishing_reference = "docs/SVG-FINISHING.md"
 output_naming_reference = "docs/OUTPUT-NAMING.md"
 chromatic_atlas_reference = "docs/CHROMATIC-ATLAS.md"
+surface_chroma_reference = "docs/SURFACE-CHROMA.md"
 mermaid_reference = "docs/MERMAID-TARGET.md"
 markdown_editors_reference = "docs/MARKDOWN-EDITORS.md"
 project_readmap = "PROJECT-READMAP.toml"
@@ -71,6 +72,9 @@ related_projects = ["SESM-Metadata-Embedder"]
 child_projects = []
 
 [verification]
+surface_chroma_evidence = "evidence/surface-chroma-2026-11-22/acceptance.json"
+surface_chroma_codex_evidence = "evidence/surface-chroma-2026-11-23-codex/acceptance.json"
+surface_chroma_soft_ceiling_evidence = "evidence/surface-chroma-2026-11-23-soft-ceiling/acceptance.json"
 mermaid_evidence = "evidence/mermaid-acceptance-2026-11-21.json"
 theme_refinement_evidence = "evidence/theme-refinement-2026-11-02/acceptance.json"
 visual_documentation_evidence = "docs/documentation-suite/visual-volumes-2026-10-31/validation/delivery.json"

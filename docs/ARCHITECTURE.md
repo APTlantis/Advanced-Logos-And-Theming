@@ -50,4 +50,6 @@ Current source/contracts take precedence over dated counts and filename examples
 
 ## Change and verification discipline
 
+The optional [surface chroma experiment](SURFACE-CHROMA.md) runs between SiYuan adaptation and export. It resolves eligibility through the SiYuan role registry, preserves excluded shared-token usages in native CSS, and leaves read-only Atlas unchanged.
+
 Refactor in bounded batches. Compare complete fresh generation/import artifact hashes before and after structural work. Native package bytes, canonical values and output discovery remain compatibility gates. Browser previews, native application import, installation and publication are distinct evidence. No current check authorizes modifying public copies.

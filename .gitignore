@@ -7991,3 +7991,13 @@ dist/
 !/tests/test_mermaid.py
 !/docs/MERMAID-TARGET.md
 !/evidence/mermaid-acceptance-2026-11-21.json
+
+# Optional SiYuan surface experiment (2026-11-22); generated pilot trees stay local.
+!/apt_theme/surface_chroma.py
+!/docs/SURFACE-CHROMA.md
+!/evidence/surface-chroma-2026-11-22/
+!/evidence/surface-chroma-2026-11-22/**
+!/evidence/surface-chroma-2026-11-23-codex/
+!/evidence/surface-chroma-2026-11-23-codex/**
+!/evidence/surface-chroma-2026-11-23-soft-ceiling/
+!/evidence/surface-chroma-2026-11-23-soft-ceiling/**

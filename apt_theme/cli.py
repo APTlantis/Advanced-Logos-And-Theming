@@ -31,6 +31,8 @@ def main(argv=None):
         p.add_argument("--name")
         p.add_argument("--theme-version", type=int, choices=range(1, 6), help="artwork generation: 1=apt, 2=dnf, 3=rpm, 4=yum, 5=eopkg")
         p.add_argument("--targets", default=",".join(DEFAULTS))
+        p.add_argument("--surface-chroma", type=float, default=1.0,
+                       help="experimental SiYuan surface OKLCH chroma multiplier (0..1; default 1 disables)")
         p.add_argument("--config", type=Path)
         p.add_argument("--compare", type=Path)
         p.add_argument("--overwrite", action="store_true")

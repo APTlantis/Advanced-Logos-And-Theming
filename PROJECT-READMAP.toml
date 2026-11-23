@@ -3,7 +3,7 @@ version = "1.0"
 
 [project]
 name = "Logos-And-Theming"
-generated_by = "Source-checked evaluator preparation 2026-10-10; Typora discovery extension 2026-10-11; dated operator presentation discovery 2026-10-17; version-aware naming discovery 2026-10-18; stabilization and SVG finishing 2026-10-25; visual documentation collection 2026-10-31; KMind compatibility and SiYuan component refinement 2026-11-02; authorized Mermaid output 2026-11-21"
+generated_by = "Source-checked evaluator preparation 2026-10-10; Typora discovery extension 2026-10-11; dated operator presentation discovery 2026-10-17; version-aware naming discovery 2026-10-18; stabilization and SVG finishing 2026-10-25; visual documentation collection 2026-10-31; KMind compatibility and SiYuan component refinement 2026-11-02; authorized Mermaid output 2026-11-21; optional SiYuan surface chroma experiment 2026-11-22"
 
 [budget]
 analyzer_file_budget = 25
@@ -398,6 +398,46 @@ reason = "Native config, palette preservation, deterministic fragments and CLI d
 [[secondary]]
 path = "docs/MERMAID-TARGET.md"
 reason = "Mermaid native contract, exact artifacts and host acceptance limits"
+
+[[secondary]]
+path = "docs/SURFACE-CHROMA.md"
+reason = "Optional SiYuan surface experiment, comparison command, published BlueSlate control and acceptance limits"
+
+[[secondary]]
+path = "apt_theme/surface_chroma.py"
+reason = "Registry-based conditioning after adaptation, exact default bypass and comparison measurements"
+
+[[secondary]]
+path = "tests/test_surface_chroma.py"
+reason = "Canonical/token preservation, excluded native uses, RGB contrast, disabled byte equality and target isolation"
+
+[[secondary]]
+path = "tools/surface_chroma_experiment.py"
+reason = "Explicit fresh four-variant comparisons and SHA-256 pinned marketplace control"
+
+[[secondary]]
+path = "tools/check_surface_chroma.cjs"
+reason = "Offline browser verification of selected specimens, protected colors and responsive comparison layout"
+
+[[secondary]]
+path = "tools/add_surface_chroma_run.py"
+reason = "Extend a fresh comparison copy from explicitly supplied audited SiYuan artifacts without semantic reassignment"
+
+[[secondary]]
+path = "tools/add_surface_chroma_ceiling.py"
+reason = "Add a fifth illustrative soft-ceiling output from each original baseline while preserving previous variants"
+
+[[evidence]]
+path = "evidence/surface-chroma-2026-11-23-soft-ceiling/acceptance.json"
+reason = "T=.035/k=.25 five-theme experiment, preserved artifacts, quantization outcomes and browser/native limits"
+
+[[evidence]]
+path = "evidence/surface-chroma-2026-11-23-codex/acceptance.json"
+reason = "Fifth apt-Codex comparison theme, exact existing/source preservation, contrast and browser/native limits"
+
+[[evidence]]
+path = "evidence/surface-chroma-2026-11-22/acceptance.json"
+reason = "Focused tests, complete pre-change default byte comparison, source preservation and browser/native boundaries"
 
 [[evidence]]
 path = "evidence/mermaid-acceptance-2026-11-21.json"

@@ -1,0 +1,73 @@
+test_bypass_validation_and_unrelated_targets (tests.test_surface_chroma.SurfaceChromaTests.test_bypass_validation_and_unrelated_targets) ... ok
+test_cli_exact_disabled_bytes_and_target_isolation (tests.test_surface_chroma.SurfaceChromaTests.test_cli_exact_disabled_bytes_and_target_isolation) ... ok
+test_eligibility_uses_semantic_registry (tests.test_surface_chroma.SurfaceChromaTests.test_eligibility_uses_semantic_registry) ... ok
+test_native_excluded_uses_of_shared_surfaces_keep_original (tests.test_surface_chroma.SurfaceChromaTests.test_native_excluded_uses_of_shared_surfaces_keep_original) ... ok
+test_new_failure_and_hierarchy_collapse_are_visible (tests.test_surface_chroma.SurfaceChromaTests.test_new_failure_and_hierarchy_collapse_are_visible) ... ok
+test_transform_only_registry_surfaces_and_preserve_lineage (tests.test_surface_chroma.SurfaceChromaTests.test_transform_only_registry_surfaces_and_preserve_lineage) ... ok
+test_budget_fallbacks_and_preservation (tests.test_siyuan.SiYuanTests.test_budget_fallbacks_and_preservation) ... ok
+test_declared_component_contrast_independently (tests.test_siyuan.SiYuanTests.test_declared_component_contrast_independently) ... ok
+test_native_package_and_external_specimen (tests.test_siyuan.SiYuanTests.test_native_package_and_external_specimen) ... ok
+test_native_scoping_and_user_layout_preservation (tests.test_siyuan.SiYuanTests.test_native_scoping_and_user_layout_preservation) ... ok
+test_status_change_is_target_local (tests.test_siyuan.SiYuanTests.test_status_change_is_target_local) ... ok
+test_exported_text_lightness_floor_and_contrast_across_hues (tests.test_pipeline.PipelineTests.test_exported_text_lightness_floor_and_contrast_across_hues) ... ok
+test_gamut_and_hue_derivation (tests.test_pipeline.PipelineTests.test_gamut_and_hue_derivation) ... ok
+test_generated_target_palette_names_and_review_links (tests.test_pipeline.PipelineTests.test_generated_target_palette_names_and_review_links) ... Generating image-derived dark themes...
+ok
+test_high_lightness_hover_chroma_attenuation (tests.test_pipeline.PipelineTests.test_high_lightness_hover_chroma_attenuation) ... ok
+test_import_roundtrip_determinism_and_overwrite (tests.test_pipeline.PipelineTests.test_import_roundtrip_determinism_and_overwrite) ... Generating image-derived dark themes...
+Generating image-derived dark themes...
+Error: Output already exists; use --overwrite explicitly
+Generating image-derived dark themes...
+ok
+test_invalid_input_config_and_nonpipeline_overwrite (tests.test_pipeline.PipelineTests.test_invalid_input_config_and_nonpipeline_overwrite) ... Generating image-derived dark themes...
+Error: Expected '=' after a key in a key/value pair (at line 1, column 9)
+Generating image-derived dark themes...
+Error: Unknown configuration section
+Generating image-derived dark themes...
+Error: Refusing to overwrite a non-pipeline directory
+ok
+test_json_envelope_and_bom_configuration (tests.test_pipeline.PipelineTests.test_json_envelope_and_bom_configuration) ... Generating image-derived dark themes...
+ok
+test_math_and_vector_conversion (tests.test_pipeline.PipelineTests.test_math_and_vector_conversion) ... ok
+test_native_exports_and_canonical_immutability (tests.test_pipeline.PipelineTests.test_native_exports_and_canonical_immutability) ... ok
+test_near_black_noise_does_not_consume_visible_color_slots (tests.test_pipeline.PipelineTests.test_near_black_noise_does_not_consume_visible_color_slots) ... ok
+test_powerpoint_metadata_repair_preserves_other_package_bytes (tests.test_pipeline.PipelineTests.test_powerpoint_metadata_repair_preserves_other_package_bytes) ... ok
+test_powerpoint_reference_hash_guard (tests.test_pipeline.PipelineTests.test_powerpoint_reference_hash_guard) ... ok
+test_powerpoint_template_failure_preserves_previous_output (tests.test_pipeline.PipelineTests.test_powerpoint_template_failure_preserves_previous_output) ... Generating image-derived dark themes...
+Error: PowerPoint template unavailable
+ok
+test_powerpoint_timestamp_type_namespace_is_preserved (tests.test_pipeline.PipelineTests.test_powerpoint_timestamp_type_namespace_is_preserved) ... ok
+test_selection_observed_exact32_and_determinism (tests.test_pipeline.PipelineTests.test_selection_observed_exact32_and_determinism) ... ok
+test_semantics_hue_suitability_overrides_and_findings (tests.test_pipeline.PipelineTests.test_semantics_hue_suitability_overrides_and_findings) ... ok
+test_strict_mode_still_writes_failed_results (tests.test_pipeline.PipelineTests.test_strict_mode_still_writes_failed_results) ... Generating image-derived dark themes...
+ok
+test_surface_identity_is_separate_from_black_anchor (tests.test_pipeline.PipelineTests.test_surface_identity_is_separate_from_black_anchor) ... ok
+test_transparency_monochrome_and_insufficient_colors (tests.test_pipeline.PipelineTests.test_transparency_monochrome_and_insufficient_colors) ... ok
+test_batch_output_and_collision_guards (tests.test_logo_tools.LogoToolTests.test_batch_output_and_collision_guards) ... Error: batch output directory must be outside the input tree
+ok
+test_ico_frames_and_collision (tests.test_logo_tools.LogoToolTests.test_ico_frames_and_collision) ... ok
+test_svg_embed_preserves_bytes_and_dimensions (tests.test_logo_tools.LogoToolTests.test_svg_embed_preserves_bytes_and_dimensions) ... ok
+test_svg_normalize_and_trace_dependency (tests.test_logo_tools.LogoToolTests.test_svg_normalize_and_trace_dependency) ... Error: [WinError 2] The system cannot find the file specified
+ok
+test_trace_output_contract_with_stub (tests.test_logo_tools.LogoToolTests.test_trace_output_contract_with_stub) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 33.881s
+
+OK
+Generated windows_terminal, notepad_plus_plus, website; 0 contrast failures. Review: C:\Users\ADMINI~1\AppData\Local\Temp\tmphk1s2p3k\generated\review.html
+Generated windows_terminal, siyuan, typora, powerpoint, alacritty, notepad_plus_plus, sublime_text, svg, syntax_highlighting, data_visualization, website, kmindz, markdown, codemirror5, codemirror6, mermaid; 0 contrast failures. Review: C:\Users\ADMINI~1\AppData\Local\Temp\tmps1vuv1jc\output\review.html
+Generated windows_terminal, siyuan, typora, powerpoint, alacritty, notepad_plus_plus, sublime_text, svg, syntax_highlighting, data_visualization, website, kmindz, markdown, codemirror5, codemirror6, mermaid; 0 contrast failures. Review: C:\Users\ADMINI~1\AppData\Local\Temp\tmps1vuv1jc\output\review.html
+Generated windows_terminal, siyuan, typora, powerpoint, alacritty, notepad_plus_plus, sublime_text, svg, syntax_highlighting, data_visualization, website, kmindz, markdown, codemirror5, codemirror6, mermaid; 435 contrast failures. Review: C:\Users\ADMINI~1\AppData\Local\Temp\tmp0qqv5yzu\strict\review.html
+CONVERTED C:\Users\ADMINI~1\AppData\Local\Temp\logo tools bz79rybt\wide logo.png -> C:\Users\ADMINI~1\AppData\Local\Temp\logo tools bz79rybt SVG results\wide logo.svg
+Processed 1 input(s); failures: 0
+CONVERTED C:\Users\ADMINI~1\AppData\Local\Temp\logo tools zorlpn87\wide logo.png -> C:\Users\ADMINI~1\AppData\Local\Temp\logo tools zorlpn87\icon.ico
+Processed 1 input(s); failures: 0
+SKIP exists: C:\Users\ADMINI~1\AppData\Local\Temp\logo tools zorlpn87\icon.ico
+Processed 1 input(s); failures: 0
+CONVERTED C:\Users\ADMINI~1\AppData\Local\Temp\logo tools jtmiz11r\wide logo.png -> C:\Users\ADMINI~1\AppData\Local\Temp\logo tools jtmiz11r\wrapped.svg
+Processed 1 input(s); failures: 0
+CONVERTED C:\Users\ADMINI~1\AppData\Local\Temp\logo tools obbdvhi4\wide logo.png -> C:\Users\ADMINI~1\AppData\Local\Temp\logo tools obbdvhi4\normalized.svg
+Processed 1 input(s); failures: 0
+CONVERTED C:\Users\ADMINI~1\AppData\Local\Temp\logo tools _yd9915q\wide logo.png -> C:\Users\ADMINI~1\AppData\Local\Temp\logo tools _yd9915q\traced.svg
+Processed 1 input(s); failures: 0

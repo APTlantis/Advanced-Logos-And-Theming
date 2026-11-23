@@ -6,6 +6,8 @@ Source reviewed 2026-10-16. A standalone read-only view of existing Logos-And-Th
 
 ## Generate and open
 
+The optional [surface chroma experiment](SURFACE-CHROMA.md) is a separate generation/comparison helper. `atlas` retains its snapshot-only contract and does not run conditioning or regenerate variants.
+
 ```powershell
 .venv/Scripts/python.exe -m apt_theme.cli atlas output --output pilot/chromatic-atlas-new
 ```

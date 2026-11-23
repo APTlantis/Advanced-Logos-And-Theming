@@ -1,5 +1,7 @@
 # Evaluator starting context — stabilization
 
+The 2026-11-22 authorized [surface chroma experiment](SURFACE-CHROMA.md) is opt-in and SiYuan-only; Atlas remains read-only. [Acceptance](../evidence/surface-chroma-2026-11-22/acceptance.json) records the 16-variant comparison, published BlueSlate control, default byte compatibility, focused tests and browser checks separately from native judgement.
+
 Source boundary: **2026-10-25**, package **0.1.0 local pilot**. Begin with [PROJECT-READMAP.toml](../PROJECT-READMAP.toml), [architecture](ARCHITECTURE.md), [audit](STABILIZATION-AUDIT.md) and [current acceptance](../evidence/stabilization-2026-10-25.json). The read map now has four mandatory and twenty-one priority records; the 25-file mandatory/priority budget is full. Secondary sources remain available for deeper review.
 
 The 2026-11-21 authorized [Mermaid target](MERMAID-TARGET.md) brings defaults to sixteen. The original fifteen native interfaces, canonical color contract and run formats remain stable. Read [Mermaid acceptance](../evidence/mermaid-acceptance-2026-11-21.json) separately from historical stabilization evidence. CLI presentation, pipeline orchestration, target adaptation and exporter dispatch now have separate owners. Shared transactions preserve rollback. The independent `finish` command processes explicit existing PNG selections; SESM ownership stays in the sibling project. [Finishing contract](SVG-FINISHING.md).

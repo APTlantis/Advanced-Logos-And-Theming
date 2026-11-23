@@ -19,6 +19,14 @@ ROLES = {
     'hover': 'primary_hover', 'pressed': 'primary_pressed',
     'warning': 'warning', 'error': 'error', 'success': 'success', 'info': 'info',
 }
+
+# Eligible large-area semantic roles resolve through ROLES; shared native tokens
+# also feed smaller components. This registry does not create extra colors.
+SURFACE_ROLES = {
+    'application_canvas': 'document', 'workspace': 'document',
+    'sidebar': 'panel', 'base_panel': 'panel',
+    'raised_panel': 'raised', 'overlay': 'raised',
+}
 SYNTAX = {
     'keyword': 'keyword', 'selector-tag': 'keyword', 'meta': 'keyword',
     'string': 'string', 'regexp': 'string', 'addition': 'success',
@@ -44,8 +52,19 @@ def role_tokens(tokens):
     aliases = {role: token if token in tokens else token.rsplit('_', 1)[0]
                for role, token in ROLES.items()}
     aliases['on_primary'] = max(('background', 'foreground'),
-                               key=lambda key: contrast(tokens[key], tokens['primary']))
+                               key=lambda key: contrast(original_surface(tokens[key]), tokens['primary']))
     return aliases
+
+
+def original_surface(token):
+    """Keep a shared surface's foreground/state uses fixed during experiments."""
+    return token.get('origin', {}).get('surface_conditioning', {}).get('original', token)
+
+
+def state_surface(selector):
+    # Preserve excluded uses of shared surface tokens: state, syntax and feedback.
+    return any(part in selector for part in (':hover', ':active', 'dock__item--active',
+        'NodeCodeBlock', '.hljs', 'span[data-type~="code"]', '.callout'))
 
 
 def component_rules():
@@ -114,10 +133,14 @@ def validate(result):
     """Check all declared foregrounds, including nested and selected surfaces."""
     tokens = result['tokens']
     on_primary = role_tokens(tokens)['on_primary']
-    ratio = contrast(tokens[on_primary], tokens['primary'])
-    result['checks'].append({'foreground': on_primary, 'background': 'primary',
+    primary_text = original_surface(tokens[on_primary])
+    ratio = contrast(primary_text, tokens['primary'])
+    check = {'foreground': on_primary, 'background': 'primary',
         'selector': '--b3-theme-on-primary', 'ratio': ratio, 'required': 4.5,
-        'pass': ratio + 1e-9 >= 4.5})
+        'pass': ratio + 1e-9 >= 4.5}
+    if primary_text is not tokens[on_primary]:
+        check['foreground_hex'] = primary_text['hex']
+    result['checks'].append(check)
     # Inherited text may occur inside tables, quotes, cards, or raised dialogs.
     for record in mapping(tokens)['components']:
         surfaces = ('background', 'panel', 'elevated', 'selection') if 'item--focus' in record['selector'] or 'list-item--focus' in record['selector'] else ('background', 'panel', 'elevated')
@@ -125,10 +148,14 @@ def validate(result):
             surfaces = (record['background'],)
         for bg in surfaces:
             fg = record['foreground']
-            ratio = contrast(tokens[fg], tokens[bg])
-            result['checks'].append({'foreground': fg, 'background': bg,
+            background = original_surface(tokens[bg]) if state_surface(record['selector']) else tokens[bg]
+            ratio = contrast(tokens[fg], background)
+            check = {'foreground': fg, 'background': bg,
                 'selector': record['selector'], 'ratio': ratio, 'required': 4.5,
-                'pass': ratio + 1e-9 >= 4.5})
+                'pass': ratio + 1e-9 >= 4.5}
+            if background is not tokens[bg]:
+                check['background_hex'] = background['hex']
+            result['checks'].append(check)
     for fg in ('primary', 'border'):
         for bg in ('background', 'panel', 'elevated'):
             ratio = contrast(tokens[fg], tokens[bg])
@@ -140,6 +167,11 @@ def validate(result):
 
 def theme_css(tokens):
     aliases = role_tokens(tokens)
+    def value(role, preserve=False):
+        token = tokens[aliases[role]]
+        if preserve and original_surface(token) is not token:
+            return original_surface(token)['hex']
+        return 'var(--apt-siyuan-' + role.replace('_', '-') + ')'
     css = DARK + ' {\n' + ''.join(f' --apt-siyuan-{role.replace("_", "-")}:var(--apt-{key.replace("_", "-")});\n' for role, key in aliases.items())
     native = {
         'theme-background': 'document', 'body-background': 'document', 'theme-surface': 'panel',
@@ -160,12 +192,12 @@ def theme_css(tokens):
     for status in ('warning', 'error', 'success', 'info'):
         native['card-' + status + '-color'] = status
         native['card-' + status + '-background'] = 'panel'
-    css += ''.join(f' --b3-{key}:var(--apt-siyuan-{role.replace("_", "-")});\n' for key, role in native.items()) + '}\n'
+    css += ''.join(f' --b3-{key}:{value(role, key in ("theme-on-primary", "list-hover", "toolbar-hover", "protyle-code-background") or key.startswith("card-") and key.endswith("-background"))};\n' for key, role in native.items()) + '}\n'
     for selector, fg, bg, extra in component_rules():
         selectors = DARK + ' :is(' + selector + ')'
         css += selectors + ' { color:var(--apt-siyuan-' + fg.replace('_', '-') + ');'
         if bg:
-            css += 'background-color:var(--apt-siyuan-' + bg.replace('_', '-') + ');'
+            css += 'background-color:' + value(bg, state_surface(selector)) + ';'
         css += extra + '}\n'
     for record in mapping(tokens)['components'][len(component_rules()):]:
         css += DARK + ' ' + record['selector'] + ' { color:var(--apt-' + record['foreground'].replace('_', '-') + '); }\n'

@@ -10,6 +10,8 @@ The 2026-11-21 user request authorizes the bounded [Mermaid exporter](docs/MERMA
 
 ## Implementation boundaries
 
+The 2026-11-22 request also authorizes the isolated [SiYuan surface chroma experiment](docs/SURFACE-CHROMA.md): opt-in conditioning, four variants per selected palette and a published marketplace BlueSlate control. It changes no canonical palette, default behavior, unrelated target or Atlas browser contract; manual comparison is the acceptance purpose.
+
 Keep the existing repository/package layout. Separate CLI presentation, orchestration, target adaptation and native output dispatch. Share bounded artifact validation and staged output commit/rollback without changing existing generate/import/Atlas contracts.
 
 Finishing defaults to preview. Explicit writes use a fresh destination and preserve all source runs/manifests. Raster wrapping retains PNG bytes; tracing requires compatible VTracer; editable palette SVGs require matching recorded structured data. Accurate asset roles, compact theme identity and provenance are embedded using the canonical SESM schema and safe profile. Full tool/settings/source evidence stays in the receipt.
