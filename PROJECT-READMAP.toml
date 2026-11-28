@@ -432,6 +432,10 @@ path = "evidence/surface-chroma-2026-11-23-soft-ceiling/acceptance.json"
 reason = "T=.035/k=.25 five-theme experiment, preserved artifacts, quantization outcomes and browser/native limits"
 
 [[evidence]]
+path = "evidence/surface-chroma-2026-11-23-threshold-cli.json"
+reason = "Direct generate/import threshold flag, exact disabled bytes, target isolation, invalid-input guards and compared-output parity"
+
+[[evidence]]
 path = "evidence/surface-chroma-2026-11-23-codex/acceptance.json"
 reason = "Fifth apt-Codex comparison theme, exact existing/source preservation, contrast and browser/native limits"
 

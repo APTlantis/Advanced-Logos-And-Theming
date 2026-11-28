@@ -6,6 +6,12 @@ Authorized 2026-11-22. This optional experiment tests surface relationships for 
 
 `generate` and `import` accept `--surface-chroma K`, a finite multiplier in `0..1`. Default `1` takes an exact bypass, including metadata and quantization. A non-default value requires `siyuan` among the selected targets and affects only that result. Existing output collision/transaction safeguards apply.
 
+Both commands also accept `--surface-chroma-threshold T` (finite, nonnegative) to compress only the excess above T. To use the compared illustrative soft ceiling, append **both** `--surface-chroma .25 --surface-chroma-threshold .035`. Without the threshold, the multiplier applies uniformly. Multiplier `1` still disables conditioning even when a threshold is supplied. Surface options require SiYuan among the targets; unrelated selected targets retain their outputs. Enabled soft-ceiling parameters are recorded in `run.json` and target reports.
+
+```powershell
+.\Invoke-AptTheme.ps1 import output\dnf-Julia\palette.toml --targets siyuan --surface-chroma .25 --surface-chroma-threshold .035 --output pilot\julia-soft-ceiling-new --json
+```
+
 ```powershell
 .\.venv\Scripts\python.exe -m apt_theme.cli import output\dnf-Julia\palette.toml --targets siyuan --surface-chroma .75 --name dnf-Julia-surface-c75 --output pilot\julia-surface-c75-new --json
 ```
@@ -46,7 +52,7 @@ The user-authorized fifth output uses `T=.035`, `k=.25` and the explicit continu
 
 `C_new = C_original` when `C_original <= T`; otherwise `C_new = T + k * (C_original - T)`.
 
-Requested L/H remain unchanged. This is an illustrative soft ceiling, not a hard cap: C can remain above T. Colors at/below T bypass conversion and retain exact token metadata. This policy is available through the isolated helper and optional `threshold` keyword of the conditioning function; ordinary CLI generation and the four uniform levels keep their existing behavior.
+Requested L/H remain unchanged. This is an illustrative soft ceiling, not a hard cap: C can remain above T. Colors at/below T bypass conversion and retain exact token metadata. The policy is available through the helper, the conditioning function's optional `threshold` keyword, and the `--surface-chroma-threshold` generate/import flag. Existing defaults and the four uniform levels keep their behavior.
 
 [Open the 25-output comparison](../pilot/surface-chroma-2026-11-23-soft-ceiling/index.html) or [machine report](../pilot/surface-chroma-2026-11-23-soft-ceiling/comparison.json). Each new `surface-soft-t0035-k025` package starts from its original baseline. All 20 prior outputs remain byte-identical in the copied collection, and the previous source collection stays unchanged. The published marketplace BlueSlate source package remains the control.
 

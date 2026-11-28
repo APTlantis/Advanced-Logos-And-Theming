@@ -33,6 +33,8 @@ def main(argv=None):
         p.add_argument("--targets", default=",".join(DEFAULTS))
         p.add_argument("--surface-chroma", type=float, default=1.0,
                        help="experimental SiYuan surface OKLCH chroma multiplier (0..1; default 1 disables)")
+        p.add_argument("--surface-chroma-threshold", type=float,
+                       help="optional SiYuan soft ceiling T: preserve C <= T, scale only excess above T using --surface-chroma")
         p.add_argument("--config", type=Path)
         p.add_argument("--compare", type=Path)
         p.add_argument("--overwrite", action="store_true")

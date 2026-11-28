@@ -35,10 +35,11 @@ def build(args):
     targets = args.targets.split(",")
     if len(set(targets)) != len(targets) or any(t not in DEFAULTS for t in targets):
         raise ValueError("Targets must be unique names from " + ", ".join(DEFAULTS))
-    from .surface_chroma import condition, validate_multiplier
+    from .surface_chroma import condition, validate_multiplier, validate_threshold
     surface_chroma = validate_multiplier(getattr(args, "surface_chroma", 1.0))
-    if surface_chroma != 1 and "siyuan" not in targets:
-        raise ValueError("--surface-chroma requires the siyuan target")
+    surface_chroma_threshold = validate_threshold(getattr(args, "surface_chroma_threshold", None))
+    if (surface_chroma != 1 or surface_chroma_threshold is not None) and "siyuan" not in targets:
+        raise ValueError("Surface chroma options require the siyuan target")
     imported = load_palette(source) if args.command == "import" else None
     name = args.name or (imported[1].get("theme", {}).get("name") if imported else None) or source.stem
     identity = resolve_identity(name, args.theme_version, source, imported[1] if imported else None)
@@ -66,7 +67,7 @@ def build(args):
         "target_oklch_lightness": semantic_settings.get("background_lightness", .20),
         "darkest_hex": min(colors.values(), key=lambda c: c["oklch"][0])["hex"]}
     results = [adapt(colors, roles, target, int(config.get("profiles", {}).get(target, {}).get("budget", DEFAULTS[target]))) for target in targets]
-    results = [condition(result, surface_chroma) if result["target"] == "siyuan" else result for result in results]
+    results = [condition(result, surface_chroma, threshold=surface_chroma_threshold) if result["target"] == "siyuan" else result for result in results]
     output.parent.mkdir(parents=True, exist_ok=True)
     with staged_directory(output, prefix="apt-build-", overwrite=args.overwrite) as stage:
         stage.mkdir()
@@ -93,6 +94,9 @@ def build(args):
                "artifact_manifests": {r["target"]: r["target"] + "/" + r["artifact_manifest"]["manifest"] for r in results},
                "targets": targets, "contrast_failures": failures, "semantic_findings": notices,
                "native_application_acceptance": "pending", "installation": "not performed"}
+        if surface_chroma_threshold is not None and surface_chroma != 1:
+            run["surface_conditioning"] = {"target": "siyuan", "mode": "illustrative_soft_ceiling",
+                "threshold": surface_chroma_threshold, "multiplier": surface_chroma}
         write_json(stage / "run.json", run)
     return run
 

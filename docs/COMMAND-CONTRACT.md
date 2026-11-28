@@ -2,6 +2,8 @@
 
 `generate`/`import` optionally accept `--surface-chroma K` (finite `0..1`, default `1` bypass). Non-default values require SiYuan among the targets and condition only eligible SiYuan surfaces; other targets, streams, strict-mode failures and collision safeguards retain their contracts. [Experiment and comparison helper](SURFACE-CHROMA.md).
 
+Add `--surface-chroma-threshold T` (finite, nonnegative) to preserve C at/below T and apply the multiplier only above T: `C_new = T + K*(C-T)`. The compared settings are `--surface-chroma .25 --surface-chroma-threshold .035`. Omitted threshold means uniform scaling; K=1 retains exact bypass. Threshold options require SiYuan among selected targets. Enabled soft-ceiling settings are included in the run summary; processing failures/strict-mode statuses retain their existing behavior.
+
 Package **0.1.0**, reviewed **2026-11-21**. Commands are `generate`, `import`, `atlas` and `finish`. The authorized [Mermaid addition](MERMAID-TARGET.md) brings defaults to sixteen. Existing generate/import/Atlas streams, exit statuses and overwrite behavior remain unchanged. [Architecture](ARCHITECTURE.md).
 
 Both generation entry points accept `--theme-version {1,2,3,4,5}` and require consistent identity evidence. Resolve actual target files through `run.json.artifact_manifests`; [OUTPUT-NAMING.md](OUTPUT-NAMING.md) supersedes historical generic target filenames and compatibility-copy examples below. Run-root filenames and required native package members retain their documented fixed names.

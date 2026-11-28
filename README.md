@@ -28,6 +28,8 @@ The [five-theme comparison with audited apt-Codex](pilot/surface-chroma-2026-11-
 
 [Compare a fifth soft-ceiling output for all five themes](pilot/surface-chroma-2026-11-23-soft-ceiling/index.html): T=.035, k=.25; only chroma above T is compressed. All previous outputs remain intact.
 
+Use that level directly with `generate` or `import` by adding `--surface-chroma .25 --surface-chroma-threshold .035`. The PowerShell launcher forwards both options. SiYuan must be included in the targets.
+
 [Mermaid](docs/MERMAID-TARGET.md) adds a reusable base-theme JSON configuration, frontmatter and legacy init fragments, and five complete diagram sources. Generation needs no Mermaid runtime; host rendering and visual acceptance remain separate.
 
 The [2026-11-02 output refinement](docs/SIYUAN-STYLING.md) adds scoped SiYuan component mappings and [KMind Zen compatibility](docs/KMINDZ-TARGET.md). Review the fresh [three-theme pilot](pilot/theme-refinement-2026-11-02-review/index.html); existing runs and public copies remain unchanged. Native import/apply/rendering remains pending.

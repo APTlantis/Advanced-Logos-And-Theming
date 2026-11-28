@@ -8001,3 +8001,4 @@ dist/
 !/evidence/surface-chroma-2026-11-23-codex/**
 !/evidence/surface-chroma-2026-11-23-soft-ceiling/
 !/evidence/surface-chroma-2026-11-23-soft-ceiling/**
+!/evidence/surface-chroma-2026-11-23-threshold-cli.json

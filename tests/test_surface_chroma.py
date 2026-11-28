@@ -15,6 +15,7 @@ from apt_theme.semantics import assign
 from apt_theme.siyuan import ROLES, theme_css, role_tokens
 from apt_theme.surface_chroma import condition, eligible, measurements, conditioned_chroma
 from apt_theme.targets import adapt
+from apt_theme.output_names import artifact_file
 
 
 def independent_ratio(a, b):
@@ -123,12 +124,14 @@ class SurfaceChromaTests(unittest.TestCase):
             before = source.read_bytes()
             args = ['import', str(source), '--targets', 'siyuan,windows_terminal', '--json']
             for directory, flag in [('default', []), ('disabled', ['--surface-chroma', '1']),
+                                    ('disabled-threshold', ['--surface-chroma', '1', '--surface-chroma-threshold', '.035']),
                                     ('matte', ['--surface-chroma', '.5'])]:
                 with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
                     self.assertEqual(main(args + ['--output', str(root / directory)] + flag), 0)
             def files(folder):
                 return {p.relative_to(folder).as_posix(): p.read_bytes() for p in folder.rglob('*') if p.is_file()}
             self.assertEqual(files(root / 'default'), files(root / 'disabled'))
+            self.assertEqual(files(root / 'default'), files(root / 'disabled-threshold'))
             self.assertEqual(files(root / 'default' / 'windows_terminal'), files(root / 'matte' / 'windows_terminal'))
             self.assertEqual((root / 'default' / 'palette.toml').read_bytes(), (root / 'matte' / 'palette.toml').read_bytes())
             self.assertEqual((root / 'matte' / 'source' / source.name).read_bytes(), before)
@@ -137,3 +140,34 @@ class SurfaceChromaTests(unittest.TestCase):
                 self.assertEqual(main(['import', str(source), '--targets', 'windows_terminal',
                     '--surface-chroma', '.5', '--output', str(root / 'invalid')]), 1)
             self.assertFalse((root / 'invalid').exists())
+
+    def test_cli_soft_ceiling_and_invalid_threshold_guards(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            colors = copy.deepcopy(self.colors)
+            colors['color_01'] = from_rgb([25, 8, 58], weight=1)
+            source = root / 'apt-fixture.toml'
+            source.write_text(palette_toml(colors, 'apt-Fixture', 'fixture'), encoding='utf-8')
+            config = root / 'config.toml'
+            config.write_text('[overrides]\nbackground = "color_01"\n', encoding='utf-8')
+            args = ['import', str(source), '--targets', 'siyuan,windows_terminal', '--config', str(config), '--json']
+            for name, flags in [('default', []), ('soft', ['--surface-chroma', '.25', '--surface-chroma-threshold', '.035'])]:
+                with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                    self.assertEqual(main(args + ['--output', str(root / name)] + flags), 0)
+            baseline = json.loads(artifact_file(root / 'default', 'siyuan', 'tokens.json').read_text())
+            result = json.loads(artifact_file(root / 'soft', 'siyuan', 'tokens.json').read_text())
+            self.assertGreater(baseline['tokens']['background']['oklch'][1], .035)
+            expected = condition(baseline, .25, threshold=.035)
+            self.assertEqual(result['tokens'], expected['tokens'])
+            self.assertEqual(result['surface_conditioning']['transformation']['threshold'], .035)
+            run = json.loads((root / 'soft' / 'run.json').read_text())
+            self.assertEqual(run['surface_conditioning']['mode'], 'illustrative_soft_ceiling')
+            for p in (root / 'default' / 'windows_terminal').iterdir():
+                self.assertEqual(p.read_bytes(), (root / 'soft' / 'windows_terminal' / p.name).read_bytes())
+            for name in ('palette.toml', 'semantics.json'):
+                self.assertEqual((root / 'default' / name).read_bytes(), (root / 'soft' / name).read_bytes())
+            for i, (targets, threshold) in enumerate([('siyuan', '-.1'), ('siyuan', 'nan'), ('siyuan', 'inf'), ('windows_terminal', '.035')]):
+                dest = root / ('invalid-' + str(i))
+                with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                    self.assertEqual(main(['import', str(source), '--targets', targets, '--surface-chroma-threshold', threshold, '--output', str(dest)]), 1)
+                self.assertFalse(dest.exists())

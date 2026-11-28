@@ -75,6 +75,7 @@ child_projects = []
 surface_chroma_evidence = "evidence/surface-chroma-2026-11-22/acceptance.json"
 surface_chroma_codex_evidence = "evidence/surface-chroma-2026-11-23-codex/acceptance.json"
 surface_chroma_soft_ceiling_evidence = "evidence/surface-chroma-2026-11-23-soft-ceiling/acceptance.json"
+surface_chroma_threshold_cli_evidence = "evidence/surface-chroma-2026-11-23-threshold-cli.json"
 mermaid_evidence = "evidence/mermaid-acceptance-2026-11-21.json"
 theme_refinement_evidence = "evidence/theme-refinement-2026-11-02/acceptance.json"
 visual_documentation_evidence = "docs/documentation-suite/visual-volumes-2026-10-31/validation/delivery.json"
