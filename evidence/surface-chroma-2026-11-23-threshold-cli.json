@@ -1,0 +1,34 @@
+{
+  "schema": "aptlantis.surface-threshold-cli-acceptance.v1",
+  "date": "2026-11-23",
+  "timezone": "America/New_York",
+  "scope": "Expose the existing illustrative soft ceiling through generate/import flags",
+  "flags": "--surface-chroma .25 --surface-chroma-threshold .035",
+  "policy": {
+    "target": "siyuan",
+    "mode": "illustrative_soft_ceiling",
+    "threshold": 0.035,
+    "multiplier": 0.25
+  },
+  "focused_tests": {
+    "count": 37,
+    "status": "passed",
+    "environment": "outside sandbox",
+    "log": ".build/surface-threshold-cli-tests.log",
+    "log_sha256": "84d1b0fa6d4b525696f12f7dcc0574e9b0eaf1e54403a39c7123d1d2db3370e1"
+  },
+  "checks": [
+    "CLI conditioning matches library soft ceiling",
+    "Julia CLI tokens exactly match the previous soft-ceiling comparison",
+    "Disabled K=1 preserves complete output bytes even with threshold supplied",
+    "Unrelated Windows Terminal artifacts and canonical/semantic outputs remain byte-identical",
+    "Negative/nonfinite thresholds and non-SiYuan selections fail before output writes"
+  ],
+  "smoke_output": ".build/surface-threshold-cli-smoke",
+  "native_application_acceptance": "pending",
+  "existing_comparisons": "not regenerated or modified",
+  "public_copies": "unchanged",
+  "installation": "not performed",
+  "publication": "not performed",
+  "governance": "Direct CLI contracts/read map updated; project identity, ownership, lifecycle and roots unchanged, so parent/root records need no updates"
+}
