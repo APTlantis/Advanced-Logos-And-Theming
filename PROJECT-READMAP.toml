@@ -3,6 +3,8 @@ version = "1.0"
 
 [project]
 name = "Logos-And-Theming"
+operating_record = "E:/CITY-HALL/bootstrap-completion.toml"
+workspace_manifest = "E:/Visual-Engineering.manifest.toml"
 generated_by = "Source-checked evaluator preparation 2026-10-10; Typora discovery extension 2026-10-11; dated operator presentation discovery 2026-10-17; version-aware naming discovery 2026-10-18; stabilization and SVG finishing 2026-10-25; visual documentation collection 2026-10-31; KMind compatibility and SiYuan component refinement 2026-11-02; authorized Mermaid output 2026-11-21; optional SiYuan surface chroma experiment 2026-11-22"
 
 [budget]

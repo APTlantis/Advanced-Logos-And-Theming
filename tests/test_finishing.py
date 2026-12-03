@@ -23,6 +23,8 @@ from apt_theme.transactions import staged_directory
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parent / 'SESM-Metadata-Embedder'
 STANDARD = Path('D:/.city_hall/SESM')
+if not PROJECT.is_dir():
+    PROJECT = Path('D:/CTS/SESM-Metadata-Embedder')
 
 
 class FinishingTests(unittest.TestCase):

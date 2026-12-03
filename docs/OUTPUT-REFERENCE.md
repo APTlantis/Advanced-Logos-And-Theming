@@ -318,7 +318,7 @@ Converter switches include recursion, output placement, overwrite/dry-run and ex
 
 Tracing changes representation and may change appearance/color detail. Current focused tests use a VTracer stub to verify invocation/output handling; they do not validate actual tracing quality. Asset originals/provenance must remain preserved separately. Atlas display is an existing catalog utility, not proof of canonical theme contrast, trusted arbitrary-SVG sanitization or native import.
 
-SESM embedding/registry/schema checks are supplied by [SESM-Metadata-Embedder](../../SESM-Metadata-Embedder/README.md) and canonical City Hall validation. They are not automatically performed by `apt-theme` or the SVG composition exporter. Ownership and metadata acceptance remain separate.
+Use [SESM-Metadata-Embedder](D:/CTS/SESM-Metadata-Embedder/README.md) and canonical City Hall validation for SVG embedding, registry, and schema checks. The finishing command accepts explicit paths for both tools.
 
 ## Dependencies, packaging and delivery
 

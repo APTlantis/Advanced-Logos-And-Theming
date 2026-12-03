@@ -1,6 +1,6 @@
 # Logos-And-Theming proposal
 
-Owner: Herb. Current stabilization decision: **2026-10-25**. Package 0.1.0 remains a local pilot. The original proposal and accumulated extension notes are preserved byte-for-byte in [the dated snapshot](docs/history/stabilization-2026-10-25/Project-Proposal.md).
+Owner: Herb. Package 0.1.0 remains a local pilot. The **2026-12-03** placement decision establishes this checkout as the day-to-day pipeline for Aptlantis Visual Engineering and incorporates the production SiYuan utilization analyzer. The original proposal and accumulated extension notes are preserved byte-for-byte in [the dated snapshot](docs/history/stabilization-2026-10-25/Project-Proposal.md).
 
 ## Purpose and current direction
 
@@ -24,4 +24,4 @@ Establish a reliable test environment before behavior changes. Compare complete 
 
 Verify four representative finishing samples with real SESM validation, browser rendering and exact palette data checks. Preserve warning classifications and distinguish native import and real tracing fidelity from static/stub/browser evidence. Current results and limitations are recorded in [stabilization acceptance](evidence/stabilization-2026-10-25.json).
 
-Preserve historical runs, original source bytes, migration archives and prior documentation snapshots. No entity relocation or parent registration change is proposed.
+Preserve historical runs, original source bytes, migration archives and prior documentation snapshots. The [E: bootstrap acceptance record](../../CITY-HALL/bootstrap-completion.toml) tracks verification of workspace registration, collections, tooling, and services.

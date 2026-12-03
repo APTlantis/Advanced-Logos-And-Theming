@@ -1,5 +1,11 @@
 # Theme review hosting
 
+## Current publishing route
+
+The public hostname serves the Gen Three Logos-Themes collection. Its working source and serving snapshot are registered under [Visual Engineering publishing](E:/PUBLISHING/Logos-Themes/Project-README.md). See the [WDS deployment record](E:/CITY-HALL/migrations/logos-themes-gen-three-2026-12-03/Deployment-Record.md) for the active mount and verification. The original direct-output hub below is historical.
+
+## Historical direct-output hub
+
 The review hub is publicly served at [themes.aptlantis.net](https://themes.aptlantis.net/) directly from `D:\CTS\Logos-And-Theming\output`. The source directory remains owned by this project. Origin routing and service lifecycle belong to `A:\webserver`; no output assets are copied into `A:\aptlantis.net\dist`.
 
 ## Serving contract

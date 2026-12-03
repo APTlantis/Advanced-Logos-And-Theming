@@ -3,7 +3,7 @@ schema = "APTlantis Entity Manifest"
 schema_version = "2.4"
 manifest_type = "project"
 canonical_name = "Logos-And-Theming.manifest.toml"
-last_updated = "2026-11-23"
+last_updated = "2026-12-03"
 maintainer = "Herb"
 
 [entity]
@@ -25,18 +25,22 @@ primary_standard = "CTS"
 primary_standard_path = "D:/.city_hall/CTS/README.md"
 additional_standards = ["WGS", "PPS"]
 additional_standard_paths = ["D:/.city_hall/WGS/README.md", "D:/.city_hall/PPS/README.md"]
-inherits_from = "D:/CTS/CTS.manifest.toml"
+inherits_from = "E:/PIPELINES/PIPELINES.manifest.toml"
+delegated_authority = "E:/CITY-HALL/CITY-HALL.manifest.toml"
 
 [lifecycle]
 notes = "Mermaid authorized as the sixteenth default target on 2026-11-21; other exporter expansion remains paused. SVG finishing is a separate asset utility."
 state = "active"
 created = "2026-10-08"
-last_updated = "2026-10-25"
+last_updated = "2026-12-03"
 last_reviewed = "2026-10-25"
 maintainer = "Herb"
 
 [paths]
-root = "D:\\CTS\\Logos-And-Theming"
+root = "E:/PIPELINES/Logos-And-Theming"
+artwork = "E:/CREATIVE-ASSETS"
+artifacts = "E:/THEME-OUTPUTS"
+evaluations = "E:/EVALUATIONS"
 
 [documentation]
 architecture_reference = "docs/ARCHITECTURE.md"
@@ -65,10 +69,13 @@ siyuan_styling_reference = "docs/SIYUAN-STYLING.md"
 siyuan_visual_fixture = "docs/examples/siyuan-visual-test/SiYuan-Visual-Test.md"
 output_reference = "docs/OUTPUT-REFERENCE.md"
 testing_reference = "docs/TESTING-REFERENCE.md"
+token_utilization = "docs/TOKEN-UTILIZATION.md"
+operating_record = "E:/CITY-HALL/bootstrap-completion.toml"
 
 [relationships]
-parent = "D:/CTS"
-related_projects = ["SESM-Metadata-Embedder"]
+parent = "E:/PIPELINES"
+related_projects = ["D:/CTS/SESM-Metadata-Embedder"]
+legacy_checkout = "D:/CTS/Logos-And-Theming"
 child_projects = []
 
 [verification]

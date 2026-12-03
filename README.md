@@ -10,10 +10,12 @@ Explore [eight themed visual documentation volumes](docs/documentation-suite/vis
 
 Python 3.12+ and ImageMagick are required for image generation. Setup creates the project-local environment from locked dependencies; runtime generation needs no Node or network access.
 
+Use the [Visual Engineering volume paths](../../INDEX.md) for new artwork, output and evaluation work. Database-backed evaluation uses the E: catalog endpoint from the [bootstrap completion record](../../CITY-HALL/bootstrap-completion.toml).
+
 ```powershell
 .\Setup.ps1
-.\Invoke-AptTheme.ps1 generate artwork.png --name dnf-Example --output output\example-new --strict
-.\Invoke-AptTheme.ps1 import palette.toml --theme-version 2 --output output\example-import --targets windows_terminal --json
+.\Invoke-AptTheme.ps1 generate E:/CREATIVE-ASSETS/sources/gen-three/aptlantis-ada-v1-logo.png --theme-version 1 --name Aptlantis-Ada-v1 --output E:/THEME-OUTPUTS/pilot/ada-example --json
+.\Invoke-AptTheme.ps1 import E:/THEME-OUTPUTS/pilot/ada-example/palette.toml --theme-version 1 --output E:/THEME-OUTPUTS/pilot/ada-example-import --targets windows_terminal --json
 ```
 
 Use a fresh output directory. `--overwrite` permits replacement of an existing pipeline run; a non-pipeline nonempty directory is refused. Completed builds are staged and failed replacement restores the prior run. Successful replacement removes the prior run, so retain dated destinations when history is needed.
@@ -46,9 +48,9 @@ Native editor, PowerPoint, SVG, browser and Matplotlib acceptance are distinct. 
 
 ```powershell
 # Read-only selection/schema preview.
-.\Invoke-AptTheme.ps1 finish docs\examples\finish-selected.toml --output .build\svg-review --json
+.\Invoke-AptTheme.ps1 finish docs\examples\finish-selected.toml --output .build\svg-review --sesm-project D:/CTS/SESM-Metadata-Embedder --json
 # Explicitly write to that still-fresh destination.
-.\Invoke-AptTheme.ps1 finish docs\examples\finish-selected.toml --output .build\svg-review --write --json
+.\Invoke-AptTheme.ps1 finish docs\examples\finish-selected.toml --output .build\svg-review --sesm-project D:/CTS/SESM-Metadata-Embedder --write --json
 ```
 
 Choose faithful raster wrapping, explicit VTracer tracing, or editable palette geometry from matching recorded data. The command invokes the independently governed sibling SESM embedder and canonical safe-profile validator. Source runs remain unchanged. The receipt separates schema validation, safe-profile warnings and native acceptance. [Full finishing contract](docs/SVG-FINISHING.md).

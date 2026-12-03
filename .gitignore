@@ -8002,3 +8002,8 @@ dist/
 !/evidence/surface-chroma-2026-11-23-soft-ceiling/
 !/evidence/surface-chroma-2026-11-23-soft-ceiling/**
 !/evidence/surface-chroma-2026-11-23-threshold-cli.json
+
+# SiYuan token utilization analyzer and operator contracts.
+!/apt_theme/utilization/
+!/docs/TOKEN-UTILIZATION.md
+!/docs/SIYUAN-UTILIZATION-COMPARISON.md

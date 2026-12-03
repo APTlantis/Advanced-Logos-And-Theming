@@ -13,4 +13,4 @@ ICO supports frame sizes, contain/crop fitting, background, filtering, overwrite
 
 Converter exit codes: 0 means no failures, including skipped existing outputs; 1 means an input failed; 2 means invalid setup/dependency/arguments. Actions go to stdout and errors to stderr. `--dry-run` performs no writes.
 
-SESM metadata embedding belongs to [SESM-Metadata-Embedder](../../SESM-Metadata-Embedder/README.md). Its registry and explicit asset-root invocation are documented there. The pre-migration combined help is retained in `legacy-tools/logo-tools-help.md` and the verified archives; its old paths are historical.
+SESM metadata embedding belongs to [SESM-Metadata-Embedder](D:/CTS/SESM-Metadata-Embedder/README.md). Its registry and explicit asset-root invocation are documented there. The pre-migration combined help is retained in `legacy-tools/logo-tools-help.md` and the verified archives.

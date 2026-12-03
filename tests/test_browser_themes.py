@@ -17,7 +17,7 @@ class BrowserThemeTests(unittest.TestCase):
 
     def test_defaults_budgets_and_deterministic_exports(self):
         before=copy.deepcopy(self.colors)
-        self.assertEqual(len(DEFAULTS),15)
+        self.assertEqual(len(DEFAULTS), 16)
         with tempfile.TemporaryDirectory() as temp:
             for target in TARGETS:
                 self.assertEqual(DEFAULTS[target],40)

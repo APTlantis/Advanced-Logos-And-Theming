@@ -1,8 +1,8 @@
 # Logos-And-Theming
 
-Reviewed **2026-11-21**. Owner: Herb. CTS project group, **0.1.0 local pilot**. Mermaid is an authorized sixteenth target; other exporter expansion remains paused for output refinement and codebase stabilization. Identity, physical root, ownership and release stage remain unchanged.
+Reviewed **2026-12-03**. Owner: Herb. CTS project group and **0.1.0 local pilot**. This E: checkout is the working home for new development within [Aptlantis Visual Engineering](../../INDEX.md). Mermaid is the authorized sixteenth target. Other exporter expansion remains paused while existing outputs are refined.
 
-The group owns image-to-theme generation, artwork/catalogs, ICO/SVG conversion and atlas utilities. SVG metadata authoring remains independently governed by [SESM-Metadata-Embedder](../SESM-Metadata-Embedder/README.md). Finishing integrates that tool through its existing explicit root/configuration/write interface; it does not absorb the sibling project.
+The group owns image-to-theme generation, ICO/SVG conversion, Atlas snapshots, and [SiYuan token utilization analysis](docs/TOKEN-UTILIZATION.md). SVG finishing uses the independently governed [SESM-Metadata-Embedder](D:/CTS/SESM-Metadata-Embedder/README.md) through its explicit project, configuration, and write arguments.
 
 The pipeline preserves original source bytes and selects/imports exactly 32 canonical colors. Semantic roles and dark target adaptation remain separate, without new hue families. The fifteen existing targets retain their native contracts, naming, token budgets and package resources. The additional [Mermaid target](docs/MERMAID-TARGET.md) writes native configuration and diagram sources using the same dark palette lineage. `finish` is an independent command for explicitly selected existing PNGs, with preview by default and fresh staged output on `--write`.
 
@@ -28,6 +28,6 @@ The pipeline preserves original source bytes and selects/imports exactly 32 cano
 
 The stabilization baseline captured 356 files each from generation and import across all fifteen targets. Complete hashes are compared after refactoring. The new finishing checks cover source preservation, exact palette fills/order/lineage, real SESM schema/safe validation, warning handling and output recovery. Native SVG editor import, real VTracer fidelity and publication remain separate, unperformed gates unless explicitly recorded in acceptance.
 
-`assets/` and `output/` are ignored local collections; `pilot/`, historical presentations, Theming Index, legacy implementations and verified recovery archives remain preserved. [Hosting operations](docs/HOSTING.md) govern public-copy changes separately. No public delivery status was rechecked during stabilization.
+`assets/` and `output/` contain the copied checkout's historical local collections. Use [the volume index](../../INDEX.md) for current artwork, output, and evaluation paths. [Hosting operations](docs/HOSTING.md) document the separate D: publishing integration.
 
-No parent registration or root navigation change is needed because project identity/ownership/roots are unchanged. Prior overview bytes are retained in [the dated snapshot](docs/history/stabilization-2026-10-25/Project-README.md).
+The [volume bootstrap record](../../CITY-HALL/bootstrap-completion.toml) tracks the new registration and operational checks. Prior overview bytes are retained in [the dated snapshot](docs/history/stabilization-2026-10-25/Project-README.md).

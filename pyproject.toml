@@ -7,13 +7,17 @@ name = "aptlantis-theme-pipeline"
 version = "0.1.0"
 description = "Image-derived dark palettes and native application themes"
 requires-python = ">=3.12"
-dependencies = ["numpy>=2,<3", "scikit-learn>=1.6,<2", "coloraide>=8,<9", "Pillow>=11,<13"]
+dependencies = ["numpy>=2,<3", "scikit-learn>=1.6,<2", "coloraide>=8,<9", "Pillow>=11,<13", "tinycss2==1.5.1"]
+
+[project.optional-dependencies]
+mongo = ["pymongo>=4,<5"]
 
 [project.scripts]
 apt-theme = "apt_theme.cli:main"
+apt-token-utilization = "apt_theme.utilization.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["apt_theme*"]
 
 [tool.setuptools.package-data]
-apt_theme = ["*.mjs", "templates/*.pptx", "templates/*.json", "vendor/prism/*", "vendor/browser-themes/*", "atlas_assets/*", "examples/syntax/*"]
+apt_theme = ["*.mjs", "templates/*.pptx", "templates/*.json", "vendor/prism/*", "vendor/browser-themes/*", "atlas_assets/*", "examples/syntax/*", "utilization/data/*.json"]
