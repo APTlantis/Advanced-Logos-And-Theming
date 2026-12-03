@@ -1,0 +1,15 @@
+{
+  "artifact_id": "gen-two:apt-Clojure:siyuan",
+  "source_relative_directory": "output/gen-two/apt-Clojure/siyuan",
+  "sha256": {
+    "theme.css": "5e4585c78d9eb00b1960abf95b2c9ebf1262cb06aecbcb87130b971620209473",
+    "apt-clojure-siyuan-tokens.json": "320884e9fbb8b269209e941684dc5b28aa933e7174fa1e5fb10e801c4e9889b4"
+  },
+  "expected": {
+    "semantic_tokens": 62,
+    "unique_colors": 35,
+    "directly_referenced_tokens": 28,
+    "without_direct_reference": 34,
+    "var_occurrences": 166
+  }
+}

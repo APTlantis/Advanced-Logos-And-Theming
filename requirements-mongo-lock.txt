@@ -1,0 +1,3 @@
+# Optional MongoDB adapter; install after requirements-lock.txt
+dnspython==2.9.2
+pymongo==4.20.1

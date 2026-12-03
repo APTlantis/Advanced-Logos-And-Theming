@@ -1,0 +1,196 @@
+:root {
+  --apt-background: #02151D;
+  --apt-foreground: #FEFEFB;
+  --apt-panel: #101E23;
+  --apt-elevated: #19272D;
+  --apt-muted: #48A378;
+  --apt-primary: #92DA8E;
+  --apt-secondary: #7594A4;
+  --apt-selection: #153615;
+  --apt-selection-text: #FEFEFB;
+  --apt-border: #328F65;
+  --apt-warning: #B5F39C;
+  --apt-error: #D9FFCB;
+  --apt-success: #92DA8E;
+  --apt-info: #5FC3F8;
+  --apt-keyword: #56BF86;
+  --apt-string: #7594A4;
+  --apt-number: #DCFCD2;
+  --apt-function: #648FFC;
+  --apt-type: #5FC3F8;
+  --apt-operator: #64A274;
+  --apt-constant: #3BA1B0;
+  --apt-comment: #48A378;
+  --apt-primary-hover: #B4E6B1;
+  --apt-secondary-hover: #86A5B5;
+  --apt-warning-hover: #D6FFC6;
+  --apt-error-hover: #F6FFF3;
+  --apt-success-hover: #B4E6B1;
+  --apt-info-hover: #86D3FF;
+  --apt-primary-pressed: #81C87D;
+  --apt-secondary-pressed: #7594A4;
+  --apt-warning-pressed: #A3E18B;
+  --apt-error-pressed: #B6F49D;
+  --apt-success-pressed: #81C87D;
+  --apt-info-pressed: #4CB1E5;
+  --apt-primary-subdued: #81B57E;
+  --apt-secondary-subdued: #7F95A2;
+  --apt-warning-subdued: #A0CD8F;
+  --apt-error-subdued: #B3E0A1;
+  --apt-success-subdued: #81B57E;
+  --apt-info-subdued: #5CA1C7;
+  --apt-foreground-on-panel: #FEFEFB;
+  --apt-foreground-on-elevated: #FEFEFB;
+  --apt-muted-on-panel: #3F9A6F;
+  --apt-muted-on-elevated: #48A378;
+  --apt-primary-on-panel: #92DA8E;
+  --apt-primary-on-elevated: #92DA8E;
+  --apt-keyword-on-panel: #56BF86;
+  --apt-keyword-on-elevated: #56BF86;
+  --apt-string-on-panel: #6D8B9B;
+  --apt-string-on-elevated: #7594A4;
+  --apt-number-on-panel: #DCFCD2;
+  --apt-number-on-elevated: #DCFCD2;
+  --apt-function-on-panel: #648FFC;
+  --apt-function-on-elevated: #648FFC;
+  --apt-type-on-panel: #5FC3F8;
+  --apt-type-on-elevated: #5FC3F8;
+  --apt-operator-on-panel: #599669;
+  --apt-operator-on-elevated: #64A274;
+  --apt-constant-on-panel: #329AA8;
+  --apt-constant-on-elevated: #3BA1B0;
+  --apt-comment-on-panel: #3F9A6F;
+  --apt-comment-on-elevated: #48A378;
+}
+html[data-theme-mode='dark'] {
+ --apt-siyuan-document:var(--apt-background);
+ --apt-siyuan-panel:var(--apt-panel);
+ --apt-siyuan-raised:var(--apt-elevated);
+ --apt-siyuan-body:var(--apt-foreground);
+ --apt-siyuan-heading:var(--apt-foreground);
+ --apt-siyuan-subheading:var(--apt-secondary);
+ --apt-siyuan-minor-heading:var(--apt-type);
+ --apt-siyuan-metadata:var(--apt-muted);
+ --apt-siyuan-link:var(--apt-primary);
+ --apt-siyuan-reference:var(--apt-secondary);
+ --apt-siyuan-code:var(--apt-constant);
+ --apt-siyuan-border:var(--apt-border);
+ --apt-siyuan-selected:var(--apt-selection);
+ --apt-siyuan-selected-text:var(--apt-selection-text);
+ --apt-siyuan-hover:var(--apt-primary-hover);
+ --apt-siyuan-pressed:var(--apt-primary-pressed);
+ --apt-siyuan-warning:var(--apt-warning);
+ --apt-siyuan-error:var(--apt-error);
+ --apt-siyuan-success:var(--apt-success);
+ --apt-siyuan-info:var(--apt-info);
+ --apt-siyuan-on-primary:var(--apt-background);
+ --b3-theme-background:var(--apt-siyuan-document);
+ --b3-body-background:var(--apt-siyuan-document);
+ --b3-theme-surface:var(--apt-siyuan-panel);
+ --b3-theme-surface-light:var(--apt-siyuan-raised);
+ --b3-theme-on-background:var(--apt-siyuan-body);
+ --b3-theme-on-surface:var(--apt-siyuan-metadata);
+ --b3-theme-on-surface-light:var(--apt-siyuan-metadata);
+ --b3-theme-on-surface-lighter:var(--apt-siyuan-metadata);
+ --b3-theme-primary:var(--apt-siyuan-link);
+ --b3-theme-on-primary:var(--apt-siyuan-on-primary);
+ --b3-theme-primary-light:var(--apt-siyuan-selected);
+ --b3-theme-primary-lighter:var(--apt-siyuan-selected);
+ --b3-theme-primary-lightest:var(--apt-siyuan-selected);
+ --b3-theme-secondary:var(--apt-siyuan-reference);
+ --b3-theme-error:var(--apt-siyuan-error);
+ --b3-theme-success:var(--apt-siyuan-success);
+ --b3-border-color:var(--apt-siyuan-border);
+ --b3-protyle-code-background:var(--apt-siyuan-panel);
+ --b3-protyle-inline-code-color:var(--apt-siyuan-code);
+ --b3-protyle-inline-blockref-color:var(--apt-siyuan-reference);
+ --b3-protyle-inline-link-color:var(--apt-siyuan-link);
+ --b3-protyle-inline-tag-color:var(--apt-siyuan-metadata);
+ --b3-list-hover:var(--apt-siyuan-raised);
+ --b3-list-background:var(--apt-siyuan-selected);
+ --b3-toolbar-color:var(--apt-siyuan-metadata);
+ --b3-toolbar-hover:var(--apt-siyuan-raised);
+ --b3-menu-background:var(--apt-siyuan-raised);
+ --b3-menu-icon-color:var(--apt-siyuan-metadata);
+ --b3-table-even-background:var(--apt-siyuan-panel);
+ --b3-protyle-code-linenumber-hl:var(--apt-siyuan-metadata);
+ --b3-card-warning-color:var(--apt-siyuan-warning);
+ --b3-card-warning-background:var(--apt-siyuan-panel);
+ --b3-card-error-color:var(--apt-siyuan-error);
+ --b3-card-error-background:var(--apt-siyuan-panel);
+ --b3-card-success-color:var(--apt-siyuan-success);
+ --b3-card-success-background:var(--apt-siyuan-panel);
+ --b3-card-info-color:var(--apt-siyuan-info);
+ --b3-card-info-background:var(--apt-siyuan-panel);
+}
+html[data-theme-mode='dark'] :is(.protyle-wysiwyg) { color:var(--apt-siyuan-body);background-color:var(--apt-siyuan-document);}
+html[data-theme-mode='dark'] :is(.layout__dockl, .layout__dockr, .layout__dockb) { color:var(--apt-siyuan-body);background-color:var(--apt-siyuan-panel);}
+html[data-theme-mode='dark'] :is(.b3-dialog__container, .b3-menu) { color:var(--apt-siyuan-body);background-color:var(--apt-siyuan-raised);}
+html[data-theme-mode='dark'] :is(.protyle-wysiwyg [data-type="NodeHeading"].h1) { color:var(--apt-siyuan-heading);}
+html[data-theme-mode='dark'] :is(.protyle-wysiwyg [data-type="NodeHeading"].h2) { color:var(--apt-siyuan-subheading);}
+html[data-theme-mode='dark'] :is(.protyle-wysiwyg [data-type="NodeHeading"].h3) { color:var(--apt-siyuan-minor-heading);}
+html[data-theme-mode='dark'] :is(.protyle-wysiwyg [data-type="NodeHeading"].h4, .protyle-wysiwyg [data-type="NodeHeading"].h5, .protyle-wysiwyg [data-type="NodeHeading"].h6) { color:var(--apt-siyuan-metadata);}
+html[data-theme-mode='dark'] :is(.protyle-wysiwyg a, .protyle-wysiwyg [data-type~="a"]) { color:var(--apt-siyuan-link);}
+html[data-theme-mode='dark'] :is(.protyle-wysiwyg [data-type~="block-ref"], .protyle-wysiwyg [data-type~="file-annotation-ref"]) { color:var(--apt-siyuan-reference);}
+html[data-theme-mode='dark'] :is(.protyle-wysiwyg .protyle-attr, .protyle-background__tags, .protyle-breadcrumb) { color:var(--apt-siyuan-metadata);}
+html[data-theme-mode='dark'] :is(.file-tree .b3-list-item) { color:var(--apt-siyuan-body);background-color:var(--apt-siyuan-panel);}
+html[data-theme-mode='dark'] :is(.file-tree [data-type="navigation-root"] > .b3-list-item__text) { color:var(--apt-siyuan-subheading);font-weight:600;}
+html[data-theme-mode='dark'] :is(.file-tree .b3-list-item__toggle, .file-tree .b3-list-item__meta) { color:var(--apt-siyuan-metadata);}
+html[data-theme-mode='dark'] :is(.sy__file [data-type="navigation-file"]:not([data-count="0"]) > .b3-list-item__toggle) { color:var(--apt-siyuan-reference);}
+html[data-theme-mode='dark'] :is(.file-tree .b3-list-item:hover) { color:var(--apt-siyuan-body);background-color:var(--apt-siyuan-raised);}
+html[data-theme-mode='dark'] :is(.file-tree .b3-list-item--focus, .file-tree .b3-list-item--focus:hover) { color:var(--apt-siyuan-selected-text);background-color:var(--apt-siyuan-selected);box-shadow:inset 2px 0 var(--apt-siyuan-link);}
+html[data-theme-mode='dark'] :is(.file-tree .b3-list-item--focus > .b3-list-item__text, .file-tree .b3-list-item--focus > .b3-list-item__meta, .file-tree .b3-list-item--focus > .b3-list-item__toggle, .sy__file [data-type="navigation-file"].b3-list-item--focus > .b3-list-item__toggle) { color:var(--apt-siyuan-selected-text);}
+html[data-theme-mode='dark'] :is(.layout-tab-bar .item) { color:var(--apt-siyuan-metadata);background-color:var(--apt-siyuan-panel);}
+html[data-theme-mode='dark'] :is(.layout-tab-bar .item:hover) { color:var(--apt-siyuan-body);background-color:var(--apt-siyuan-raised);}
+html[data-theme-mode='dark'] :is(.layout__wnd--active .layout-tab-bar .item--focus) { color:var(--apt-siyuan-selected-text);background-color:var(--apt-siyuan-selected);box-shadow:inset 0 -2px var(--apt-siyuan-link);}
+html[data-theme-mode='dark'] :is(.toolbar, .dock) { color:var(--apt-siyuan-metadata);background-color:var(--apt-siyuan-document);}
+html[data-theme-mode='dark'] :is(.toolbar__item:hover, .dock__item:hover, .b3-menu__item:hover) { color:var(--apt-siyuan-hover);background-color:var(--apt-siyuan-raised);}
+html[data-theme-mode='dark'] :is(.toolbar__item:active, .dock__item:active, .b3-menu__item:active) { color:var(--apt-siyuan-pressed);background-color:var(--apt-siyuan-raised);}
+html[data-theme-mode='dark'] :is(.dock__item--active) { color:var(--apt-siyuan-link);background-color:var(--apt-siyuan-raised);}
+html[data-theme-mode='dark'] :is(.b3-text-field, .b3-select, .b3-button--outline) { color:var(--apt-siyuan-body);background-color:var(--apt-siyuan-panel);border-color:var(--apt-siyuan-border);}
+html[data-theme-mode='dark'] :is(.b3-button:not(.b3-button--outline):not(.b3-button--cancel):not(.b3-button--text)) { color:var(--apt-siyuan-selected-text);background-color:var(--apt-siyuan-selected);}
+html[data-theme-mode='dark'] :is(.b3-button--outline:hover, .b3-button--cancel:hover, .b3-button--text:hover) { color:var(--apt-siyuan-hover);background-color:var(--apt-siyuan-raised);}
+html[data-theme-mode='dark'] :is(.protyle-wysiwyg [data-type="NodeTable"] table) { color:var(--apt-siyuan-body);background-color:var(--apt-siyuan-document);border-collapse:collapse;}
+html[data-theme-mode='dark'] :is(.protyle-wysiwyg [data-type="NodeTable"] :is(td, th)) { color:var(--apt-siyuan-body);border-color:var(--apt-siyuan-border);padding:.5em .65em;overflow-wrap:anywhere;}
+html[data-theme-mode='dark'] :is(.protyle-wysiwyg [data-type="NodeTable"] tbody tr:nth-child(even)) { color:var(--apt-siyuan-body);background-color:var(--apt-siyuan-panel);}
+html[data-theme-mode='dark'] :is(.protyle-wysiwyg [data-type="NodeTable"] tbody tr:nth-child(odd)) { color:var(--apt-siyuan-body);background-color:var(--apt-siyuan-document);}
+html[data-theme-mode='dark'] :is(.protyle-wysiwyg [data-type="NodeTable"] th) { color:var(--apt-siyuan-subheading);background-color:var(--apt-siyuan-raised);font-weight:600;}
+html[data-theme-mode='dark'] :is(.protyle-wysiwyg span[data-type~="code"], .protyle-wysiwyg code:not(.hljs)) { color:var(--apt-siyuan-code);background-color:var(--apt-siyuan-panel);}
+html[data-theme-mode='dark'] :is(.protyle-wysiwyg [data-type="NodeCodeBlock"], .protyle-wysiwyg .hljs) { color:var(--apt-siyuan-body);background-color:var(--apt-siyuan-panel);}
+html[data-theme-mode='dark'] :is(.protyle-wysiwyg .bq, .protyle-wysiwyg blockquote) { color:var(--apt-siyuan-body);background-color:var(--apt-siyuan-panel);border-inline-start:3px solid var(--apt-siyuan-reference);}
+html[data-theme-mode='dark'] :is(.protyle-wysiwyg .callout) { color:var(--apt-siyuan-body);background-color:var(--apt-siyuan-raised);border-inline-start:3px solid var(--apt-siyuan-info);}
+html[data-theme-mode='dark'] :is(.protyle-wysiwyg [data-type="NodeBlockQueryEmbed"]) { color:var(--apt-siyuan-body);background-color:var(--apt-siyuan-panel);border-color:var(--apt-siyuan-border);}
+html[data-theme-mode='dark'] :is(.protyle-wysiwyg .av) { color:var(--apt-siyuan-body);background-color:var(--apt-siyuan-document);}
+html[data-theme-mode='dark'] :is(.protyle-wysiwyg .av__row--header) { color:var(--apt-siyuan-metadata);background-color:var(--apt-siyuan-raised);}
+html[data-theme-mode='dark'] :is(.protyle-wysiwyg .av__gallery-item) { color:var(--apt-siyuan-body);background-color:var(--apt-siyuan-panel);border-color:var(--apt-siyuan-border);}
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-keyword { color:var(--apt-keyword-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-selector-tag { color:var(--apt-keyword-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-meta { color:var(--apt-keyword-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-string { color:var(--apt-string-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-regexp { color:var(--apt-string-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-addition { color:var(--apt-success); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-number { color:var(--apt-number-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-literal { color:var(--apt-constant-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-symbol { color:var(--apt-constant-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-built_in { color:var(--apt-type-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-type { color:var(--apt-type-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-title.class_ { color:var(--apt-type-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-title.function_ { color:var(--apt-function-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-title { color:var(--apt-function-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-attr { color:var(--apt-type-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-attribute { color:var(--apt-type-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-params { color:var(--apt-foreground-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-variable { color:var(--apt-foreground-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-operator { color:var(--apt-operator-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-punctuation { color:var(--apt-muted-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-comment { color:var(--apt-comment-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-quote { color:var(--apt-comment-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-doctag { color:var(--apt-info); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-deletion { color:var(--apt-error); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-section { color:var(--apt-function-on-panel); }
+html[data-theme-mode='dark'] .protyle-wysiwyg .hljs-bullet { color:var(--apt-operator-on-panel); }
+html[data-theme-mode='dark'] :is(.b3-text-field, .b3-select, .b3-button, .b3-menu__item, .toolbar__item, .dock__item):focus-visible,
+html[data-theme-mode='dark'] .protyle-wysiwyg :is(a, [data-type~="a"], [data-type~="block-ref"]):focus-visible { outline:2px solid var(--apt-siyuan-link);outline-offset:2px; }
+html[data-theme-mode='dark'] .protyle-wysiwyg ::selection { background:var(--apt-siyuan-selected);color:var(--apt-siyuan-selected-text); }
+html[data-theme-mode='dark'] .protyle-wysiwyg :is(a, [data-type~="a"]):hover { color:var(--apt-siyuan-hover); }
+html[data-theme-mode='dark'] .protyle-wysiwyg :is(a, [data-type~="a"]):active { color:var(--apt-siyuan-pressed); }

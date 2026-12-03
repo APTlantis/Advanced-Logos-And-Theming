@@ -1,0 +1,872 @@
+{
+  "type": "object",
+  "properties": {
+    "_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target": {
+          "const": "siyuan"
+        },
+        "generation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "theme_identity": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "target",
+        "generation",
+        "theme_identity"
+      ],
+      "additionalProperties": false
+    },
+    "analyzer": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "parser": {
+          "const": "tinycss2"
+        },
+        "parser_version": {
+          "type": "string"
+        },
+        "profile_version": {
+          "type": "string"
+        },
+        "profile_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "version",
+        "parser",
+        "parser_version",
+        "profile_version",
+        "profile_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "input_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_hashes": {
+      "type": "object",
+      "properties": {
+        "tokens_canonical_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "tokens_filename": {
+          "type": "string"
+        },
+        "stylesheets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "filename": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "filename",
+              "sha256"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "tokens_canonical_sha256",
+        "tokens_filename",
+        "stylesheets"
+      ],
+      "additionalProperties": false
+    },
+    "source_evidence": {
+      "type": "object",
+      "properties": {
+        "tokens_filename": {
+          "type": "string"
+        },
+        "original_tokens_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_tokens_hash_verified": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "tokens_filename",
+        "original_tokens_sha256",
+        "original_tokens_hash_verified"
+      ],
+      "additionalProperties": false
+    },
+    "completeness": {
+      "$ref": "#/$defs/completeness"
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "semantic_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unique_colors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "defined_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "directly_referenced_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "without_direct_reference": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "local_consumer_candidate_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "external_mapping_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "orphan_candidate_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "declarations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "var_occurrences": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolved_references": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "runtime_verified_tokens": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "semantic_tokens",
+        "unique_colors",
+        "defined_tokens",
+        "directly_referenced_tokens",
+        "without_direct_reference",
+        "local_consumer_candidate_tokens",
+        "external_mapping_tokens",
+        "orphan_candidate_tokens",
+        "declarations",
+        "var_occurrences",
+        "unresolved_references",
+        "runtime_verified_tokens"
+      ],
+      "additionalProperties": false
+    },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/token"
+      }
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/alias"
+      }
+    },
+    "declarations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/declaration"
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edge"
+      }
+    },
+    "cycles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/cycle"
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "not_tested"
+        },
+        "verified_count": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "status",
+        "verified_count"
+      ],
+      "additionalProperties": false
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/limitation"
+      }
+    }
+  },
+  "required": [
+    "_id",
+    "schema_version",
+    "artifact",
+    "analyzer",
+    "input_fingerprint",
+    "source_hashes",
+    "source_evidence",
+    "completeness",
+    "summary",
+    "tokens",
+    "aliases",
+    "declarations",
+    "references",
+    "edges",
+    "cycles",
+    "diagnostics",
+    "runtime",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aptlantis:token-utilization:2.0.0",
+  "$defs": {
+    "location": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "file",
+        "line",
+        "column"
+      ],
+      "additionalProperties": false
+    },
+    "declaration": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "property": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "selector": {
+          "type": "string"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "important": {
+          "type": "boolean"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "shadowed_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "property",
+        "value",
+        "selector",
+        "conditions",
+        "layers",
+        "important",
+        "order",
+        "location",
+        "shadowed_by"
+      ],
+      "additionalProperties": false
+    },
+    "reference": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "declaration": {
+          "type": "string"
+        },
+        "variable": {
+          "type": "string"
+        },
+        "branch": {
+          "enum": [
+            "primary",
+            "fallback"
+          ]
+        },
+        "parent_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "has_fallback": {
+          "type": "boolean"
+        },
+        "fallback_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "resolution": {
+          "enum": [
+            "defined_in_input",
+            "external_definition_unverified",
+            "not_defined_in_input"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "declaration",
+        "variable",
+        "branch",
+        "parent_reference",
+        "has_fallback",
+        "fallback_text",
+        "location",
+        "resolution"
+      ],
+      "additionalProperties": false
+    },
+    "edge": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "reference": {
+          "type": "string"
+        },
+        "branch": {
+          "enum": [
+            "primary",
+            "fallback"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "same_context",
+            "unverified"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "destination",
+        "reference",
+        "branch",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "finding": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "missing_definition",
+            "no_direct_reference",
+            "local_consumer_path",
+            "external_mapping",
+            "orphan_candidate",
+            "unresolved_reference",
+            "cycle",
+            "potential_shadowing"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confidence": {
+          "enum": [
+            "static_evidence",
+            "limited_static_evidence"
+          ]
+        },
+        "limitation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "message",
+        "evidence",
+        "confidence",
+        "limitation_ids"
+      ],
+      "additionalProperties": false
+    },
+    "path": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "local",
+            "native"
+          ]
+        },
+        "declarations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "uses_fallback": {
+          "type": "boolean"
+        },
+        "certainty": {
+          "const": "static_candidate"
+        },
+        "confidence": {
+          "enum": [
+            "static_evidence",
+            "limited_static_evidence"
+          ]
+        },
+        "limitation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "declarations",
+        "references",
+        "uses_fallback",
+        "certainty",
+        "confidence",
+        "limitation_ids"
+      ],
+      "additionalProperties": false
+    },
+    "token": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "variable": {
+          "type": "string"
+        },
+        "value": {
+          "type": "object"
+        },
+        "json_pointer": {
+          "type": "string"
+        },
+        "definitions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "direct_references": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "consumer_paths": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path"
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        },
+        "runtime_verified": {
+          "type": "null"
+        },
+        "completeness": {
+          "$ref": "#/$defs/completeness"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/limitation"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "variable",
+        "value",
+        "json_pointer",
+        "definitions",
+        "direct_references",
+        "consumer_paths",
+        "findings",
+        "runtime_verified",
+        "completeness",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "alias": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "token": {
+          "type": "string"
+        },
+        "variable": {
+          "type": "string"
+        },
+        "expected_variable": {
+          "type": "string"
+        },
+        "json_pointer": {
+          "type": "string"
+        },
+        "token_exists": {
+          "type": "boolean"
+        },
+        "definitions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "matching_references": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "enum": [
+            "missing_token",
+            "missing_declaration",
+            "reference_found",
+            "mapping_unverified"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "token",
+        "variable",
+        "expected_variable",
+        "json_pointer",
+        "token_exists",
+        "definitions",
+        "matching_references",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "cycle": {
+      "type": "object",
+      "properties": {
+        "declarations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "scope": {
+          "enum": [
+            "same_context",
+            "unverified"
+          ]
+        }
+      },
+      "required": [
+        "declarations",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "diagnostic": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/location"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "json_pointer": {
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "affects_static_graph": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "location",
+        "message",
+        "scope",
+        "affects_static_graph"
+      ],
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "declarations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "artifact_wide": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "declarations",
+        "variables",
+        "artifact_wide"
+      ],
+      "additionalProperties": false
+    },
+    "completeness": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "completed",
+            "completed_with_limitations"
+          ]
+        },
+        "static_graph_complete": {
+          "type": "boolean"
+        },
+        "native_profile_complete": {
+          "type": "boolean"
+        },
+        "runtime_status": {
+          "const": "not_tested"
+        }
+      },
+      "required": [
+        "status",
+        "static_graph_complete",
+        "native_profile_complete",
+        "runtime_status"
+      ],
+      "additionalProperties": false
+    },
+    "limitation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "affects": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "static_graph",
+              "absence_claims",
+              "reference_resolution",
+              "consumer_paths",
+              "declared_mapping",
+              "native_profile",
+              "runtime_verification",
+              "cycle_scope"
+            ]
+          }
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "message",
+        "scope",
+        "evidence",
+        "affects"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "title": "SiYuan static token utilization evidence v2"
+}
