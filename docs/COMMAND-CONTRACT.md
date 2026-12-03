@@ -42,6 +42,8 @@ Progress and errors use stderr. Human completion or the `--json` run summary use
 
 Machine output uses the CTS envelope (`status`, `tool`, `version`, `data`, `warnings`, `errors`). Its `data` summary schema is `aptlantis.theme-run.v1`, with name, variant, source SHA-256, targets, contrast-failure count, semantic findings and explicit native-acceptance/installation status. JSON stdout has no progress text. Processing failures also emit an error envelope when `--json` is selected.
 
+Image extraction reports the ImageMagick operation, executable selected by `PATH`, and decimal/hex exit status on subprocess failure. Diagnostics prefer stderr, then stdout, with an explicit fallback when both are empty. This also reaches the JSON error message. A silent native crash must not appear as a bare `Error:`. Use `Get-Command magick -All` to inspect competing Windows installations; test the chosen executable on the actual input before placing its directory first on the current session's `PATH`.
+
 ## Outputs and compatibility
 
 Canonical TOML uses `[theme]` and `[palette.canonical]`, with per-color hex, RGB, OKLCH and population weight. `semantics.json` is separate. Original source bytes and SHA-256 are retained. Application tokens and validation are JSON. The HTML report embeds artwork and needs no network connection.

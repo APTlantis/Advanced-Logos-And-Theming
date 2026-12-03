@@ -1,6 +1,7 @@
 """Image normalization, perceptual candidates and image-only canonical selection."""
 import hashlib
 import json
+import shutil
 import subprocess
 import tempfile
 import tomllib
@@ -36,7 +37,13 @@ def extract(path, settings):
     def run(args):
         proc = subprocess.run(["magick", *args], capture_output=True)
         if proc.returncode:
-            raise ValueError(proc.stderr.decode(errors="replace").strip())
+            detail = (proc.stderr.decode(errors="replace").strip()
+                      or proc.stdout.decode(errors="replace").strip()
+                      or "No diagnostic output; check the ImageMagick executable selected by PATH")
+            executable = shutil.which("magick") or "magick"
+            operation = "identify" if args[0] == "identify" else "normalization"
+            status = f"{proc.returncode} (0x{proc.returncode & 0xFFFFFFFF:08X})"
+            raise ValueError(f"ImageMagick {operation} failed: {executable}; exit {status}. {detail}")
         return proc.stdout
     info = run(["identify", "-format", "%w %h %[colorspace] %[profiles]", str(path) + "[0]"]).decode()
     width, height, space, *profiles = info.split()

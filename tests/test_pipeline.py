@@ -46,6 +46,26 @@ class PipelineTests(unittest.TestCase):
         samples = [[255, 0, 0], [0, 255, 0], [0, 0, 255], [255, 255, 255], [3, 11, 20]]
         np.testing.assert_allclose(rgb_labs(samples), [lab(from_rgb(rgb)) for rgb in samples], atol=1e-7)
 
+    def test_extraction_reports_imagemagick_failure_without_stderr(self):
+        source = self.root / "source.png"
+        source.write_bytes(b"preserved source")
+        for stderr, stdout, detail in (
+                (b"", b"", "No diagnostic output"),
+                (b"decoder failed", b"other output", "decoder failed"),
+                (b"", b"error on stdout", "error on stdout")):
+            with self.subTest(stderr=stderr, stdout=stdout):
+                result = subprocess.CompletedProcess(["magick"], 3221226505, stdout, stderr)
+                with patch("apt_theme.extraction.subprocess.run", return_value=result), \
+                        patch("apt_theme.extraction.shutil.which", return_value="C:/ImageMagick/magick.exe"):
+                    with self.assertRaises(ValueError) as caught:
+                        extract(source, {})
+                message = str(caught.exception)
+                self.assertIn("ImageMagick identify failed", message)
+                self.assertIn("C:/ImageMagick/magick.exe", message)
+                self.assertIn("3221226505 (0xC0000409)", message)
+                self.assertIn(detail, message)
+                self.assertEqual(source.read_bytes(), b"preserved source")
+
     def test_selection_observed_exact32_and_determinism(self):
         values = list(self.colors.values())
         first = select(values)
