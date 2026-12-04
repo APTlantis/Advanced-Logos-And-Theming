@@ -20,4 +20,4 @@ apt-token-utilization = "apt_theme.utilization.cli:main"
 include = ["apt_theme*"]
 
 [tool.setuptools.package-data]
-apt_theme = ["*.mjs", "templates/*.pptx", "templates/*.json", "vendor/prism/*", "vendor/browser-themes/*", "atlas_assets/*", "examples/syntax/*", "utilization/data/*.json"]
+apt_theme = ["*.mjs", "siyuan_polish.css", "templates/*.pptx", "templates/*.json", "vendor/prism/*", "vendor/browser-themes/*", "atlas_assets/*", "examples/syntax/*", "utilization/data/*.json"]

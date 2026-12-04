@@ -1,0 +1,109 @@
+/* SiYuan desktop component refinements. */
+html[data-theme-mode='dark'] {
+  --apt-siyuan-divider: color-mix(in srgb, var(--apt-siyuan-border) 36%, transparent);
+  --apt-siyuan-grid: color-mix(in srgb, var(--apt-siyuan-border) 46%, transparent);
+}
+
+html[data-theme-mode='dark'] .layout__wnd:not(.layout__wnd--active) .layout-tab-bar .item.item--focus {
+  background-color: var(--b3-list-hover);
+  color: var(--apt-siyuan-body);
+  box-shadow: inset 0 -1px var(--apt-siyuan-divider);
+}
+html[data-theme-mode='dark'] .layout__wnd--active .layout-tab-bar .item.item--focus:hover {
+  color: var(--apt-siyuan-selected-text);
+  background-color: var(--apt-siyuan-selected);
+}
+html[data-theme-mode='dark'] .file-tree .b3-list-item--focus {
+  box-shadow: inset 2px 0 var(--apt-siyuan-link);
+}
+html[data-theme-mode='dark'] :is(.layout__resize, .search__drag)::after {
+  background-color: var(--apt-siyuan-divider);
+}
+html[data-theme-mode='dark'] :is(.layout__resize, .search__drag):hover::after {
+  background-color: var(--apt-siyuan-link);
+}
+
+html[data-theme-mode='dark'] .search__layout :is(.search__list, .search__preview) {
+  background-color: var(--apt-siyuan-document);
+}
+html[data-theme-mode='dark'] .search__layout .search__list .b3-list-item {
+  color: var(--apt-siyuan-body);
+}
+html[data-theme-mode='dark'] .search__layout .search__list .search__path {
+  color: var(--apt-siyuan-metadata);
+}
+html[data-theme-mode='dark'] .search__layout .search__list .b3-list-item:not(.b3-list-item--focus):hover {
+  background-color: var(--b3-list-hover);
+}
+html[data-theme-mode='dark'] .search__layout .search__list .b3-list-item--focus {
+  background-color: var(--apt-siyuan-selected);
+  color: var(--apt-siyuan-selected-text);
+  box-shadow: inset 2px 0 var(--apt-siyuan-link);
+}
+html[data-theme-mode='dark'] .search__layout .search__list .b3-list-item--focus .search__path {
+  color: var(--apt-siyuan-selected-text);
+}
+html[data-theme-mode='dark'] .search__layout :is(mark, span[data-type~='search-mark']) {
+  color: var(--apt-siyuan-selected-text);
+  background-color: var(--apt-siyuan-selected);
+  text-decoration: underline solid var(--apt-siyuan-link);
+  text-underline-offset: .13em;
+}
+html[data-theme-mode='dark'] .search__layout
+  :is(.b3-list-item--focus mark, .search-mark--hl) {
+  color: var(--b3-theme-on-primary);
+  background-color: var(--apt-siyuan-link);
+  text-decoration: none;
+}
+html[data-theme-mode='dark'] .search__layout:not(.search__layout--row) .search__list {
+  border-top-color: var(--apt-siyuan-divider);
+}
+html[data-theme-mode='dark'] .search__layout--row .search__preview {
+  box-shadow: inset 1px 0 var(--apt-siyuan-divider);
+}
+
+html[data-theme-mode='dark'] .config__panel > .config__side {
+  border-inline-end-color: var(--apt-siyuan-divider);
+}
+html[data-theme-mode='dark'] .config__side .b3-list-item--focus {
+  color: var(--apt-siyuan-selected-text);
+  background-color: var(--apt-siyuan-selected);
+  box-shadow: inset 2px 0 var(--apt-siyuan-link);
+}
+html[data-theme-mode='dark'] .config__panel .b3-label {
+  border-color: var(--apt-siyuan-divider);
+}
+html[data-theme-mode='dark'] .config__panel .b3-label__text {
+  color: var(--apt-siyuan-metadata);
+}
+html[data-theme-mode='dark'] .config__panel .workspace-storage
+  :is(.workspace-storage__percent, .workspace-storage__details, .workspace-storage__total) {
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme-mode='dark'] .config__panel .workspace-storage {
+  background-color: var(--apt-siyuan-panel);
+  border-radius: 8px;
+}
+html[data-theme-mode='dark'] .workspace-storage__details,
+html[data-theme-mode='dark'] .workspace-storage__time {
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme-mode='dark'] .config__panel .b3-button--outline:not(:disabled):not([aria-disabled='true']) {
+  border-color: var(--apt-siyuan-border);
+}
+html[data-theme-mode='dark'] :is(.config__side, .search__layout, .layout-tab-bar)
+  :is(.b3-list-item, .item, .b3-text-field, .b3-button):focus-visible {
+  outline: 2px solid var(--apt-siyuan-link);
+  outline-offset: -2px;
+}
+
+html[data-theme-mode='dark'] .protyle-wysiwyg [data-type='NodeTable'] :is(td, th) {
+  border-color: var(--apt-siyuan-grid);
+}
+html[data-theme-mode='dark'] .protyle-wysiwyg [data-type='NodeTable'] th {
+  border-block-end-color: var(--apt-siyuan-border);
+}
+html[data-theme-mode='dark'] .protyle-wysiwyg [data-subtype='mermaid'] {
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--apt-siyuan-divider);
+}

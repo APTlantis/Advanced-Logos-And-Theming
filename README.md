@@ -38,7 +38,9 @@ Artwork versions 1–5 use `apt`, `dnf`, `rpm`, `yum`, `eopkg`. Explicit and inf
 
 ## Existing theme targets
 
-Optional [surface chroma experiment](docs/SURFACE-CHROMA.md): `--surface-chroma .75` conditions only SiYuan's eligible surfaces after adaptation; default `1` preserves existing bytes. [Compare Julia, CoffeeScript, Bash and the published marketplace BlueSlate control](pilot/surface-chroma-2026-11-22-comparison/index.html).
+The [SiYuan desktop polish](docs/SIYUAN-STYLING.md) ships with SiYuan output from both `generate` and `import`.
+
+Optional [surface chroma experiment](docs/SURFACE-CHROMA.md): `--surface-chroma .75` conditions only SiYuan's eligible surfaces after adaptation. Default `1` bypasses chroma conditioning. [Compare Julia, CoffeeScript, Bash and the published marketplace BlueSlate control](pilot/surface-chroma-2026-11-22-comparison/index.html).
 
 The [five-theme comparison with audited apt-Codex](pilot/surface-chroma-2026-11-23-codex/index.html) preserves those four themes and adds the supplied recorded SiYuan output with its original and three conditioned levels.
 

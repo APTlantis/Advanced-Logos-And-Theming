@@ -8007,3 +8007,5 @@ dist/
 !/apt_theme/utilization/
 !/docs/TOKEN-UTILIZATION.md
 !/docs/SIYUAN-UTILIZATION-COMPARISON.md
+
+!/apt_theme/siyuan_polish.css

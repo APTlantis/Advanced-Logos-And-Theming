@@ -1,13 +1,16 @@
 """SiYuan component mappings. Palette identity stays in targets/semantics.
 
-Selectors were checked against SiYuan 3.8.9 desktop assets. No JavaScript,
-font/layout overrides or plugin-specific selectors are shipped in the theme.
+The desktop refinements target SiYuan 3.8.12. Both styling revisions use
+the same palette tokens and native variable contract.
 """
 import html
+from importlib.resources import files
+
 from .colors import contrast
 
 DARK = "html[data-theme-mode='dark']"
 EDITOR = '.protyle-wysiwyg'
+DESKTOP_POLISH = 'desktop-polish-v1'
 
 # Semantic aliases consume existing target tokens rather than inflating budgets.
 ROLES = {
@@ -113,7 +116,13 @@ def component_rules():
     ]
 
 
-def mapping(tokens):
+def uses_desktop_polish(result):
+    """Fresh results use current styling; recorded results keep their revision."""
+    recorded = result.get('siyuan')
+    return recorded is None or recorded.get('style_revision') == DESKTOP_POLISH
+
+
+def mapping(tokens, *, polished=True):
     aliases = role_tokens(tokens)
     records = []
     for selector, fg, bg, _ in component_rules():
@@ -123,10 +132,44 @@ def mapping(tokens):
         records.append({'selector': f'{EDITOR} .hljs-{cls}',
                         'foreground': token + '_on_panel' if token + '_on_panel' in tokens else token,
                         'background': 'panel'})
-    return {'schema': 'aptlantis.siyuan-mapping.v1', 'tested_selector_version': '3.8.9',
+    result = {'schema': 'aptlantis.siyuan-mapping.v1', 'tested_selector_version': '3.8.12' if polished else '3.8.9',
             'aliases': aliases, 'components': records,
             'status_collision': tokens['warning']['hex'] == tokens['error']['hex'],
             'native_application_acceptance': 'pending'}
+    if polished:
+        result['style_revision'] = DESKTOP_POLISH
+    return result
+
+
+def validate_desktop_polish(result, on_primary):
+    """Measure the added text and interaction pairs using the emitted CSS colors."""
+    tokens = result['tokens']
+    # Decorative translucent rules intentionally use a quieter divider.
+    checks = [
+        ('inactive pane selected tab', 'foreground', 'elevated', 4.5, False, True),
+        ('search result', 'foreground', 'background', 4.5, False, False),
+        ('search result hover', 'foreground', 'elevated', 4.5, False, True),
+        ('search path', 'muted', 'background', 4.5, False, False),
+        ('search path hover', 'muted', 'elevated', 4.5, False, True),
+        ('selected search row and match', 'selection_text', 'selection', 4.5, False, False),
+        ('active search match', on_primary, 'primary', 4.5, True, False),
+        ('settings navigation selection', 'selection_text', 'selection', 4.5, False, False),
+        ('settings storage metadata', 'muted', 'panel', 4.5, False, False),
+        ('settings raised metadata', 'muted', 'elevated', 4.5, False, False),
+        ('search and settings selected-row indicator', 'primary', 'selection', 3, False, False),
+    ]
+    for component, fg, bg, minimum, keep_fg, keep_bg in checks:
+        foreground, background = tokens[fg], tokens[bg]
+        rendered_fg = original_surface(foreground) if keep_fg else foreground
+        rendered_bg = original_surface(background) if keep_bg else background
+        ratio = contrast(rendered_fg, rendered_bg)
+        check = {'foreground': fg, 'background': bg, 'selector': component,
+                 'ratio': ratio, 'required': minimum, 'pass': ratio + 1e-9 >= minimum}
+        if rendered_fg is not foreground:
+            check['foreground_hex'] = rendered_fg['hex']
+        if rendered_bg is not background:
+            check['background_hex'] = rendered_bg['hex']
+        result['checks'].append(check)
 
 
 def validate(result):
@@ -162,10 +205,12 @@ def validate(result):
             result['checks'].append({'foreground': fg, 'background': bg,
                 'selector': 'focus indicator / component boundary', 'ratio': ratio,
                 'required': 3, 'pass': ratio + 1e-9 >= 3})
+    if uses_desktop_polish(result):
+        validate_desktop_polish(result, on_primary)
     result['contrast_failures'] = sum(not c['pass'] for c in result['checks'])
 
 
-def theme_css(tokens):
+def theme_css(tokens, *, polished=True):
     aliases = role_tokens(tokens)
     def value(role, preserve=False):
         token = tokens[aliases[role]]
@@ -207,10 +252,12 @@ def theme_css(tokens):
 {DARK} {EDITOR} :is(a, [data-type~="a"]):hover {{ color:var(--apt-siyuan-hover); }}
 {DARK} {EDITOR} :is(a, [data-type~="a"]):active {{ color:var(--apt-siyuan-pressed); }}
 '''
+    if polished:
+        css += '\n' + files('apt_theme').joinpath('siyuan_polish.css').read_text(encoding='utf-8')
     return css
 
 
-def specimen(css, name):
+def specimen(css, name, *, polished=True):
     """Authored native-shaped fixtures, explicitly not a SiYuan screenshot."""
     geometry = '''
 body { margin:0; font:14px/1.5 system-ui,sans-serif;background:var(--b3-theme-background,#fff);color:var(--b3-theme-on-background,#000); }
@@ -268,4 +315,43 @@ body { margin:0; font:14px/1.5 system-ui,sans-serif;background:var(--b3-theme-ba
 <div class="b3-dialog__container"><label>Find document <input class="b3-text-field" id="focus-input" value="Governance"></label><button class="b3-button b3-button--outline">Search</button><button class="b3-button">Apply</button></div>
 <section class="specimen-unrelated"><button id="unrelated-button">Unrelated plugin control</button><input id="unrelated-input" value="Unrelated input"><table><tr><th id="unrelated-heading">Unrelated table</th></tr></table></section>
 </main></div>'''
+    if polished:
+        geometry += '''
+.specimen-split { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.specimen-split > * { min-width:0;padding:8px; }
+.search__list .b3-list-item { display:block;overflow-wrap:anywhere; }
+.search__path { display:block; }
+.config__panel { display:flex;flex-wrap:wrap;gap:12px; }
+.config__side { flex:1 1 8em;border-inline-end:1px solid; }
+.workspace-storage { flex:2 1 10em;padding:10px; }
+.specimen-diagram { padding:12px;background:var(--apt-siyuan-panel); }
+.specimen-diagram svg { display:block;width:100%;max-width:280px; }
+.layout-tab-bar { flex-wrap:wrap; }
+@media(max-width:540px) { .specimen-split { grid-template-columns:minmax(0,1fr); } }
+'''
+        body = body.replace('</table></div>\n<div class="h3"', '''</table></div>
+<figure class="specimen-diagram" data-subtype="mermaid">
+<svg viewBox="0 0 260 40" role="img" aria-label="Palette feeds components">
+<rect x="1" y="1" width="99" height="38" rx="4" fill="var(--apt-siyuan-document)" stroke="var(--apt-siyuan-border)"/>
+<path d="M100 20H160" stroke="var(--apt-siyuan-body)"/>
+<rect x="160" y="1" width="99" height="38" rx="4" fill="var(--apt-siyuan-document)" stroke="var(--apt-siyuan-border)"/>
+<text x="50" y="25" text-anchor="middle" fill="var(--apt-siyuan-body)">Palette</text>
+<text x="210" y="25" text-anchor="middle" fill="var(--apt-siyuan-body)">Components</text>
+</svg></figure>
+<div class="h3"''', 1)
+        body = body.replace('<section class="specimen-unrelated">', '''<section aria-label="Split search">
+<div class="layout__wnd"><div class="layout-tab-bar"><div class="item item--focus" tabindex="0">Search</div></div></div>
+<div class="search__layout search__layout--row specimen-split">
+<ul class="search__list b3-list b3-list--background">
+<li class="b3-list-item b3-list-item--focus" tabindex="0"><mark>Governance</mark> reference
+<span class="search__path">City Hall / Standards</span></li>
+<li class="b3-list-item" tabindex="0">Workspace <mark>governance</mark><span class="search__path">City Hall / Overview</span></li>
+</ul><div class="search__preview">Preview <span class="search-mark--hl" data-type="search-mark">Governance</span></div></div></section>
+<div class="b3-dialog__container config__panel" aria-label="App settings">
+<div class="config__side"><div class="b3-list-item" tabindex="0">Appearance</div>
+<div class="b3-list-item b3-list-item--focus" tabindex="0">App</div></div>
+<div class="workspace-storage b3-label">Workspace storage
+<div class="b3-label__text workspace-storage__details">History <span class="workspace-storage__percent">17.5%</span></div>
+<button class="b3-button b3-button--outline" disabled>Refresh</button></div></div>
+<section class="specimen-unrelated">''', 1)
     return '<!doctype html><html data-theme-mode="dark"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + html.escape(name) + '</title><style>' + geometry + '</style><style id="theme">' + css + '</style><body><div class="specimen-note">' + html.escape(name) + ' · Authored browser specimen; native SiYuan acceptance pending.</div>' + body + '</body></html>'

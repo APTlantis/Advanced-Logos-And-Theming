@@ -10,12 +10,12 @@ def css_tokens(tokens):
     return ":root {\n" + "\n".join(f"  --apt-{key.replace('_', '-')}: {c['hex']};" for key, c in tokens.items()) + "\n}\n"
 
 
-def editor_css(tokens, siyuan=False):
+def editor_css(tokens, siyuan=False, *, polished=True):
     if not siyuan:
         from .typora import theme_css
         return css_tokens(tokens) + theme_css(tokens)
     from .siyuan import theme_css
-    return css_tokens(tokens) + theme_css(tokens)
+    return css_tokens(tokens) + theme_css(tokens, polished=polished)
 
 
 def export(result, directory, name, canonical, source_hash, identity=None, theme_version=None):
@@ -80,7 +80,11 @@ def export(result, directory, name, canonical, source_hash, identity=None, theme
         from .powerpoint import sample_deck
         sample_deck(result, directory, name, slug(name))
     else:
-        css = editor_css(tokens, target == "siyuan")
+        polished = True
+        if target == "siyuan":
+            from .siyuan import uses_desktop_polish
+            polished = uses_desktop_polish(result)
+        css = editor_css(tokens, target == "siyuan", polished=polished)
         filename = artifact('theme.css') if target == "siyuan" else artifact(slug(name) + ".css")
         (directory / filename).write_text(css, encoding="utf-8")
         if target == "typora":
@@ -88,15 +92,16 @@ def export(result, directory, name, canonical, source_hash, identity=None, theme
             export_examples(result, directory, name, filename)
         if target == "siyuan":
             from .siyuan import mapping, specimen
-            result['siyuan'] = mapping(tokens)
-            (directory / artifact('examples.html')).write_text(specimen(css, name), encoding='utf-8')
+            result['siyuan'] = mapping(tokens, polished=polished)
+            (directory / artifact('examples.html')).write_text(specimen(css, name, polished=polished), encoding='utf-8')
             result['examples'] = {'html': artifact('examples.html')}
             from .report import swatch
             swatch(tokens, directory / artifact('preview.png'), name)
             from PIL import Image
             with Image.open(directory / artifact('preview.png')) as preview:
                 preview.resize((160, 160)).save(directory / artifact('icon.png'))
-            metadata = {"name": identity.key, "displayName": {"default": name}, "version": "0.1.0",
+            metadata = {"name": identity.key, "displayName": {"default": name},
+                        "version": "0.1.1" if polished else "0.1.0",
                         "minAppVersion": "3.7.0", "description": {"default": "Image-derived dark theme"},
                         "readme": {"default": artifact('README.md')}, "modes": ["dark"], "frontends": ["all"],
                         "icon": artifact('icon.png'), "preview": artifact('preview.png')}

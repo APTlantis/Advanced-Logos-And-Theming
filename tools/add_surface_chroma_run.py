@@ -14,6 +14,7 @@ from apt_theme.extraction import digest
 from apt_theme.identity import resolve_identity
 from apt_theme.output_names import artifact_file
 from apt_theme.pipeline import write_json
+from apt_theme.siyuan import uses_desktop_polish
 from apt_theme.surface_chroma import VARIANTS, condition, measurements
 from apt_theme.transactions import staged_directory
 from tools.surface_chroma_experiment import tree_hashes
@@ -42,8 +43,8 @@ def add_run(collection, siyuan, output):
     if len(canonical) != 32 or baseline.get('surface_conditioning'):
         raise ValueError('Expected 32 canonical colors and unconditioned recorded tokens')
     css_file = artifact_file(source, 'siyuan', 'theme.css', verify=True)
-    if editor_css(condition(baseline, 1)['tokens'], True) != css_file.read_text(encoding='utf-8'):
-        raise ValueError('Recorded CSS differs from the current serializer; review its native contract first')
+    if editor_css(baseline['tokens'], True, polished=uses_desktop_polish(baseline)) != css_file.read_text(encoding='utf-8'):
+        raise ValueError('Recorded CSS differs from its styling revision serializer')
     # Verify every recorded target artifact, not only tokens/CSS.
     manifest_path = source / run['artifact_manifests']['siyuan']
     manifest = json.loads(manifest_path.read_text(encoding='utf-8'))

@@ -374,6 +374,10 @@ path = "apt_theme/siyuan.py"
 reason = "SiYuan semantic aliases, native component selectors, surface contrast and offline specimens"
 
 [[secondary]]
+path = "apt_theme/siyuan_polish.css"
+reason = "Packaged SiYuan desktop refinements emitted by default"
+
+[[secondary]]
 path = "docs/SIYUAN-STYLING.md"
 reason = "2026-11-02 component refinement, token budgets and native acceptance limits"
 
