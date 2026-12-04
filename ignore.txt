@@ -43,15 +43,24 @@ apt-theme generate assets\sources\gen-three\aptlantis-typst-v1-logo.png --output
 apt-theme generate assets\sources\gen-three\aptlantis-v-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-v-v1 --name 'Aptlantis-V-v1' --overwrite --theme-version 1
 apt-theme generate assets\sources\gen-three\aptlantis-wren-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-wren-v1 --name 'Aptlantis-Wren-v1' --overwrite --theme-version 1
 apt-theme generate assets\sources\gen-three\aptlantis-zig-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-zig-v1 --name 'Aptlantis-Zig-v1' --overwrite --theme-version 1
-
 apt-theme generate assets\sources\gen-three\aptlantis-asciidoc-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-asciidoc-v1 --name 'Aptlantis-Asciidoc-v1' --overwrite --theme-version 1
 apt-theme generate assets\sources\gen-three\aptlantis-cassandra-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-cassandra-v1 --name 'Aptlantis-Cassandra-v1' --overwrite --theme-version 1
 apt-theme generate assets\sources\gen-three\aptlantis-duckdb-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-duckdb-v1 --name 'Aptlantis-DuckDB-v1' --overwrite --theme-version 1
-
 apt-theme generate assets\sources\gen-three\aptlantis-nixos-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-nixos-v1 --name 'Aptlantis-NixOS-v1' --overwrite --theme-version 1
 apt-theme generate assets\sources\gen-three\aptlantis-mercury-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-mercury-v1 --name 'Aptlantis-Mercury-v1' --overwrite --theme-version 1
-apt-theme generate assets\sources\gen-three\aptlantis-futhark-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-futhark-v1 --name 'Aptlantis-Futhark-v1' --overwrite --theme-version 1
-
+apt-theme generate assets\sources\gen-three\aptlantis-serenityos-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-serenityos-v1 --name 'Aptlantis-SerenityOS-v1' --overwrite --theme-version 1
 apt-theme generate assets\sources\gen-three\aptlantis-haikuos-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-haikuos-v1 --name 'Aptlantis-HaikuOS-v1' --overwrite --theme-version 1
 apt-theme generate assets\sources\gen-three\aptlantis-graphviz-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-graphviz-v1 --name 'Aptlantis-Graphviz-v1' --overwrite --theme-version 1
 apt-theme generate assets\sources\gen-three\aptlantis-futhark-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-futhark-v1 --name 'Aptlantis-Futhark-v1' --overwrite --theme-version 1
+apt-theme generate assets\sources\gen-three\aptlantis-squeak-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-squeak-v1 --name 'Aptlantis-Squeak-v1' --overwrite --theme-version 1
+apt-theme generate assets\sources\gen-three\aptlantis-odin-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-odin-v1 --name 'Aptlantis-Odin-v1' --overwrite --theme-version 1
+apt-theme generate assets\sources\gen-three\aptlantis-fennel-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-fennel-v1 --name 'Aptlantis-Fennel-v1' --overwrite --theme-version 1
+apt-theme generate assets\sources\gen-three\aptlantis-eiffel-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-eiffel-v1 --name 'Aptlantis-Eiffel-v1' --overwrite --theme-version 1
+
+apt-theme generate assets\sources\gen-three\aptlantis-llvm-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-llvm-v1 --name 'Aptlantis-LLVM-v1' --overwrite --theme-version 1
+apt-theme generate assets\sources\gen-three\aptlantis-sqlite-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-sqlite-v1 --name 'Aptlantis-SQLite-v1' --overwrite --theme-version 1
+apt-theme generate assets\sources\gen-three\aptlantis-ffmpeg-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-ffmpeg-v1 --name 'Aptlantis-FFmpeg-v1' --overwrite --theme-version 1
+apt-theme generate assets\sources\gen-three\aptlantis-freebsd-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-freebsd-v1 --name 'Aptlantis-FreeBSD-v1' --overwrite --theme-version 1
+apt-theme generate assets\sources\gen-three\aptlantis-kafka-v1-logo.png --output E:\THEME-OUTPUTS\gen-three\aptlantis-kafka-v1 --name 'Aptlantis-Kafka-v1' --overwrite --theme-version 1
+
+python tools/analyze_palette.py "Y:/THEME-OUTPUTS/.gen-three/*/palette.toml" --output-json E:\EVALUATIONS\RECORDS\gen-three\audit.json --output-markdown E:\EVALUATIONS\RECORDS\gen-three\audit.md --mode auto

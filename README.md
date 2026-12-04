@@ -1,3 +1,17 @@
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/header/dots.svg?title=Logos%20and%20Theming&amp;subtitle=Turn%20original%20artwork%20into%20palettes%20and%20application%20themes&amp;logo=false&amp;theme=slate&amp;font=geist&amp;mode=dark" /><img alt="Logos and Theming | Turn original artwork into palettes and application themes" src="https://shieldcn.dev/header/dots.svg?title=Logos%20and%20Theming&amp;subtitle=Turn%20original%20artwork%20into%20palettes%20and%20application%20themes&amp;logo=false&amp;theme=slate&amp;font=geist&amp;mode=light" /></picture>
+</p>
+
+<p align="center">
+  <a href="#setup-and-theme-generation"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Setup-Generation-64748b.svg?variant=secondary&amp;theme=slate&amp;font=geist&amp;mode=dark" /><img alt="Setup | Generation" src="https://shieldcn.dev/badge/Setup-Generation-64748b.svg?variant=secondary&amp;theme=slate&amp;font=geist&amp;mode=light" /></picture></a>
+  <a href="#existing-theme-targets"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Exports-Target%20formats-64748b.svg?variant=secondary&amp;theme=slate&amp;font=geist&amp;mode=dark" /><img alt="Exports | Target formats" src="https://shieldcn.dev/badge/Exports-Target%20formats-64748b.svg?variant=secondary&amp;theme=slate&amp;font=geist&amp;mode=light" /></picture></a>
+  <a href="../../THEME-OUTPUTS/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Runs-Theme%20Outputs-64748b.svg?variant=secondary&amp;theme=slate&amp;font=geist&amp;mode=dark" /><img alt="Runs | Theme Outputs" src="https://shieldcn.dev/badge/Runs-Theme%20Outputs-64748b.svg?variant=secondary&amp;theme=slate&amp;font=geist&amp;mode=light" /></picture></a>
+</p>
+
+<p align="center">
+  <a href="../README.md">Pipelines</a> · <a href="#finish-selected-pngs-as-svg">SVG finishing</a> · <a href="#verification-and-recovery">Verification</a> · <a href="Project-README.md">Project records</a>
+</p>
+
 # Logos-And-Theming
 
 Local image-to-theme engine and artwork utilities. Package **0.1.0**, **local pilot**. The **2026-11-21** authorized Mermaid addition brings the default output list to sixteen. Other exporter expansion remains paused while existing outputs are refined. SVG finishing remains an independent workflow.
