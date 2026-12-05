@@ -7988,6 +7988,8 @@ dist/
 
 # Mermaid target source, contract and acceptance (2026-11-21).
 !/apt_theme/mermaid.py
+!/apt_theme/windows_terminal.py
+!/apt_theme/component_bindings.py
 !/tests/test_mermaid.py
 !/docs/MERMAID-TARGET.md
 !/evidence/mermaid-acceptance-2026-11-21.json

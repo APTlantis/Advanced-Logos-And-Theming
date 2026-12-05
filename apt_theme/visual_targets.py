@@ -7,13 +7,6 @@ import json
 import xml.etree.ElementTree as ET
 
 SVG_NS = "http://www.w3.org/2000/svg"
-PRISM = {
-    "comment prolog doctype cdata": "comment", "punctuation operator": "operator",
-    "property tag boolean constant symbol": "constant", "number": "number",
-    "selector attr-name builtin class-name": "type", "string char attr-value": "string",
-    "keyword atrule": "keyword", "function": "function", "regex important": "primary",
-    "inserted": "diff_added", "deleted": "diff_deleted",
-}
 
 
 class Board:
@@ -32,7 +25,7 @@ class Board:
 
     def rect(self, x, y, w, h, key="panel", **attrs):
         return ET.SubElement(self.root, "rect", x=str(x), y=str(y), width=str(w), height=str(h),
-                             fill=self.color(key), **{k: str(v) for k, v in attrs.items()})
+                             fill=self.color(key), **{k: v if isinstance(v, str) else str(v) for k, v in attrs.items()})
 
     def text(self, x, y, value, key="foreground", size=18, **attrs):
         node = ET.SubElement(self.root, "text", x=str(x), y=str(y), fill=self.color(key),
@@ -51,7 +44,7 @@ class Board:
 
 
 from .svg_examples import diagrams
-from .syntax_examples import syntax
+from .syntax_examples import syntax, syntax_bindings
 from .chart_examples import charts
 
 
@@ -65,10 +58,15 @@ def export_visual(result, directory, name):
     artifact = artifact_names(result)
     tokens, target = result["tokens"], result["target"]
     if target == "svg":
-        result["examples"] = diagrams(tokens, directory, artifact)
+        bindings = {}
+        result["examples"] = diagrams(tokens, directory, artifact, bindings=bindings)
+        result['component_bindings'] = {'schema': 'aptlantis.svg-component-bindings.v1', 'artwork': bindings,
+                                        'scope': 'Zero-based child paths to authored SVG presentation attributes.'}
         result["acceptance_limits"] = "Standalone SVG presentation attributes; SVG editor import/font substitution pending."
     elif target == "syntax_highlighting":
         result["examples"] = syntax(tokens, directory, artifact)
+        result['syntax_highlighting'] = {'engine': 'Prism 1.30.0', 'classes': syntax_bindings(tokens),
+                                         'fallback': 'Code foreground through CSS inheritance'}
         result["acceptance_limits"] = "Bundled Prism 1.30.0 core and twelve language grammars; offline browser highlighting. Host integration and native editor behavior require separate review."
     else:
         result["examples"] = charts(tokens, directory, name, artifact)

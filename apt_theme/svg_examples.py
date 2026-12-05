@@ -26,17 +26,28 @@ ICONS = {
 }
 
 
+class Paint(str):
+    def __new__(cls, hex_value, token):
+        paint = super().__new__(cls, hex_value)
+        paint.token = token
+        return paint
+
+
 class Canvas:
     def __init__(self, tokens, title, description):
         from .visual_targets import Board
-        self.board = Board(tokens, title, description, 1200, 800)
+        colors = {key: {**color, 'hex': Paint(color['hex'], key)} for key, color in tokens.items()}
+        self.board = Board(colors, title, description, 1200, 800)
         self.defs = ET.SubElement(self.root, "defs")
         for name, path in ICONS.items():
             symbol = ET.SubElement(self.defs, "symbol", id=f"icon-{name}", viewBox="0 0 30 30")
             ET.SubElement(symbol, "path", d=path, fill="none", **{"stroke-width": "1.8", "stroke-linecap": "round", "stroke-linejoin": "round"})
-        marker = ET.SubElement(self.defs, "marker", id="arrow", viewBox="0 0 10 10", refX="9", refY="5",
+        self.arrow('arrow', 'border')
+
+    def arrow(self, name, token):
+        marker = ET.SubElement(self.defs, "marker", id=name, viewBox="0 0 10 10", refX="9", refY="5",
                                markerWidth="7", markerHeight="7", orient="auto-start-reverse")
-        ET.SubElement(marker, "path", d="M1 1L9 5L1 9Z", fill=self.color("border"))
+        ET.SubElement(marker, "path", d="M1 1L9 5L1 9Z", fill=self.color(token))
 
     def __getattr__(self, name):
         return getattr(self.board, name)
@@ -57,7 +68,28 @@ class Canvas:
 
     def circle(self, x, y, r, key="panel", **attrs):
         return ET.SubElement(self.root, "circle", cx=str(x), cy=str(y), r=str(r), fill=self.color(key),
-                             **{k:str(v) for k,v in attrs.items()})
+                             **{k: v if isinstance(v, str) else str(v) for k, v in attrs.items()})
+
+    def save(self, path):
+        bindings = []
+
+        def collect(element, indices=(), group=None):
+            group = element.get('id') or group
+            for prop, value in element.attrib.items():
+                if isinstance(value, Paint):
+                    bindings.append({'element_path': indices, 'element': element.tag, 'group': group,
+                                     'property': prop, 'token': value.token, 'hex': str(value)})
+                elif prop in ('fill', 'stroke', 'stop-color') and value.startswith('#'):
+                    raise ValueError(f'No palette token recorded for {element.tag} {prop}={value}')
+                elif prop in ('fill', 'stroke', 'marker-end') and value.startswith('url(#'):
+                    bindings.append({'element_path': indices, 'element': element.tag, 'group': group,
+                                     'property': prop, 'local_reference': value[5:-1]})
+            for index, child in enumerate(element):
+                collect(child, (*indices, index), group)
+
+        collect(self.root)
+        self.board.save(path)
+        return bindings
 
     def icon(self, name, x, y, size=30, key="primary"):
         return ET.SubElement(self.root, "use", href=f"#icon-{name}", x=str(x), y=str(y),
@@ -111,7 +143,7 @@ def technical(tokens, directory, artifact=lambda value: value):
         b.text(1008, 694, "No auto activation", "muted", 13)
         b.text(54, 701, "All stages keep dated recovery evidence", "foreground", 16)
     b.footer("TECHNICAL / Architecture, runbooks and process documentation")
-    b.save(directory / artifact('technical-flow.svg'))
+    return b.save(directory / artifact('technical-flow.svg'))
 
 
 def editorial(tokens, directory, artifact=lambda value: value):
@@ -148,7 +180,7 @@ def editorial(tokens, directory, artifact=lambda value: value):
             b.text(x+16, 679, title, "foreground", 29)
             b.text(x+65, 678, detail, "muted", 13)
     b.footer("EDITORIAL / Explainers, posters and presentation figures")
-    b.save(directory / artifact('editorial-infographic.svg'))
+    return b.save(directory / artifact('editorial-infographic.svg'))
 
 
 def orbit(tokens, directory, artifact=lambda value: value):
@@ -189,7 +221,7 @@ def orbit(tokens, directory, artifact=lambda value: value):
             b.rect(x,y-11,10,10,f"series_{i+1}",rx=2)
             b.text(x+19,y,title+" / "+detail,"foreground",13)
     b.footer("RELATIONSHIPS / System maps, taxonomies and dependency overviews")
-    b.save(directory / artifact('orbit-map.svg'))
+    return b.save(directory / artifact('orbit-map.svg'))
 
 
 def icons(tokens, directory, artifact=lambda value: value):
@@ -211,7 +243,7 @@ def icons(tokens, directory, artifact=lambda value: value):
             b.icon("check",x+20,658,34,"foreground")
             b.text(x+76,682,label,"foreground",19)
     b.footer("ICONS / UI assets, manuals, badges and diagram annotations")
-    b.save(directory / artifact('icon-sheet.svg'))
+    return b.save(directory / artifact('icon-sheet.svg'))
 
 
 def wayfinding(tokens, directory, artifact=lambda value: value):
@@ -255,14 +287,15 @@ def wayfinding(tokens, directory, artifact=lambda value: value):
         b.text(966,310,"Entry point","foreground",16)
         b.circle(921,352,11,"panel",stroke=b.color("primary"),**{"stroke-width":"2"})
         b.text(966,357,"Route step","foreground",16)
-        b.line(1022,520,1022,450,"primary",**{"marker-end":"url(#arrow)"})
+        b.arrow('arrow-primary', 'primary')
+        b.line(1022,520,1022,450,"primary",**{"marker-end":"url(#arrow-primary)"})
         b.text(1022,432,"N","foreground",20,**{"text-anchor":"middle"})
         b.text(904,581,"Conceptual layout","foreground",18)
         b.text(904,610,"Positions are illustrative.","muted",14)
         b.text(904,637,"No distances or live routing.","muted",14)
         b.text(904,680,"NOT TO SCALE","muted",12)
     b.footer("WAYFINDING / Campus guides, floor plans and schematic maps")
-    b.save(directory / artifact('wayfinding-map.svg'))
+    return b.save(directory / artifact('wayfinding-map.svg'))
 
 
 def illustration(tokens, directory, artifact=lambda value: value):
@@ -320,7 +353,7 @@ def illustration(tokens, directory, artifact=lambda value: value):
         b.path("M212 290H248","border",**{"stroke-dasharray":"4 5"})
         b.path("M946 292H984","border",**{"stroke-dasharray":"4 5"})
     b.footer("ILLUSTRATION / Product explainers, landing visuals and feature artwork")
-    b.save(directory / artifact('product-illustration.svg'))
+    return b.save(directory / artifact('product-illustration.svg'))
 
 
 CATALOG = [
@@ -333,11 +366,13 @@ CATALOG = [
 ]
 
 
-def diagrams(tokens, directory, artifact=lambda value: value):
+def diagrams(tokens, directory, artifact=lambda value: value, *, bindings=None):
     cards=[]
     for filename,title,description,draw in CATALOG:
         filename = artifact(filename)
-        draw(tokens,directory,artifact)
+        paints = draw(tokens,directory,artifact)
+        if bindings is not None:
+            bindings[filename] = paints
         download=base64.b64encode((directory / filename).read_bytes()).decode("ascii")
         cards.append(f'<article><h2><a href="{filename}">{html.escape(title)}</a></h2><p>{html.escape(description)}</p>'
                      f'<a download="{filename}" href="data:image/svg+xml;base64,{download}">Download editable SVG</a>'

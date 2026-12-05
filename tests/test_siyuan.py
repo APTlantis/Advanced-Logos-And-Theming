@@ -86,6 +86,15 @@ class SiYuanTests(unittest.TestCase):
             self.assertEqual(tokens['siyuan']['schema'], 'aptlantis.siyuan-mapping.v1')
             self.assertEqual(tokens['siyuan']['style_revision'], 'desktop-polish-v1')
             self.assertEqual(tokens['siyuan']['tested_selector_version'], '3.8.12')
+            audit = tokens['component_bindings']
+            selected = [row for row in audit['bindings'] if '.search__list .b3-list-item--focus' in row['selector']
+                        and row['property'] == 'box-shadow']
+            self.assertEqual([row['candidate_tokens'] for row in selected], [['primary']])
+            diagram = [row for row in audit['bindings'] if '[data-subtype="mermaid"]' in row['selector']
+                       and row['property'] == 'box-shadow']
+            self.assertEqual([row['candidate_tokens'] for row in diagram], [['border']])
+            self.assertTrue(any(row['property'] == '--b3-theme-on-primary' and row['host_property']
+                                for row in audit['aliases']))
             checks = {c.get('selector'): c for c in tokens['checks']}
             self.assertEqual(checks['active search match']['required'], 4.5)
             self.assertEqual(checks['search and settings selected-row indicator']['required'], 3)
@@ -105,5 +114,7 @@ class SiYuanTests(unittest.TestCase):
             self.assertNotIn('style_revision', conditioned['siyuan'])
             css = (destination / 'theme.css').read_text(encoding='utf-8')
             self.assertNotIn('--apt-siyuan-divider', css)
+            self.assertFalse(any('[data-subtype="mermaid"]' in row['selector']
+                                 for row in conditioned['component_bindings']['bindings']))
             self.assertFalse(any(c.get('selector') == 'active search match' for c in conditioned['checks']))
             self.assertEqual(json.loads((destination / 'theme.json').read_bytes())['version'], '0.1.0')

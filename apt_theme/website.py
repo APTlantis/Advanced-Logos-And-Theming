@@ -88,8 +88,8 @@ def website_css(tokens):
         css += f'.apt-site .apt-{surface}{{background:var(--apt-{surface}-bg);color:var(--apt-{surface}-text);border-color:var(--apt-{surface}-border)}}\n'
         css += f'.apt-site .apt-{surface} .apt-muted{{color:var(--apt-{surface}-muted)}}\n'
     for action in ACTIONS:
-        for state, selector in (('rest', ''), ('hover', ':hover:not(:disabled)'),
-                                ('pressed', ':active:not(:disabled)'), ('disabled', ':disabled')):
+        for state, selector in (('rest', ''), ('hover', ':hover:not(:disabled):not([data-state])'),
+                                ('pressed', ':active:not(:disabled):not([data-state])'), ('disabled', ':disabled')):
             prefix = action + '-' + state
             css += f'.apt-site .apt-button.apt-{action}{selector},.apt-site .apt-button.apt-{action}[data-state="{state}"]{{background:var(--apt-{prefix}-bg);color:var(--apt-{prefix}-text);border-color:var(--apt-{prefix}-border)}}\n'
     for status in STATUSES:
@@ -101,9 +101,13 @@ def website_css(tokens):
 
 
 def export_website(result, directory, name):
+    from .component_bindings import css_bindings
     from .output_names import artifact_names
     artifact = artifact_names(result)
-    (directory / artifact('theme.css')).write_text(website_css(result['tokens']), encoding='utf-8')
+    filename = artifact('theme.css')
+    css = website_css(result['tokens'])
+    (directory / filename).write_text(css, encoding='utf-8')
+    result['component_bindings'] = css_bindings({filename: css}, result['tokens'])
     result['examples'] = [artifact('landing.html'), artifact('components.html')]
     result['acceptance_limits'] = LIMITS
     title = html.escape(name)

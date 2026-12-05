@@ -7,6 +7,8 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
+from .colors import contrast, distance, readable
+
 C = 'http://schemas.openxmlformats.org/drawingml/2006/chart'
 R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 DCTERMS = 'http://purl.org/dc/terms/'
@@ -45,6 +47,56 @@ def normalize_core_properties(data):
 
 TEMPLATE = Path(__file__).with_name('templates') / 'aptlantis-clogure-template.pptx'
 TEMPLATE_SHA256 = 'ff78bc0f960314d5301f3533a18fe65d1a45c6c24e4139ff84e52cc675b6595d'
+
+SLOTS = {'dk1': 'background', 'lt1': 'foreground', 'dk2': 'panel', 'lt2': 'muted',
+         'accent1': 'primary', 'accent2': 'secondary', 'accent3': 'accent3',
+         'accent4': 'accent4', 'accent5': 'accent5', 'accent6': 'accent6',
+         'hlink': 'hyperlink', 'folHlink': 'followed_hyperlink'}
+
+
+def map_colors(colors, tokens, add, check, lightness_delta):
+    """Choose Office text/surface pairs, object accents and independent link assignments."""
+    background = tokens['background']['oklch'][0]
+    add('panel', 'background', 'alternate slide or chart background',
+        lightness=max(.18, min(.35, background + .04)), chroma=.7)
+    bright_surface = max(('background', 'panel'), key=lambda key: contrast(tokens[key], {'hex': '#000000'}))
+    other_surface = 'background' if bright_surface == 'panel' else 'panel'
+    add('foreground', 'foreground', 'primary slide and chart text', minimum=4.5, bg=bright_surface)
+    check('foreground', other_surface, 4.5)
+    add('muted', 'muted', 'secondary slide and chart text', minimum=4.5, bg=bright_surface)
+    check('muted', other_surface, 4.5)
+    for key in ('primary', 'secondary'):
+        add(key, key, f'{key} accent for objects and data series', minimum=4.5, bg=bright_surface)
+
+    # Rank the RGB values that will be exported, after applying the same gamut and
+    # readability policy as add(). Ties follow canonical ID order.
+    candidates = {key: readable(source, tokens[bright_surface], 4.5, min_lightness_delta=lightness_delta)
+                  for key, source in sorted(colors.items())}
+    eligible = {key: value for key, value in candidates.items() if contrast(value, tokens[bright_surface]) >= 4.5}
+    candidates = eligible or candidates
+    accents = ['primary', 'secondary']
+    for key in ('accent3', 'accent4', 'accent5', 'accent6'):
+        source_id = max(candidates, key=lambda candidate: min(
+            distance(candidates[candidate], tokens[previous]) for previous in accents))
+        add(key, None, 'categorical accent for objects and data series',
+            minimum=4.5, bg=bright_surface, source_id=source_id)
+        accents.append(key)
+
+    for key, role, purpose in (('hyperlink', 'primary', 'unfollowed hyperlink text'),
+                               ('followed_hyperlink', 'secondary', 'followed hyperlink text')):
+        add(key, role, purpose, minimum=4.5, bg=bright_surface)
+        check(key, other_surface, 4.5)
+
+    findings = []
+    for fields in ([f'accent{index}' for index in range(1, 7)], ['hlink', 'folHlink']):
+        groups = {}
+        for field in fields:
+            groups.setdefault(tokens[SLOTS[field]]['hex'], []).append(field)
+        for hex_value, names in groups.items():
+            if len(names) > 1:
+                findings.append({'kind': 'office_color_collision', 'fields': names, 'hex': hex_value,
+                                 'sources': {field: tokens[SLOTS[field]]['origin']['source'] for field in names}})
+    return {'native_slots': dict(SLOTS), 'semantic_findings': findings}
 A = 'http://schemas.openxmlformats.org/drawingml/2006/main'
 PRESENTATION_TYPE = b'application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml'
 TEMPLATE_TYPE = b'application/vnd.openxmlformats-officedocument.presentationml.template.main+xml'

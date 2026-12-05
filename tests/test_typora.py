@@ -48,7 +48,9 @@ class TyporaTests(unittest.TestCase):
         tokens = {key: {'hex': '#123456'} for key in ('primary_hover', 'primary_pressed')}
         css = editor_css(tokens)
         for selector in ('#write h6', '#write table', '#write tbody tr:nth-child(even)',
-                         '#write .md-def-footnote', '#write .md-toc', '#write img'):
+                         '#write .md-def-footnote', '#write .md-toc', '#write img',
+                         '#typora-source .cm-s-typora-default .cm-keyword',
+                         '#typora-source .CodeMirror-cursor'):
             self.assertIn(selector, css)
         self.assertNotIn('.b3-', css)
         self.assertNotIn('position:sticky', css)

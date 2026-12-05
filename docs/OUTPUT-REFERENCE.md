@@ -60,11 +60,11 @@ For current filenames, the shared identity resolver supplies `<prefix>-<theme>` 
 
 | App/type | Target ID | Default token budget | Current default named count | Primary output |
 |---|---|---:|---:|---|
-| Mermaid configuration and sources | `mermaid` | 24 | 22 | Native JSON config, frontmatter/init fragments and five `.mmd` specimens; [contract](MERMAID-TARGET.md) |
+| Mermaid configuration and sources | `mermaid` | 24 | 8 | Native JSON config, frontmatter/init fragments and five `.mmd` specimens; [contract](MERMAID-TARGET.md) |
 | Windows Terminal | `windows_terminal` | 20 | 20 | `windows-terminal.json` color scheme |
 | SiYuan | `siyuan` | 64 | 62 | Dark theme folder and `package.zip` |
 | Typora | `typora` | 40 | 40 | `<slug>.css` |
-| PowerPoint / Office colors | `powerpoint` | 24 | 22 | `<slug>.xml`, editable PPTX, reusable POTX |
+| PowerPoint / Office colors | `powerpoint` | 24 | 12 | `<slug>.xml`, editable PPTX, reusable POTX |
 | Alacritty | `alacritty` | 20 | 20 | `<slug>.toml` |
 | Notepad++ | `notepad_plus_plus` | 32 | 30 | `<slug>.xml` |
 | Sublime Text 4 | `sublime_text` | 40 | 30 | `<slug>.sublime-color-scheme` |
@@ -127,7 +127,7 @@ These findings describe suitability. They do not cause new conventional hues to 
 
 [`targets.adapt`](../apt_theme/targets.py) creates fresh token dictionaries. [`colors.derive`](../apt_theme/colors.py) changes OKLCH lightness/chroma while retaining requested hue. Out-of-sRGB colors undergo 36-step chroma bisection at fixed lightness/hue, followed by byte rounding. `readable` first retains a passing source, otherwise raises lightness in 0.01 steps, ending at 0.99 if necessary. Rounded RGB can slightly alter measured hue; requested values and gamut mapping are recorded.
 
-The common nonterminal base has 22 tokens: background, foreground, panel, elevated, muted, primary, secondary, selection, selection_text, border; warning/error/success/info; keyword/string/number/function/type/operator/constant/comment. Panel/elevated are derived from the background. Text normally targets 4.5:1, boundaries and diagram marks 3:1. General text adjustment considers the lightest exported surface, and checks also record text against panel/elevated. Selection text is checked against selection. Terminal handling is separate, described below.
+Adapters using the common nonterminal base start with 22 tokens: background, foreground, panel, elevated, muted, primary, secondary, selection, selection_text, border; warning/error/success/info; keyword/string/number/function/type/operator/constant/comment. Panel/elevated are derived from the background. Text normally targets 4.5:1, boundaries and diagram marks 3:1. General text adjustment considers the lightest exported surface, and checks also record text against panel/elevated. Selection text is checked against selection. Windows Terminal, Alacritty, PowerPoint, and Mermaid have destination-specific mappings.
 
 Minimum mandatory counts are 20 for terminals, 22 for the other base targets, 28 for SVG and 37 for data visualization. A smaller budget is rejected. Editor/syntax targets add up to eight variants: invalid, diff_added, diff_deleted, diff_changed, tag, attribute, escape, label. SiYuan/Typora add up to 18 state variants across six roles and hover/pressed/subdued; SiYuan adds up to 22 text-on-panel/elevated variants. Optional variants stop when the budget is reached. Defaults do not always consume the full budget.
 
@@ -184,9 +184,9 @@ For example, follow `semantics.json.roles.primary` into `palette.toml`, then `to
 
 Source: [`exporters.export`](../apt_theme/exporters.py). Files: `windows-terminal.json`, `tokens.json`, `validation.json`.
 
-The native JSON contains 21 properties: name plus 20 colors. `background`/`foreground` are direct fields; cursor becomes `cursorColor`, selection becomes `selectionBackground`. Eight ANSI names (black, red, green, yellow, blue, magenta, cyan, white) and their `brightBlack` through `brightWhite` counterparts use corresponding tokens. Bright variants request up to 0.08 additional lightness, capped at 0.99; readable adjustment may produce aliases. Foreground and ANSI text target 4.5 against background, cursor 3 against background, and foreground 4.5 against selection.
+The scheme uses [Microsoft’s field names and hex format](https://learn.microsoft.com/en-us/windows/terminal/customize-settings/color-schemes). It emits `name`, `background`, `foreground`, the eight ANSI fields (`black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`), their eight `bright*` counterparts, and the optional `cursorColor` and `selectionBackground` colors.
 
-The artifact is a color-scheme object for operator integration with Terminal settings, not a complete settings file, profile, font setup or installation. The HTML sample is a static ANSI swatch simulation. Native loading, selection/cursor behavior, terminal transparency and runtime application color overrides require their own acceptance record.
+Bright variants use the existing 0.08 OKLCH lightness step. At the lightness ceiling the adapter can keep a readable bright anchor and derive a darker regular variant. It checks ordering after sRGB conversion and attempts to separate exactly coincident ANSI colors through lightness with the same canonical source. Remaining aliases and bright ordering findings are recorded in `validation.json`. The existing contrast checks gate foreground, cursor, ANSI text on the canvas, and foreground on selection. The four example foreground/background combinations are reported separately. The output is a scheme object for a profile’s settings. [Pilot evidence](VALIDATION.md#fixed-native-semantic-mappings--2026-12-04)
 
 ### SiYuan
 
@@ -219,9 +219,11 @@ Sources: [`exporters.export`](../apt_theme/exporters.py), [`powerpoint.py`](../a
 | dk1 | background | lt1 | foreground |
 | dk2 | panel | lt2 | muted |
 | accent1 | primary | accent2 | secondary |
-| accent3 | keyword | accent4 | string |
-| accent5 | number | accent6 | type |
-| hlink | primary | folHlink | secondary |
+| accent3 | accent3 | accent4 | accent4 |
+| accent5 | accent5 | accent6 | accent6 |
+| hlink | hyperlink | folHlink | followed_hyperlink |
+
+The [DrawingML scheme](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.drawing.colorscheme?view=openxml-2.8.1) has 12 ordered native fields. The preserved presentation master assigns `dk1` and `lt1` to the primary canvas and text and `dk2` and `lt2` to the alternate pair. Accents 3–6 choose readable colors by nearest-neighbor separation from the accents already assigned, measured in OKLab after sRGB gamut mapping. Link states are independently named and deliberately share the primary and secondary accent sources. Their contrast is checked on both Office surfaces. The source deck has no hyperlinks, so a separate pilot fixture exercises all six accents and both link-color fields.
 
 The standalone XML is a DrawingML `a:clrScheme` with twelve `a:srgbClr` values. It is a color definition, not a full `.thmx` Office theme. The native PPTX/POTX include the supplied 23-slide presentation and 14 layouts; text, geometry, relationships, placeholders, notes, fonts, tables, charts and embedded workbooks are preserved as package parts. Template wording and chart values remain illustrative. Empty picture placeholders remain available for user content.
 
@@ -272,11 +274,13 @@ Sources: [`svg_examples.py`](../apt_theme/svg_examples.py), shared primitives in
 
 Each composition has a 1200×800 viewBox, accessible title/description, named editable groups, local symbols/references, text and presentation-attribute paints. Six series tokens supplement the common base. Literal fill/stroke/gradient-stop colors are exported tokens; patterns and gradient opacity do not introduce new token hues. No scripts, rasters, animation, foreignObject or external reference is authored.
 
+`tokens.json.component_bindings` records each presentation attribute at its zero-based child path and includes the authored token or local paint reference. This preserves the exact assignment when several tokens share an RGB value. The wayfinding compass binds both the shaft and arrowhead to the primary token. [SVG paint contract](https://www.w3.org/TR/SVG2/painting.html) · [Component pilot evidence](VALIDATION.md#component-semantic-mappings--2026-12-05)
+
 The gallery uses local image previews and exact-byte SVG downloads embedded as data URIs for reliable file-based use. `tokens.json.examples` names the six files. The editorial tile motif is conceptual repeated series coloring, not a rendering of all 32 distinct canonical swatches; the map is fictional/not to scale, and the product screen is an illustration, not a working interface. Decorative opacity/texture contrast is outside declared token checks. Chromium preview behavior is recorded; Illustrator/Inkscape/Office import, font substitution, editing, print/PDF and cross-renderer symbol/clip/pattern behavior remain unverified.
 
 ### Offline Prism syntax highlighting
 
-Sources: [`syntax_examples.py`](../apt_theme/syntax_examples.py), [`PRISM` mapping](../apt_theme/visual_targets.py), [vendor manifest](../apt_theme/vendor/prism/manifest.json), [source manifest](../apt_theme/examples/syntax/manifest.json).
+Sources: [`syntax_examples.py`](../apt_theme/syntax_examples.py), [vendor manifest](../apt_theme/vendor/prism/manifest.json), [source manifest](../apt_theme/examples/syntax/manifest.json).
 
 Files: `prism.css`, `examples.css`, `examples.html`, twelve `syntax-<grammar>.html` pages, `syntax-example.html`, `sources/*`, `vendor/prism/*`, audit JSON. HTML uses grammar ID `markup`; C# uses `csharp`; C++ uses `cpp`. The other pages are javascript, typescript, python, css, json, sql, bash, powershell and toml. Historical runs retain the compatibility `syntax-example.html`; new pipeline runs emit only the versioned JavaScript specimen.
 

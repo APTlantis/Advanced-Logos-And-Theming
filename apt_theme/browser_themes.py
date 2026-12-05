@@ -12,6 +12,32 @@ SYNTAX = {'keyword':'keyword','string':'string','number':'number','comment':'com
           'tag':'tag','attribute':'attribute','property':'property','variable':'variable',
           'meta':'meta','link':'link','header':'heading','em':'emphasis','strong':'strong',
           'error':'invalid','positive':'inserted','negative':'deleted'}
+CM5_SYNTAX = {**SYNTAX, 'variable-2':'variable', 'variable-3':'type', 'builtin':'type',
+              'string-2':'string', 'bracket':'operator', 'quote':'muted', 'hr':'muted',
+              'formatting':'muted'}
+CM6_HIGHLIGHT = {'keyword':'keyword','string':'string','number':'number','comment':'comment',
+                 'function(tags.variableName)':'function','typeName':'type','operator':'operator',
+                 'bool':'constant','atom':'constant','tagName':'tag','attributeName':'attribute',
+                 'propertyName':'property','variableName':'variable','meta':'meta','link':'link',
+                 'url':'link','heading':'heading','emphasis':'emphasis','strong':'strong',
+                 'invalid':'invalid','inserted':'inserted','deleted':'deleted','regexp':'string',
+                 'literal':'constant','escape':'constant','punctuation':'operator',
+                 'standard(tags.variableName)':'type'}
+CM6_STYLES = {
+    '&': {'color':'foreground', 'backgroundColor':'background'},
+    '.cm-content': {'caretColor':'cursor'},
+    '.cm-cursor, .cm-dropCursor': {'borderLeftColor':'cursor'},
+    '&.cm-focused .cm-selectionBackground, .cm-selectionBackground': {'backgroundColor':'selection'},
+    '& .cm-content ::selection': {'backgroundColor':'selection', 'color':'selection_text'},
+    '.cm-gutters': {'backgroundColor':'panel', 'color':'muted', 'borderColor':'border'},
+    '.cm-activeLine, .cm-activeLineGutter': {'backgroundColor':'active_line'},
+    '.cm-searchMatch': {'backgroundColor':'search_match', 'color':'search_text', 'textDecorationColor':'primary'},
+    '.cm-searchMatch.cm-searchMatch-selected': {'outlineColor':'primary'},
+    '&.cm-focused .cm-matchingBracket': {'color':'matching_bracket', 'outlineColor':'border'},
+    '.cm-panels, .cm-tooltip': {'backgroundColor':'elevated', 'color':'foreground', 'borderColor':'border'},
+    '.cm-panels input, .cm-panels button': {'backgroundColor':'panel', 'color':'foreground', 'borderColor':'border'},
+    '.cm-tooltip-autocomplete > ul > li[aria-selected]': {'backgroundColor':'selection', 'color':'selection_text'},
+}
 SAMPLES = {'markdown':'# Markdown source\n\n**Strong**, *emphasis* and [a link](https://example.org).\n\n- [x] Checked task\n- [ ] Open task\n\n```python\ndef answer():\n    return 42\n```',
            'javascript':'// Search for answer; try Ctrl-Space and Ctrl-F\nfunction answer(value = 42) {\n  return "answer: " + value;\n}\nconsole.log(answer());\n',
            'python':'# Search for answer; try Ctrl-Space and Ctrl-F\ndef answer(value=42):\n    return "answer: " + str(value)\n\nprint(answer())\n'}
@@ -77,7 +103,7 @@ def verify_vendor():
     return manifest
 
 
-def extend(tokens, checks, add):
+def extend(tokens, checks, add, target='markdown'):
     """Consumed document/editor roles; 40 is a ceiling, not a filler quota."""
     add('selection','selection','selected editor/document surface',lightness=.24,chroma=.55)
     add('cursor','primary','editor caret',minimum=3)
@@ -102,6 +128,9 @@ def extend(tokens, checks, add):
     for bg in ('panel','elevated'):
         ratio = contrast(tokens['cursor'],tokens[bg])
         checks.append(dict(foreground='cursor',background=bg,ratio=ratio,required=3,**{'pass':ratio>=3}))
+    if target == 'codemirror6':
+        ratio = contrast(tokens['primary'], tokens['search_match'])
+        checks.append({'foreground':'primary','background':'search_match','ratio':ratio,'required':3,'pass':ratio>=3})
 
 
 def variables(tokens, scope):
@@ -135,20 +164,22 @@ EXTRAS = '''.markdown-body details{border:1px solid var(--apt-border);padding:.7
 
 
 def export_markdown(result, directory, name):
+    from .component_bindings import css_bindings
     from .output_names import artifact_names
     artifact = artifact_names(result)
-    from .syntax_examples import VENDOR as PRISM_VENDOR, verify_vendor as verify_prism
-    from .visual_targets import PRISM
+    from .syntax_examples import VENDOR as PRISM_VENDOR, syntax_bindings, verify_vendor as verify_prism
     manifest = verify_prism()
     shutil.copytree(PRISM_VENDOR, directory/'vendor/prism')
-    (directory/artifact('tokens.css')).write_text(variables(result['tokens'],'.markdown-body'),encoding='utf-8')
-    (directory/artifact('markdown.css')).write_text(CORE,encoding='utf-8')
-    (directory/artifact('markdown-extras.css')).write_text(EXTRAS,encoding='utf-8')
-    css = ''
-    for classes, role in PRISM.items():
-        role = {'diff_added':'inserted','diff_deleted':'deleted'}.get(role,role)
-        css += ','.join('.markdown-body .token.'+c for c in classes.split())+'{color:var(--apt-'+role.replace('_','-')+')}\n'
-    (directory/artifact('syntax-prism.css')).write_text(css,encoding='utf-8')
+    syntax = syntax_bindings(result['tokens'], {'diff_added':'inserted','diff_deleted':'deleted'})
+    css = ''.join(f'.markdown-body .token.{cls}{{color:var(--apt-{role.replace("_", "-")})}}\n'
+                  for cls, role in syntax.items())
+    sheets = {artifact('tokens.css'): variables(result['tokens'],'.markdown-body'),
+              artifact('markdown.css'): CORE, artifact('markdown-extras.css'): EXTRAS,
+              artifact('syntax-prism.css'): css}
+    for filename, stylesheet in sheets.items():
+        (directory / filename).write_text(stylesheet, encoding='utf-8')
+    result['component_bindings'] = css_bindings(sheets, result['tokens'])
+    result['markdown'] = {'syntax_classes': syntax, 'alert_shape': 'Optional renderer-provided markup'}
     wide = '\n| '+' | '.join('Column '+str(i) for i in range(1,13))+' |\n| '+' | '.join('---' for _ in range(12))+' |\n| '+' | '.join('Wide table value '+str(i) for i in range(12))+' |\n'
     specimen = markdown_specimen(artifact)+wide
     (directory/artifact('examples.md')).write_text(specimen,encoding='utf-8')
@@ -183,15 +214,19 @@ def cm5_css(tokens, slug):
 {scope} .CodeMirror-hints .CodeMirror-hint-active{{background:{tokens['selection']['hex']};color:{tokens['selection_text']['hex']}}}
 {scope} ::selection{{background:var(--apt-selection);color:var(--apt-selection-text)}}
 '''
-    css+=''.join(scope+' .cm-'+cls+'{color:var(--apt-'+role.replace('_','-')+')}\n' for cls,role in SYNTAX.items())
+    css+=''.join(scope+' .cm-'+cls+'{color:var(--apt-'+role.replace('_','-')+')}\n' for cls,role in CM5_SYNTAX.items())
     return css
 
 
 def cm6_module(tokens):
     h=lambda key:tokens[key]['hex']
-    styles={'&':{'color':h('foreground'),'backgroundColor':h('background')},'.cm-content':{'caretColor':h('cursor')},'.cm-cursor, .cm-dropCursor':{'borderLeftColor':h('cursor')},'&.cm-focused .cm-selectionBackground, .cm-selectionBackground':{'backgroundColor':h('selection')},'& .cm-content ::selection':{'backgroundColor':h('selection'),'color':h('selection_text')},'.cm-gutters':{'backgroundColor':h('panel'),'color':h('muted'),'borderColor':h('border')},'.cm-activeLine, .cm-activeLineGutter':{'backgroundColor':h('active_line')},'.cm-searchMatch, .cm-searchMatch.cm-searchMatch-selected':{'backgroundColor':h('search_match'),'color':h('search_text')},'&.cm-focused .cm-matchingBracket':{'color':h('matching_bracket'),'outline':'1px solid '+h('border')},'.cm-panels, .cm-tooltip':{'backgroundColor':h('elevated'),'color':h('foreground'),'borderColor':h('border')},'.cm-panels input, .cm-panels button':{'backgroundColor':h('panel'),'color':h('foreground'),'border':'1px solid '+h('border')},'.cm-tooltip-autocomplete > ul > li[aria-selected]':{'backgroundColor':h('selection'),'color':h('selection_text')}}
-    mapping={'keyword':'keyword','string':'string','number':'number','comment':'comment','function(tags.variableName)':'function','typeName':'type','operator':'operator','bool':'constant','atom':'constant','tagName':'tag','attributeName':'attribute','propertyName':'property','variableName':'variable','meta':'meta','link':'link','url':'link','heading':'heading','emphasis':'emphasis','strong':'strong','invalid':'invalid','inserted':'inserted','deleted':'deleted'}
-    definitions=','.join('{tag:tags.'+tag+',color:'+json.dumps(h(role))+'}' for tag,role in mapping.items())
+    styles = {selector: {property_name: h(role) for property_name, role in properties.items()}
+              for selector, properties in CM6_STYLES.items()}
+    styles['.cm-searchMatch'].update(textDecorationLine='underline', textUnderlineOffset='2px')
+    styles['.cm-searchMatch.cm-searchMatch-selected'].update(outlineWidth='1px', outlineStyle='solid', outlineOffset='-1px')
+    styles['&.cm-focused .cm-matchingBracket'].update(outlineWidth='1px', outlineStyle='solid')
+    styles['.cm-panels input, .cm-panels button'].update(borderWidth='1px', borderStyle='solid')
+    definitions=','.join('{tag:tags.'+tag+',color:'+json.dumps(h(role))+'}' for tag,role in CM6_HIGHLIGHT.items())
     return 'import {EditorView} from "@codemirror/view";\nimport {HighlightStyle,syntaxHighlighting} from "@codemirror/language";\nimport {tags} from "@lezer/highlight";\nexport const theme=EditorView.theme('+json.dumps(styles)+',{dark:true});\nexport const highlightStyle=HighlightStyle.define(['+definitions+']);\nexport const extension=[theme,syntaxHighlighting(highlightStyle)];\nexport default extension;\n'
 
 
@@ -203,6 +238,10 @@ def export_codemirror(result, directory, name):
     ident=artifact.identity.key
     filename=artifact('theme.css') if version==5 else artifact('theme.mjs')
     (directory/filename).write_text(cm5_css(result['tokens'],ident) if version==5 else cm6_module(result['tokens']),encoding='utf-8')
+    result['codemirror'] = ({'engine':'CodeMirror 5.65.16', 'mode_classes': dict(CM5_SYNTAX),
+                             'fallback': 'Editor foreground'} if version == 5 else
+                            {'engine':'CodeMirror 6 / Lezer', 'highlight_tags': dict(CM6_HIGHLIGHT),
+                             'editor_colors': CM6_STYLES, 'fallback': 'Editor foreground and Lezer tag ancestry'})
     body='<h1>'+html.escape(name)+' / CodeMirror '+str(version)+'</h1><nav><a href="'+filename+f'" download>Download theme</a><a href="{artifact('README.md')}">Integration</a></nav><p>Real local editors. Try typing, selection, Ctrl-F and Ctrl-Space. Sample code is never executed.</p>'
     for language in SAMPLES:
         body+='<section><h2>'+language.title()+'</h2><div class="editor" id="'+language+'"></div></section>'

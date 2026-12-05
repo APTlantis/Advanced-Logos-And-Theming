@@ -10,6 +10,29 @@ ROOT = Path(__file__).parent
 SOURCES = ROOT / "examples/syntax"
 VENDOR = ROOT / "vendor/prism"
 
+PRISM_COLOR_CLASSES = {
+    'comment prolog doctype cdata': 'comment', 'punctuation operator interpolation-punctuation': 'operator',
+    'boolean constant symbol': 'constant', 'number': 'number', 'selector builtin class-name namespace': 'type',
+    'tag': 'tag', 'attr-name property': 'attribute', 'string char attr-value': 'string',
+    'keyword atrule': 'keyword', 'function annotation decorator': 'function', 'regex important url': 'primary',
+    'entity escape': 'escape', 'inserted': 'diff_added', 'deleted': 'diff_deleted',
+    'parameter variable': 'foreground',
+}
+PRISM_FALLBACKS = {'tag':'keyword', 'attribute':'type', 'escape':'constant',
+                   'diff_added':'success', 'diff_deleted':'error'}
+
+
+def syntax_bindings(tokens, aliases=None):
+    aliases = aliases or {}
+    bindings = {}
+    for classes, role in PRISM_COLOR_CLASSES.items():
+        token = aliases.get(role, role)
+        if token not in tokens:
+            token = PRISM_FALLBACKS[token]
+        for cls in classes.split():
+            bindings[cls] = token
+    return bindings
+
 
 def verify_vendor(directory=VENDOR):
     manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
@@ -30,7 +53,6 @@ def page(title, body, scripts="", artifact=lambda value: value):
 
 def syntax(tokens, directory, artifact=lambda value: value):
     from .targets import css_tokens
-    from .visual_targets import PRISM
     manifest = verify_vendor()
     shutil.copytree(VENDOR, directory / "vendor/prism")
     shutil.copytree(SOURCES, directory / "sources", ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '*.pyo'))
@@ -47,14 +69,8 @@ pre[class*='language-'] ::selection, code[class*='language-']::selection {
 .token.bold, .token.important { font-weight:bold; }
 .token.italic { font-style:italic; }
 """
-    mapping = dict(PRISM)
-    mapping.update({"parameter variable": "foreground", "namespace": "type",
-                    "annotation decorator": "function", "interpolation-punctuation": "operator"})
-    for classes, key in mapping.items():
-        fallback = {"diff_added": "success", "diff_deleted": "error"}
-        token = key if key in tokens else fallback[key]
-        selectors = ", ".join(".token." + cls for cls in classes.split())
-        css += f"{selectors} {{ color:var(--apt-{token.replace('_', '-')}); }}\n"
+    for cls, token in syntax_bindings(tokens).items():
+        css += f".token.{cls} {{ color:var(--apt-{token.replace('_', '-')}); }}\n"
     (directory / artifact('prism.css')).write_text(css, encoding="utf-8")
     (directory / artifact('examples.css')).write_text("""
 *{box-sizing:border-box} body{margin:0;background:var(--apt-background);color:var(--apt-foreground);font:17px/1.6 Arial,sans-serif}

@@ -6,7 +6,9 @@ The layer consumes the existing dark palette roles. `apt_theme/siyuan.py` owns c
 
 ## Mapping contract
 
-Palette tokens, semantic aliases, and native component selectors are separate. The default budget remains 64; the current default uses 62 named tokens. Budgets from the existing 22-token minimum use deterministic base-token fallbacks. Aliases do not count as new palette colors. `tokens.json.siyuan` records the versioned mapping, actual selectors, token references, status collision, and pending native acceptance.
+Palette tokens, semantic aliases, and native component selectors are separate. The default budget remains 64 and allocates 62 internal named tokens. Budgets from the existing 22-token minimum use deterministic base-token fallbacks. `tokens.json.siyuan` records the versioned contrast model, aliases, status collision, and pending native acceptance.
+
+`tokens.json.component_bindings` inventories the complete emitted stylesheet, including desktop polish, native `--b3-*` property definitions, alias chains, and the declarations for search matches, settings selection, table dividers, and Mermaid block framing. Each entry identifies a selector and CSS property. Where declarations can resolve through several aliases, the report lists static candidates. Browser observations and prior native acceptance remain separate. [Component pilot evidence](VALIDATION.md#component-semantic-mappings--2026-12-05)
 
 New mappings declare `style_revision = desktop-polish-v1` and identify SiYuan 3.8.12 as the selector evidence. ZIPs declare theme package version 0.1.1 so an upgrade can refresh the cached stylesheet. The separately versioned run identity and five-file ZIP layout follow the existing output contract. The recorded-artifact surface comparison tools replay the styling revision declared in their input. A historical mapping without a style revision replays the 3.8.9-era serialization.
 

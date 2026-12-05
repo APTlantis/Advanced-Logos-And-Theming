@@ -2,7 +2,7 @@ Current filenames follow [version-aware naming](OUTPUT-NAMING.md). Freely named 
 
 # Markdown and CodeMirror output contracts
 
-Added 2026-10-16. These three independently selectable default targets extend the pipeline from twelve to fifteen. Each has a 40-color budget and currently consumes 39 meaningful named color tokens; typography/spacing are CSS values, not additional palette colors. All preserve the canonical 32 source colors and use existing hue-preserving dark adaptation. GFM defines syntax, not an official theme schema.
+Added 2026-10-16. These three independently selectable targets each allocate 39 internal named tokens under the default ceiling of 40. The editor records identify the roles bound to native classes, tags and style properties. All preserve the canonical 32 source colors and use existing hue-preserving dark adaptation. GFM defines Markdown syntax, and the pipeline owns the CSS contract for rendered documents.
 
 | Target | Native integration | Additional files |
 | --- | --- | --- |
@@ -13,6 +13,8 @@ Added 2026-10-16. These three independently selectable default targets extend th
 Each target also supplies README.md, dependencies.json, tokens.json, validation.json, a provenance-bearing `<prefix>-<theme>-<target>-palette.toml` and labeled `-swatch.png`. Version 6 peer contracts are @codemirror/view 6.x, @codemirror/language 6.x and @lezer/highlight 1.x; exact preview package versions, integrity and licenses live in `vendor/browser-themes/manifest.json`. The ES module uses the host's shared CodeMirror dependency instances. It does not bundle a competing runtime into the distributable theme module.
 
 ## Markdown rendering and optional structures
+
+The scoped Prism stylesheet uses the same native class inventory as the standalone syntax adapter. Tag names and attribute names have separate mapped roles. A role omitted from the Markdown palette falls through to its documented base equivalent. The component inventory in `tokens.json` lists candidate tokens reachable from each generated CSS declaration, including the separate alert variants. Renderer-provided DOM still governs which candidate the browser uses.
 
 The preview runs bundled marked with `gfm: true`, sanitizes the result with bundled DOMPurify and highlights supported fences with existing local Prism 1.30.0 grammars. Unknown languages remain plain text. It covers CommonMark structures plus tables, tasks, strikethrough and extended autolinks. Sanitization handles unsafe raw HTML and URLs; CSS does not implement parser filtering. This is a GFM-capable preview, not a claim of complete GitHub renderer equivalence or a GitHub.com theme installation mechanism.
 
@@ -29,6 +31,8 @@ The preview authors alert and footnote structures separately and labels them as 
 ## CodeMirror behavior
 
 Both versions map the existing syntax roles into native token systems and theme the editor, gutters, cursor, selection, active line, search results, matching brackets, panels and completion tooltips. Version 5 CSS stays under `.cm-s-<prefix>-<theme>`. Keep its completion popup inside the themed wrapper with `hintOptions: {container: editor.getWrapperElement()}`. Version 6 exports `EditorView.theme(..., {dark:true})`, `HighlightStyle.define(...)`, and their combined syntax-highlighting extension. Both previews provide Markdown, JavaScript and Python editing plus an unrelated editor as an isolation control. Text is local and sample code is never executed.
+
+CodeMirror 5 maps its mode classes for builtins, secondary variables and strings, and Markdown formatting. CodeMirror 6 uses Lezer tags for regexp, escapes, punctuation, and standard variables. All CodeMirror 6 search matches have an accent underline. The current match adds an outline. Each editor’s `tokens.json` identifies the native syntax vocabulary used by its export. [CodeMirror 5](https://codemirror.net/5/doc/manual.html) · [CodeMirror 6 styling API](https://codemirror.net/examples/styling/)
 
 ## Generate and review locally
 

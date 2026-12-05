@@ -13,26 +13,61 @@ VARIABLE_TOKENS = {
     "secondaryColor": "elevated", "secondaryTextColor": "foreground",
     "secondaryBorderColor": "secondary", "tertiaryColor": "background",
     "tertiaryTextColor": "foreground", "tertiaryBorderColor": "border",
-    "textColor": "foreground", "lineColor": "muted", "mainBkg": "panel",
-    "nodeBorder": "primary", "nodeTextColor": "foreground",
-    "clusterBkg": "background", "clusterBorder": "border",
-    "titleColor": "foreground", "edgeLabelBackground": "background",
-    "actorBkg": "panel", "actorBorder": "primary",
-    "actorTextColor": "foreground", "actorLineColor": "muted",
-    "signalColor": "muted", "signalTextColor": "foreground",
-    "labelBoxBkgColor": "panel", "labelBoxBorderColor": "border",
-    "labelTextColor": "foreground", "loopTextColor": "foreground",
+    "lineColor": "muted", "edgeLabelBackground": "background",
+    "actorLineColor": "muted", "signalColor": "muted",
+    "labelBoxBorderColor": "border",
     "noteBkgColor": "elevated", "noteBorderColor": "secondary",
-    "noteTextColor": "foreground", "activationBkgColor": "elevated",
+    "noteTextColor": "foreground",
     "activationBorderColor": "secondary", "sequenceNumberColor": "background",
     "labelColor": "foreground", "altBackground": "elevated",
-    "classText": "foreground", "errorBkgColor": "panel",
-    "errorTextColor": "foreground",
+    "errorBkgColor": "panel",
 }
+
+DELEGATED_VARIABLES = {
+    "textColor": "primaryTextColor", "mainBkg": "primaryColor",
+    "nodeBorder": "primaryBorderColor", "nodeTextColor": "primaryTextColor",
+    "clusterBkg": "tertiaryColor", "clusterBorder": "tertiaryBorderColor",
+    "titleColor": "tertiaryTextColor", "actorBkg": "mainBkg",
+    "actorBorder": "primaryBorderColor", "actorTextColor": "primaryTextColor",
+    "signalTextColor": "textColor", "labelBoxBkgColor": "actorBkg",
+    "labelTextColor": "actorTextColor", "loopTextColor": "actorTextColor",
+    "activationBkgColor": "secondaryColor", "classText": "textColor",
+    "errorTextColor": "tertiaryTextColor", "transitionColor": "lineColor",
+    "transitionLabelColor": "textColor",
+}
+
+# Color pairs are distinct from Mermaid settings such as darkMode, fonts and sizing.
+CONTRAST_PAIRS = (
+    ("primaryTextColor", "primaryColor", 4.5), ("secondaryTextColor", "secondaryColor", 4.5),
+    ("tertiaryTextColor", "tertiaryColor", 4.5), ("noteTextColor", "noteBkgColor", 4.5),
+    ("actorTextColor", "actorBkg", 4.5), ("signalTextColor", "background", 4.5),
+    ("sequenceNumberColor", "signalColor", 4.5), ("primaryBorderColor", "primaryColor", 3),
+    ("secondaryBorderColor", "secondaryColor", 3), ("tertiaryBorderColor", "tertiaryColor", 3),
+    ("noteBorderColor", "noteBkgColor", 3), ("lineColor", "background", 3),
+)
+
+
+def binding_token(variable):
+    while variable in DELEGATED_VARIABLES:
+        variable = DELEGATED_VARIABLES[variable]
+    return VARIABLE_TOKENS[variable]
+
+
+def adapt_mermaid(tokens, add, check):
+    lightness = tokens["background"]["oklch"][0]
+    add("panel", "background", "diagram node and participant fill", lightness=max(.18, min(.35, lightness + .04)), chroma=.7)
+    add("elevated", "background", "note and secondary diagram fill", lightness=max(.24, min(.40, lightness + .08)), chroma=.7)
+    add("foreground", "foreground", "diagram labels", minimum=4.5)
+    add("muted", "muted", "connectors, lifelines and sequence-number badges", minimum=4.5)
+    add("primary", "primary", "primary outline", minimum=3)
+    add("secondary", "secondary", "note and secondary outline", minimum=3)
+    add("border", "muted", "group and label outline", minimum=3)
+    for fg, bg, minimum in CONTRAST_PAIRS:
+        check(binding_token(fg), binding_token(bg), minimum)
 
 FIXTURES = {
     "flowchart": 'flowchart LR\n    A[Input] --> B{Validate}\n    B -->|Valid| C[Export]\n    B -->|Invalid| D[Review]\n',
-    "sequence": 'sequenceDiagram\n    participant User\n    participant Pipeline\n    User->>Pipeline: Import palette\n    Note over Pipeline: Preserve canonical colors\n    Pipeline-->>User: Theme files\n',
+    "sequence": 'sequenceDiagram\n    autonumber\n    participant User\n    participant Pipeline\n    User->>Pipeline: Import palette\n    Note over Pipeline: Preserve canonical colors\n    Pipeline-->>User: Theme files\n',
     "class": 'classDiagram\n    class Palette {\n        +colors\n    }\n    class Theme {\n        +tokens\n    }\n    Palette --> Theme : adapts\n',
     "state": 'stateDiagram-v2\n    [*] --> Draft\n    Draft --> Validated : check\n    Validated --> Exported : export\n    Exported --> [*]\n',
     "er": 'erDiagram\n    PALETTE ||--o{ TOKEN : supplies\n    PALETTE {\n        string identity\n    }\n    TOKEN {\n        string source\n    }\n',
@@ -94,5 +129,7 @@ def export_mermaid(result, directory, name):
                '<h1>' + html.escape(name) + ' / Mermaid source review</h1><p>' + html.escape(CAVEATS) + '</p><p><a download href="' + config_file + '">Download Mermaid JSON config</a></p>' + ''.join(sections) + '</html>')
     (directory / artifact("examples.html")).write_text(preview, encoding="utf-8")
     result["mermaid"] = {"config": config_file, "theme": "base", "variable_tokens": dict(VARIABLE_TOKENS),
+                         "delegated_variables": dict(DELEGATED_VARIABLES),
+                         "contrast_pairs": CONTRAST_PAIRS,
                          "families": list(FIXTURES), "rendering": "not performed during generation",
                          "native_visual_acceptance": "pending", "caveats": CAVEATS}

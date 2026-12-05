@@ -13,7 +13,7 @@ from pathlib import Path
 from apt_theme.cli import main
 from apt_theme.colors import contrast, from_rgb
 from apt_theme.extraction import palette_toml, load_palette
-from apt_theme.mermaid import FIXTURES, VARIABLE_TOKENS, configuration, frontmatter
+from apt_theme.mermaid import DELEGATED_VARIABLES, FIXTURES, VARIABLE_TOKENS, binding_token, configuration, frontmatter
 from apt_theme.output_names import artifact_file
 from apt_theme.semantics import assign
 from apt_theme.targets import DEFAULTS, adapt, export
@@ -37,17 +37,19 @@ class MermaidTests(unittest.TestCase):
         self.assertEqual(variables["fontSize"], "16px")
         for key in VARIABLE_TOKENS:
             self.assertRegex(variables[key], r"^#[0-9A-Fa-f]{6}$")
+        self.assertTrue(set(variables).isdisjoint(DELEGATED_VARIABLES))
+        self.assertEqual(set(result['tokens']), set(VARIABLE_TOKENS.values()))
         for foreground, background in (("primaryTextColor", "primaryColor"), ("secondaryTextColor", "secondaryColor"),
                                        ("tertiaryTextColor", "tertiaryColor"), ("noteTextColor", "noteBkgColor"),
                                        ("actorTextColor", "actorBkg"), ("textColor", "background")):
-            self.assertGreaterEqual(contrast(result["tokens"][VARIABLE_TOKENS[foreground]],
-                                             result["tokens"][VARIABLE_TOKENS[background]]), 4.5)
+            self.assertGreaterEqual(contrast(result["tokens"][binding_token(foreground)],
+                                             result["tokens"][binding_token(background)]), 4.5)
         self.assertEqual(result["contrast_failures"], 0)
         for token in result["tokens"].values():
             source = self.colors[token["origin"]["source"]]
             self.assertAlmostEqual(token["origin"]["requested_oklch"][2], source["oklch"][2])
         with self.assertRaisesRegex(ValueError, "mandatory"):
-            adapt(self.colors, self.roles, "mermaid", 21)
+            adapt(self.colors, self.roles, "mermaid", len(set(VARIABLE_TOKENS.values())) - 1)
         self.assertEqual(before, self.colors)
 
     def test_fragments_examples_inventories_and_determinism(self):

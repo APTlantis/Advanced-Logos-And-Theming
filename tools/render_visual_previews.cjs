@@ -58,20 +58,21 @@ const hash = file => crypto.createHash('sha256').update(fs.readFileSync(file)).d
         }
         if (target==='syntax_highlighting') {
           await page.waitForFunction(() => document.querySelector('code .token'));
-          const grammar = await page.evaluate(() => {
+          const legacyClasses = {comment:'comment',keyword:'keyword',string:'string',number:'number',
+            function:'function','class-name':'type',property:'constant',tag:'constant',selector:'type',operator:'operator'};
+          const grammar = await page.evaluate(representatives => {
             const code = document.querySelector('code');
             const language=code.className.replace('language-','');
-            const representatives={comment:'comment',keyword:'keyword',string:'string',number:'number',
-              function:'function','class-name':'type',property:'constant',tag:'constant',selector:'type',operator:'operator'};
             const colors=[];
             for (const [cls,role] of Object.entries(representatives)) {
-              const node=[...code.querySelectorAll('.token.'+cls)].find(n=>n.children.length===0);
+              const node=[...code.querySelectorAll('.token.'+cls)].find(n=>n.children.length===0 &&
+                Object.keys(representatives).findLast(key=>n.classList.contains(key))===cls);
               if (node) colors.push({class:cls,role,color:getComputedStyle(node).color});
             }
             return {language,registered:!!Prism.languages[language],tokens:code.querySelectorAll('.token').length,
               source:code.textContent,source_file:code.dataset.source,colors,
               sample_executed:window.sampleExecuted===true, scripts:[...document.scripts].map(s=>s.getAttribute('src'))};
-          });
+          }, tokens.syntax_highlighting?.classes ?? legacyClasses);
           const raw=fs.readFileSync(path.join(directory,grammar.source_file),'utf8');
           assert.equal(grammar.source,raw.replace(/\r\n/g,'\n'),example+' source preserved');
           assert(grammar.registered && grammar.tokens>0 && !grammar.sample_executed);

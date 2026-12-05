@@ -15,7 +15,7 @@ The original `aptlantis-clogure-template.pptx` is preserved byte-for-byte under 
 
 The native Open XML package preserves slide text, geometry, master/layout relationships, placeholders, notes, typography, tables, four charts and embedded XLSX workbooks. Placeholder copy and sample data remain illustrative. Picture placeholders remain empty until the operator adds pictures. The title placeholder is retained for reuse rather than filled with the theme name.
 
-The exporter replaces the twelve theme color definitions with the existing generated token values, maps explicit black shadow colors to `dk1` and the pale chart border to `lt1`, and preserves alpha/effect transforms. Existing scheme references remain native bindings. The dark background/text color map stays intact. Canonical palette values and IDs do not change; no new hue families are introduced. Theme slot aliases are intentional.
+The exporter replaces the twelve theme color definitions, maps explicit black shadow colors to `dk1` and the pale chart border to `lt1`, and preserves alpha/effect transforms. The master’s dark background/text color map stays intact. Accent 1 and 2 use the primary and secondary sources. Accents 3–6 use readable colors selected for separation from the existing accents, and `hlink` and `folHlink` are individually mapped to readable link colors that reuse the primary and secondary sources. Canonical palette values and IDs are preserved. [Exact field map](OUTPUT-REFERENCE.md#powerpoint-and-office-colors)
 
 POTX differs from PPTX only in the main presentation content type. Both preserve all supplied example slides so users can choose or duplicate examples as well as create slides from the custom layouts. The compatibility `-sample.pptx` filename remains stable. ZIP entry order and timestamps are fixed for deterministic regeneration. The original reference is never rewritten.
 
@@ -34,6 +34,8 @@ A fresh local review can be generated without overwriting earlier runs:
 That palette is a local ignored file; on a fresh clone use your own palette/image or restore the preserved assets. All normal output collision safeguards and atomic run replacement remain in force.
 
 ## Acceptance and recovery
+
+The [December 4 pilots](VALIDATION.md#fixed-native-semantic-mappings--2026-12-04) verify the standalone and embedded scheme values and record read-only opens of the revised decks and template packages. A separate two-slide review fixture loads each scheme, displays all six accents and both link colors, and contains an internal hyperlink. To build a fixture from another exported scheme, run `python tools/native_mapping_fixture.py SCHEME_XML REVIEW_PPTX` with `python-pptx` 1.0.2 available. This review utility is independent of the pipeline runtime.
 
 `migration/powerpoint-template-acceptance.json` records the 2026-10-09 checks. Structural preservation, deterministic generation, package inclusion, native opening/rendering and manual editing are separate gates. Native PowerPoint opening uses read-only mode with repair disabled. Import/render success does not establish manual chart editing, adding slides through every layout, or save/reopen acceptance. Those remain operator checks. The existing contrast checks cover declared generated token pairs, not every possible combination a user can compose within a layout.
 

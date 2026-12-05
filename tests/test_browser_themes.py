@@ -51,6 +51,12 @@ class BrowserThemeTests(unittest.TestCase):
                     self.assertNotIn(':root',css)
                     self.assertNotIn('#write',css)
                     self.assertIn('.markdown-body .token.keyword',css)
+                    self.assertEqual(result['markdown']['syntax_classes']['tag'], 'tag')
+                    self.assertEqual(result['markdown']['syntax_classes']['attr-name'], 'attribute')
+                    titles = [row for row in result['component_bindings']['bindings']
+                              if row['selector'] == '.markdown-body .markdown-alert-title' and row['property'] == 'color']
+                    self.assertEqual([row['candidate_tokens'] for row in titles],
+                                     [['error', 'info', 'secondary', 'success', 'warning']])
                     self.assertNotIn('text-align:',css)
                     coverage=json.loads((dest / result["artifact_paths"]["coverage.json"]).read_text())
                     self.assertIn('footnotes',coverage['conditional'])

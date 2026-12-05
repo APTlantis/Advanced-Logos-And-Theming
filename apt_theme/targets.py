@@ -20,8 +20,22 @@ def slug(name):
 def adapt(colors, roles, target, budget):
     tokens, checks = {}, []
     background = colors[roles["background"]]
-    def add(name, role, purpose, lightness=None, chroma=1, minimum=None, bg="background"):
-        source = colors[roles[role]]
+    def record(name, source_id, purpose, color):
+        source = colors[source_id]
+        color["origin"] = {"source": source_id, "purpose": purpose,
+                           "requested_oklch": color.get("requested_oklch", source["oklch"]),
+                           "gamut_mapped": color.get("gamut_mapped", False),
+                           "derived": color["hex"] != source["hex"]}
+        tokens[name] = color
+
+    def check(foreground, bg, minimum):
+        ratio = contrast(tokens[foreground], tokens.get(bg, background))
+        checks.append({"foreground": foreground, "background": bg, "ratio": ratio,
+                       "required": minimum, "pass": ratio + 1e-9 >= minimum})
+
+    def add(name, role, purpose, lightness=None, chroma=1, minimum=None, bg="background", *, source_id=None):
+        source_id = source_id if source_id is not None else roles[role]
+        source = colors[source_id]
         c = dict(source) if lightness is None and chroma == 1 else derive(source, lightness, chroma)
         delta = 0.0
         if minimum:
@@ -29,24 +43,21 @@ def adapt(colors, roles, target, budget):
             if target not in ("windows_terminal", "alacritty") and bg == "background":
                 surfaces = [tokens[k] for k in ("background", "panel", "elevated") if k in tokens]
                 check_bg = max(surfaces or [background], key=lambda item: item["oklch"][0])
-            if minimum >= 4.5 and "elevated" in tokens:
+            if minimum >= 4.5 and ("elevated" in tokens or (target == "powerpoint" and "panel" in tokens)):
                 delta = TEXT_LIGHTNESS_DELTA
             c = readable(c, check_bg, minimum, min_lightness_delta=delta)
         if name.endswith("_hover") and c["oklch"][0] > HOVER_LIGHTNESS_THRESHOLD:
             c = derive(source, c["oklch"][0], chroma * HOVER_CHROMA_SCALE)
             if minimum:
                 c = readable(c, check_bg, minimum, min_lightness_delta=delta)
-        c["origin"] = {"source": roles[role], "purpose": purpose,
-                       "requested_oklch": c.get("requested_oklch", source["oklch"]),
-                       "gamut_mapped": c.get("gamut_mapped", False),
-                       "derived": c["hex"] != source["hex"]}
-        tokens[name] = c
+        record(name, source_id, purpose, c)
         if minimum:
-            ratio = contrast(c, tokens.get(bg, background))
-            checks.append({"foreground": name, "background": bg, "ratio": ratio,
-                           "required": minimum, "pass": ratio + 1e-9 >= minimum})
-    add("background", "background", "app background")
-    add("foreground", "foreground", "body text", minimum=4.5)
+            check(name, bg, minimum)
+
+    add("background", "background", "slide canvas" if target == "powerpoint" else "app background")
+    if target not in ("powerpoint", "mermaid"):
+        add("foreground", "foreground", "body text", minimum=4.5)
+    native = {}
     if target in ("windows_terminal", "alacritty"):
         add("cursor", "cursor", "cursor", minimum=3)
         add("selection", "selection", "selection background", lightness=.30, chroma=.55)
@@ -57,7 +68,18 @@ def adapt(colors, roles, target, budget):
             add(role, role, "ANSI text", minimum=4.5)
             add("bright" + role.title(), role, "bright ANSI text",
                 lightness=max(tokens[role]["oklch"][0], min(.99, tokens[role]["oklch"][0] + .08)), minimum=4.5)
+        if target == "windows_terminal":
+            from .windows_terminal import refine
+            native = refine(colors, tokens, checks, record)
         mandatory = 20
+    elif target == "powerpoint":
+        from .powerpoint import map_colors
+        native = map_colors(colors, tokens, add, check, TEXT_LIGHTNESS_DELTA)
+        mandatory = len(tokens)
+    elif target == "mermaid":
+        from .mermaid import adapt_mermaid
+        adapt_mermaid(tokens, add, check)
+        mandatory = len(tokens)
     else:
         add("panel", "background", "panel background", lightness=max(.18, min(.35, background["oklch"][0] + .04)), chroma=.7)
         add("elevated", "background", "elevated background", lightness=max(.24, min(.40, background["oklch"][0] + .08)), chroma=.7)
@@ -76,7 +98,7 @@ def adapt(colors, roles, target, budget):
         mandatory = len(tokens)
         if target in ("markdown", "codemirror5", "codemirror6"):
             from .browser_themes import extend
-            extend(tokens, checks, add)
+            extend(tokens, checks, add, target)
             mandatory = len(tokens)
         if target == "kmindz":
             from .kmindz import extend
@@ -136,7 +158,7 @@ def adapt(colors, roles, target, budget):
             "unique_count": len(aliases), "tokens": tokens, "checks": checks,
             "omitted_canonical": [key for key in colors if key not in used],
             "aliases": [v for v in aliases.values() if len(v) > 1],
-            "contrast_failures": sum(not c["pass"] for c in checks)}
+            "contrast_failures": sum(not c["pass"] for c in checks), **native}
     if target == "siyuan":
         from .siyuan import validate
         validate(result)

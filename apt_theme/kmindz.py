@@ -12,6 +12,17 @@ TEMPLATE = 'templates/kmindz-slate-v1.json'
 CONTRACT = 'templates/kmindz-contract.json'
 RAINBOW = ('primary', 'secondary', 'keyword', 'string', 'number', 'type',
            'function', 'operator', 'constant', 'success', 'info', 'warning')
+BASE_PAINT = {'bg':'background','panel':'panel','text':'foreground','muted':'muted','border':'border',
+              'nodeFill':'panel','nodeFillSelected':'selection','nodeStroke':'border',
+              'nodeStrokeSelected':'primary','edgeStroke':'edge_primary','relationStroke':'edge_secondary',
+              'relationStrokeSelected':'primary','summaryStroke':'border'}
+NODE_PAINT = (
+    {'nodeFill':'root_fill','nodeFillSelected':'root_fill_selected','nodeStroke':'primary','text':'root_text'},
+    {'nodeFill':'depth1_fill','nodeStroke':'border','text':'depth1_text'},
+    {'nodeFill':'depth2_fill','nodeStroke':'border','text':'depth2_text'},
+    {'nodeFill':'panel','nodeStroke':'border','text':'depth3_text'},
+)
+EDGE_PAINT = {1: 'edge_primary', 2: 'edge_secondary', 3: 'border'}
 
 def extend(tokens, checks, add):
     add('root_fill', 'primary', 'root node fill', lightness=.24, chroma=.65)
@@ -51,22 +62,24 @@ def package(result, name):
     out=json.loads(template_bytes)
     variant=copy.deepcopy(out['theme']['variants']['dark'])
     h=lambda key:result['tokens'][key]['hex']
-    mapping={'bg':'background','panel':'panel','text':'foreground','muted':'muted','border':'border',
-             'nodeFill':'panel','nodeFillSelected':'selection','nodeStroke':'border',
-             'nodeStrokeSelected':'primary','edgeStroke':'edge_primary','relationStroke':'edge_secondary',
-             'relationStrokeSelected':'primary','summaryStroke':'border'}
-    variant['tokens']['paint']={key:h(token) for key,token in mapping.items()}
+    relative_slots = {'/background/color': 'background'}
+    relative_slots.update({f'/rainbow/palette/{i}': token for i, token in enumerate(RAINBOW)})
+
+    def paint(mapping, parent):
+        relative_slots.update({f'{parent}/{key}': token for key, token in mapping.items()})
+        return {key: h(token) for key, token in mapping.items()}
+
+    variant['tokens']['paint'] = paint(BASE_PAINT, '/tokens/paint')
     variant['background']['color']=h('background')
     variant['rainbow']['palette']=[h(key) for key in RAINBOW]
-    root,one,two,deep=variant['rules']['nodeRules']
-    root['apply']['paint']={'nodeFill':h('root_fill'),'nodeFillSelected':h('root_fill_selected'),
-                          'nodeStroke':h('primary'),'text':h('root_text')}
-    one['apply']['paint']={'nodeFill':h('depth1_fill'),'nodeStroke':h('border'),'text':h('depth1_text')}
-    one['apply']['incomingEdge']['strokeColor']=h('edge_primary')
-    two['apply']['paint']={'nodeFill':h('depth2_fill'),'nodeStroke':h('border'),'text':h('depth2_text')}
-    two['apply']['incomingEdge']['strokeColor']=h('edge_secondary')
-    deep['apply']['paint']={'nodeFill':h('panel'),'nodeStroke':h('border'),'text':h('depth3_text')}
-    deep['apply']['incomingEdge']['strokeColor']=h('border')
+    for i, (rule, mapping) in enumerate(zip(variant['rules']['nodeRules'], NODE_PAINT, strict=True)):
+        apply = rule['apply']
+        parent = f'/rules/nodeRules/{i}/apply'
+        apply['paint'] = paint(mapping, f'{parent}/paint')
+        if i in EDGE_PAINT:
+            token = EDGE_PAINT[i]
+            apply['incomingEdge']['strokeColor'] = h(token)
+            relative_slots[f'{parent}/incomingEdge/strokeColor'] = token
     from .targets import slug
     identity=(result.get('theme_identity', {}).get('prefix', '')+'-'+result.get('theme_identity', {}).get('slug', '') if 'theme_identity' in result else slug(name))+'-canonical32'; display=name+' Â· Canonical 32'
     description=f'{name}: image-derived dark mind-map theme from the canonical 32-color palette.'
@@ -78,10 +91,8 @@ def package(result, name):
     svg=preview_svg(variant)
     out['preview']={'thumbnail':{'source':'theme-preview-svg-v1','dataUrl':'data:image/svg+xml;charset=utf-8,'+quote(svg,safe=''),
                                  'width':244,'height':96,'generatedAt':0}}
-    slots={'tokens.paint.'+key:token for key,token in mapping.items()}
-    slots.update({'root.nodeFill':'root_fill','root.nodeFillSelected':'root_fill_selected','root.text':'root_text',
-                  'depth1.nodeFill':'depth1_fill','depth1.text':'depth1_text',
-                  'depth2.nodeFill':'depth2_fill','depth2.text':'depth2_text','depth3.text':'depth3_text'})
+    slots = {f'/theme/variants/{appearance}{field}': token
+             for appearance in out['theme']['variants'] for field, token in relative_slots.items()}
     return out,svg,slots,hashlib.sha256(template_bytes).hexdigest()
 
 
@@ -98,4 +109,9 @@ def export_kmindz(result,directory,name):
         'template_sha256':template_hash,'variant':'dark','timestamps':'0 = unspecified reproducible export timestamp',
         'native_import_acceptance':'pending','preview':'Authored color preview, not a native Kmindz render'},indent=2)+'\n',encoding='utf-8')
     result['native_slots']=slots
-    result['kmindz']={'package':artifact('KMINDS.json'),'preview':artifact('preview.svg'),'template_sha256':template_hash,'variant':'dark','light_slot':'dark compatibility mirror'}
+    result['kmindz']={'package':artifact('KMINDS.json'),'preview':artifact('preview.svg'),'template_sha256':template_hash,
+                     'variant':'dark','light_slot':'dark compatibility mirror',
+                     'base_paint_without_depth_override': {'depth1-3+ selected fill': 'nodeFillSelected',
+                                                           'selected node stroke': 'nodeStrokeSelected',
+                                                           'root incoming edge stroke': 'edgeStroke'},
+                     'rainbow_enabled': out['theme']['variants']['dark']['rainbow']['enabled']}

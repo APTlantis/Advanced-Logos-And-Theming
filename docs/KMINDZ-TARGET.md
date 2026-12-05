@@ -20,6 +20,8 @@ Other version-prefixed artifacts include the authored `preview.svg`, `format-pro
 
 The 22-token base has ten consumed hierarchy extensions. All paint fields, depth overrides, twelve rainbow entries, background, and authored preview use mapped target colors. Root and lower-depth text is checked against both normal and selected fills at 4.5:1; hierarchy edges are checked at 3:1. Budgets below 32 fail rather than dropping required mappings. No sample colors or new hue families are inserted into generated output.
 
+`tokens.json.native_slots` records the exact JSON Pointer to each color in both variants, including rainbow entries, incoming edge overrides, and per-depth paint. Each variant has its own full set of paths because the 0.46.0 validator requires both. The supplied template defaults rainbow mode to disabled and the stored rainbow assignments are available when the host enables it. `tokens.json.kmindz` identifies the base paint available where a depth rule has no override. These records describe the package. Native rendering and precedence still require host review.
+
 Tests cover both required slots, mirrored styling, dark default, provenance, native extension, identity, palette preservation, deterministic serialization, geometry, selected contrast, and manifest discovery. The offline checker executes the exact color/route/theme validator functions from the identified installed host and checks the three pilot packages. Python generation remains independent of Node and network access; Node is optional QA tooling only.
 
 ## Review and acceptance limits

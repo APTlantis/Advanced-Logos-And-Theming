@@ -42,9 +42,8 @@ def export(result, directory, name, canonical, source_hash, identity=None, theme
         from .website import export_website
         export_website(result, directory, name)
     elif target == "windows_terminal":
-        scheme = {"name": name, "background": h("background"), "foreground": h("foreground"),
-                  "cursorColor": h("cursor"), "selectionBackground": h("selection")}
-        scheme.update({key: h(key) for role in ANSI for key in (role, "bright" + role.title())})
+        from .windows_terminal import SLOTS
+        scheme = {"name": name, **{field: h(token) for field, token in SLOTS.items()}}
         (directory / artifact('windows-terminal.json')).write_text(json.dumps(scheme, indent=2) + "\n", encoding="utf-8")
     elif target == "alacritty":
         groups = {"primary": {"background": "background", "foreground": "foreground"},
@@ -65,21 +64,17 @@ def export(result, directory, name, canonical, source_hash, identity=None, theme
         from .visual_targets import export_visual
         export_visual(result, directory, name)
     elif target == "powerpoint":
-        ns = "http://schemas.openxmlformats.org/drawingml/2006/main"
+        from .powerpoint import A, sample_deck
+        ns = A
         ET.register_namespace("a", ns)
         root = ET.Element(f"{{{ns}}}clrScheme", name=name)
-        slots = {"dk1": "background", "lt1": "foreground", "dk2": "panel", "lt2": "muted",
-                 "accent1": "primary", "accent2": "secondary", "accent3": "keyword",
-                 "accent4": "string", "accent5": "number", "accent6": "type",
-                 "hlink": "primary", "folHlink": "secondary"}
-        for slot, token in slots.items():
+        for slot, token in result['native_slots'].items():
             child = ET.SubElement(root, f"{{{ns}}}{slot}")
             ET.SubElement(child, f"{{{ns}}}srgbClr", val=h(token)[1:])
         ET.ElementTree(root).write(directory / artifact(slug(name) + ".xml"), encoding="utf-8", xml_declaration=True)
-        result["native_slots"] = slots
-        from .powerpoint import sample_deck
         sample_deck(result, directory, name, slug(name))
     else:
+        from .component_bindings import css_bindings
         polished = True
         if target == "siyuan":
             from .siyuan import uses_desktop_polish
@@ -88,11 +83,13 @@ def export(result, directory, name, canonical, source_hash, identity=None, theme
         filename = artifact('theme.css') if target == "siyuan" else artifact(slug(name) + ".css")
         (directory / filename).write_text(css, encoding="utf-8")
         if target == "typora":
-            from .typora import export_examples
+            from .typora import HOST_COLOR_PROPERTIES, export_examples
+            result['component_bindings'] = css_bindings({filename: css}, tokens, host_properties=HOST_COLOR_PROPERTIES)
             export_examples(result, directory, name, filename)
         if target == "siyuan":
             from .siyuan import mapping, specimen
             result['siyuan'] = mapping(tokens, polished=polished)
+            result['component_bindings'] = css_bindings({filename: css}, tokens, host_prefixes=('--b3-',))
             (directory / artifact('examples.html')).write_text(specimen(css, name, polished=polished), encoding='utf-8')
             result['examples'] = {'html': artifact('examples.html')}
             from .report import swatch
@@ -119,6 +116,10 @@ def export(result, directory, name, canonical, source_hash, identity=None, theme
     result["artifact_paths"] = dict(artifact.paths)
     result.pop("_artifact_names")
     (directory / artifact('tokens.json')).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    (directory / artifact('validation.json')).write_text(json.dumps({"checks": result["checks"],
-        "contrast_failures": result["contrast_failures"], "native_visual_acceptance": "pending"}, indent=2) + "\n", encoding="utf-8")
+    validation = {"checks": result["checks"], "contrast_failures": result["contrast_failures"],
+                  "native_visual_acceptance": "pending"}
+    for key in ('semantic_findings', 'diagnostic_contrast'):
+        if key in result:
+            validation[key] = result[key]
+    (directory / artifact('validation.json')).write_text(json.dumps(validation, indent=2) + "\n", encoding="utf-8")
     artifact.finish(directory, result, name)

@@ -52,12 +52,24 @@ class SVGQualityTests(unittest.TestCase):
     def test_paints_remain_exported_tokens_at_minimum_budget(self):
         with tempfile.TemporaryDirectory() as temp:
             directory = Path(temp)
-            examples = diagrams(self.tokens, directory)
+            inventory = {}
+            examples = diagrams(self.tokens, directory, bindings=inventory)
             for filename in examples:
                 root = ET.parse(directory / filename).getroot()
                 paints = {node.get(key) for node in root.iter() for key in ("fill","stroke","stop-color")
                           if node.get(key,"").startswith('#')}
                 self.assertLessEqual(paints, {color['hex'] for color in self.tokens.values()})
+                resolved = [binding for binding in inventory[filename] if 'token' in binding]
+                self.assertEqual(len(resolved), sum(node.get(key, '').startswith('#') for node in root.iter()
+                                                    for key in ('fill', 'stroke', 'stop-color')))
+                for binding in resolved:
+                    element = root
+                    for index in binding['element_path']:
+                        element = element[index]
+                    self.assertEqual(element.get(binding['property']), self.tokens[binding['token']]['hex'])
+            compass = inventory['wayfinding-map.svg']
+            self.assertTrue(any(row.get('local_reference') == 'arrow-primary' for row in compass))
+            self.assertTrue(any(row.get('group') == 'arrow-primary' and row.get('token') == 'primary' for row in compass))
             css = (directory / "examples.css").read_text()
             self.assertFalse(set(re.findall(r"var\((--[\w-]+)\)",css)) - set(re.findall(r"(--[\w-]+)\s*:",css)))
 

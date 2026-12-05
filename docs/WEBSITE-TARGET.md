@@ -31,6 +31,8 @@ Choose a fresh destination. The usual overwrite and non-pipeline-directory guard
 
 Load `theme.css`; use `class="apt-site"` on the body or a containing element. Opt in with `apt-nav`, `apt-hero`, `apt-card`, `apt-input`, `apt-dialog`, `apt-table`, `apt-footer`, `apt-button apt-primary` / `apt-secondary`, and `apt-message apt-success` / `apt-warning` / `apt-error` / `apt-info`. Inputs are styled inside the namespace. `apt-muted`, `apt-text-<status>` and `apt-code-<role>` provide text treatments. The specimen HTML defines exact markup. Preview-only `data-state` attributes pin button states for comparison; ordinary controls use hover/active/disabled selectors. Demo forms prevent submission and save nothing. Dialogs use native `showModal()` and support Escape.
 
+The pinned states stay fixed under hover and press. A genuinely disabled button uses disabled styling even when a preview attribute names another state. `tokens.json.component_bindings` records each selector, property, and candidate token, including focus, button states, and the dialog backdrop. [Browser evidence](VALIDATION.md#component-semantic-mappings--2026-12-05)
+
 The default budget is **112 named tokens**; the current contract needs **89**: 22 shared roles, 28 surface roles, 24 action-state roles, 12 status-message roles and three link/focus roles. Every token has a CSS consumer. Budgets below 89 fail rather than dropping required states; larger budgets add no filler. Unique RGB counts are separate and depend on the source palette.
 
 ## Suitability and evidence limits

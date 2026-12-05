@@ -5,6 +5,9 @@ authored together, and the HTML is a simulation, not Typora's live renderer.
 """
 import html
 
+HOST_COLOR_PROPERTIES = ('--bg-color', '--text-color', '--side-bar-bg-color', '--control-text-color',
+                         '--md-char-color', '--meta-content-color')
+
 
 def theme_css(tokens):
     css = """:root {
@@ -51,6 +54,14 @@ html, body { background:var(--apt-background); color:var(--apt-foreground); }
  padding:1em; border-radius:.3em; overflow-x:auto; }
 #write pre code { padding:0; border-radius:0; }
 #write .CodeMirror { background:var(--apt-panel); color:var(--apt-foreground); }
+#typora-source .cm-s-typora-default.CodeMirror,
+#typora-source :is(.CodeMirror-scroll, .CodeMirror-sizer) { background:var(--apt-background); color:var(--apt-foreground); }
+#typora-source .CodeMirror-gutters { background:var(--apt-panel); border-color:var(--apt-border); }
+#typora-source .CodeMirror-linenumber { color:var(--apt-muted); }
+#typora-source .CodeMirror-cursor { border-left-color:var(--apt-primary); }
+#typora-source .CodeMirror-selected,
+#typora-source .CodeMirror-focused .CodeMirror-selected { background:var(--apt-selection); }
+#typora-source .CodeMirror-selectedtext { color:var(--apt-selection-text); }
 #write a { color:var(--apt-primary); text-decoration:underline; text-underline-offset:.15em; }
 #write a:focus-visible { outline:2px solid var(--apt-primary); outline-offset:2px; }
 #write strong { font-weight:700; } #write em { font-style:italic; }
@@ -66,7 +77,7 @@ html, body { background:var(--apt-background); color:var(--apt-foreground); }
                'comment': 'comment', 'def': 'function', 'operator': 'operator',
                'variable-2': 'type', 'atom': 'constant'}
     for cls, role in mapping.items():
-        css += f"#write .cm-s-inner .cm-{cls} {{ color:var(--apt-{role}); }}\n"
+        css += f"#write .cm-s-inner .cm-{cls}, #typora-source .cm-s-typora-default .cm-{cls} {{ color:var(--apt-{role}); }}\n"
     for role in ('keyword', 'string', 'number', 'function', 'type', 'operator', 'constant', 'comment'):
         css += f"#write .hljs-{role} {{ color:var(--apt-{role}); }}\n"
     for state, pseudo in (('hover', ':hover'), ('pressed', ':active')):
@@ -149,11 +160,18 @@ def export_examples(result, directory, name, css_filename):
     from .report import swatch
     markdown, markup = specimens(name, artifact)
     (directory / artifact('examples.md')).write_text(markdown, encoding='utf-8')
+    source_mode = ('<section aria-labelledby="source-mode-title" style="box-sizing:border-box;max-width:900px;margin:auto;padding:0 2rem 2rem">'
+                   '<h2 id="source-mode-title">Source mode specimen</h2>'
+                   '<div id="typora-source"><div class="CodeMirror cm-s-typora-default">'
+                   '<div class="CodeMirror-gutters"><span class="CodeMirror-linenumber">1</span></div>'
+                   '<pre class="CodeMirror-scroll"><span class="cm-comment"># Source heading</span>\n'
+                   '<span class="cm-keyword">return</span> <span class="cm-number">32</span></pre>'
+                   '</div></div></section>')
     document = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width,initial-scale=1">'
                 f'<title>{html.escape(name)} — Typora browser simulation</title>'
                 f'<link rel="stylesheet" href="{html.escape(css_filename, quote=True)}">'
-                '</head><body><main id="write">' + markup + '</main></body></html>')
+                '</head><body><main id="write">' + markup + '</main>' + source_mode + '</body></html>')
     (directory / artifact('examples.html')).write_text(document, encoding='utf-8')
     swatch({k: result['tokens'][k] for k in ('background', 'panel', 'elevated', 'primary')},
            directory / artifact('example-image.png'), 'Local theme surfaces and accent')

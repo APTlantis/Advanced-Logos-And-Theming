@@ -165,6 +165,44 @@ class PipelineTests(unittest.TestCase):
                 self.assertEqual(token["origin"]["requested_oklch"][2], source["oklch"][2])
             self.assertEqual(colors, before)
 
+    def test_windows_terminal_resolves_ansi_collisions_and_bright_order(self):
+        from apt_theme.windows_terminal import ANSI_PAIRS, SLOTS
+
+        colors = copy.deepcopy(self.colors)
+        colors['color_32'] = from_rgb([254, 254, 254])
+        roles, _ = assign(colors, {'red': 'color_20', 'magenta': 'color_20'})
+        before = copy.deepcopy(colors)
+        terminal = adapt(colors, roles, 'windows_terminal', 20)
+        alacritty = adapt(colors, roles, 'alacritty', 20)
+        tokens = terminal['tokens']
+        self.assertEqual(terminal['native_slots'], SLOTS)
+        self.assertEqual(colors, before)
+        self.assertEqual(alacritty['tokens']['red']['hex'], alacritty['tokens']['magenta']['hex'])
+        for normal, bright in ANSI_PAIRS:
+            self.assertGreater(tokens[bright]['oklch'][0], tokens[normal]['oklch'][0])
+            self.assertEqual(tokens[normal]['origin']['source'], roles[normal])
+            self.assertEqual(tokens[bright]['origin']['source'], roles[normal])
+        self.assertNotEqual(tokens['red']['hex'], tokens['magenta']['hex'])
+        self.assertNotEqual(tokens['brightRed']['hex'], tokens['brightMagenta']['hex'])
+        for check in terminal['checks'] + terminal['diagnostic_contrast']:
+            self.assertAlmostEqual(check['ratio'], contrast(tokens[check['foreground']], tokens[check['background']]))
+
+    def test_powerpoint_uses_own_accents_and_addressable_links(self):
+        from apt_theme.powerpoint import SLOTS
+
+        roles, _ = assign(self.colors)
+        original = adapt(self.colors, roles, 'powerpoint', 24)
+        for role in ('keyword', 'string', 'number', 'type'):
+            roles[role] = roles['background']
+        self.assertEqual(original, adapt(self.colors, roles, 'powerpoint', 24))
+        tokens = original['tokens']
+        self.assertEqual(set(tokens), set(SLOTS.values()))
+        self.assertEqual(len({tokens[SLOTS[f'accent{i}']]['hex'] for i in range(1, 7)}), 6)
+        for link, accent in (('hyperlink', 'primary'), ('followed_hyperlink', 'secondary')):
+            self.assertEqual(tokens[link]['hex'], tokens[accent]['hex'])
+            for background in ('background', 'panel'):
+                self.assertGreaterEqual(contrast(tokens[link], tokens[background]), 4.5)
+
     def test_native_exports_and_canonical_immutability(self):
         before = copy.deepcopy(self.colors)
         roles, _ = assign(self.colors)
@@ -197,7 +235,9 @@ class PipelineTests(unittest.TestCase):
                     self.assertEqual(swatch.getpixel(((i % 4) * 300 + 20, 90 + (i // 4) * 100)), tuple(token["rgb"]))
             if target == "windows_terminal":
                 scheme = json.loads((destination / result["artifact_paths"]["windows-terminal.json"]).read_text())
-                self.assertEqual(len(scheme), 21)
+                from apt_theme.windows_terminal import SLOTS
+                self.assertEqual(scheme, {'name': 'Test Dark', **{field: result['tokens'][key]['hex']
+                                                                for field, key in SLOTS.items()}})
                 self.assertTrue(all(re.fullmatch(r"#[0-9A-F]{6}", v) for k, v in scheme.items() if k != "name"))
                 self.assertLess(hue_distance(result["tokens"]["yellow"]["oklch"][2], 85), 45)
                 self.assertLess(hue_distance(result["tokens"]["cyan"]["oklch"][2], 205), 45)
@@ -229,8 +269,9 @@ class PipelineTests(unittest.TestCase):
                 self.assertEqual(len(native["rules"]), 16)
                 self.assertTrue(all(re.fullmatch(r"#[0-9A-F]{6}", r["foreground"]) for r in native["rules"]))
             elif target == "powerpoint":
+                from apt_theme.powerpoint import A, SLOTS
                 root = ET.parse(next(destination.glob("*.xml"))).getroot()
-                self.assertEqual(len(root), 12)
+                self.assertEqual([slot.tag for slot in root], [f'{{{A}}}{key}' for key in SLOTS])
                 ns = {"a": "http://schemas.openxmlformats.org/drawingml/2006/main",
                       "c": "http://schemas.openxmlformats.org/drawingml/2006/chart"}
                 with zipfile.ZipFile(next(destination.glob("*.pptx"))) as deck:

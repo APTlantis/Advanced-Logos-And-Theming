@@ -43,6 +43,17 @@ class KmindzTests(unittest.TestCase):
         native=set(re.findall(r'#[0-9A-Fa-f]{6}',json.dumps(p['theme'])))
         adapted={c['hex'] for c in self.result['tokens'].values()}
         self.assertTrue(native <= adapted)
+        def paint_paths(value, path):
+            if isinstance(value, dict):
+                for key, item in value.items():
+                    yield from paint_paths(item, f'{path}/{key}')
+            elif isinstance(value, list):
+                for i, item in enumerate(value):
+                    yield from paint_paths(item, f'{path}/{i}')
+            elif isinstance(value, str) and re.fullmatch(r'#[0-9A-Fa-f]{6}', value):
+                yield path, value
+        self.assertEqual(dict(paint_paths(p['theme'], '/theme')),
+                         {path: self.result['tokens'][token]['hex'] for path, token in slots.items()})
         decoded=unquote(p['preview']['thumbnail']['dataUrl'].split(',',1)[1])
         self.assertEqual(decoded,svg)
         root=ET.fromstring(decoded)

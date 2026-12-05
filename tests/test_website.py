@@ -46,6 +46,9 @@ class WebsiteTests(unittest.TestCase):
             self.assertFalse(used - declared)
             self.assertEqual(len(declared), len(result['tokens']))
             self.assertFalse(declared - used, 'Every token must have an actual CSS consumer')
+            self.assertIn(':hover:not(:disabled):not([data-state])', css)
+            self.assertIn(':active:not(:disabled):not([data-state])', css)
+            self.assertFalse(result['component_bindings']['not_referenced_by_stylesheet'])
             for rule in css.split('}'):
                 if '{' in rule:
                     self.assertTrue(all(s.strip().startswith('.apt-site') for s in rule.split('{')[0].split(',')))

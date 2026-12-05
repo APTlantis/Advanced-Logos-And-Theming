@@ -82,6 +82,16 @@ def review(directory, name, colors, candidates, roles, notices, results, diagnos
                 for key in (role, "bright" + role.title()):
                     sample += f'<span style="color:{t[key]["hex"]}">{key}: build output, 0123456789</span><br>'
             sample += f'<span style="background:{t["selection"]["hex"]}">Selected terminal text</span>'
+        elif result['target'] == 'mermaid':
+            sample = table([{'themeVariable': field, 'token': token, 'hex': t[token]['hex']}
+                            for field, token in result['mermaid']['variable_tokens'].items()])
+        elif result['target'] == 'powerpoint':
+            sample = tiles({field: t[token] for field, token in result['native_slots'].items()})
+            sample += table([{'Office slot': field, 'purpose': t[token]['origin']['purpose'],
+                              'source': t[token]['origin']['source'], 'hex': t[token]['hex']}
+                             for field, token in result['native_slots'].items()])
+            sample += f'<p><a href="powerpoint/{html.escape(result["sample_deck"]["file"], quote=True)}">Open the editable {result["sample_deck"]["slides"]}-slide preview</a></p>'
+            sample += f'<p><a href="powerpoint/{html.escape(result["sample_deck"]["template_file"], quote=True)}">Open the reusable PowerPoint template ({result["sample_deck"]["layouts"]} layouts)</a></p>'
         else:
             sample = f'<h3 style="color:{t["primary"]["hex"]}">Aptlantis documentation</h3><p>Body text and a <a style="color:{t["primary"]["hex"]}" href="#">link</a>.</p>'
             sample += f'<pre style="background:{t["panel"]["hex"]};padding:16px">'
@@ -90,10 +100,11 @@ def review(directory, name, colors, candidates, roles, notices, results, diagnos
                 sample += f'<span style="color:{t[key]["hex"]}">{role}: const gold = "Aptlantis"; // 32 colors</span>\n'
             sample += "</pre>"
             sample += f'<span style="background:{t["selection"]["hex"]};color:{t["selection_text"]["hex"]}">Selected document text</span>'
-            if result["target"] == "powerpoint" and "native_slots" in result:
-                sample += table([{"Office slot": s, "token": token, "hex": t[token]["hex"]} for s, token in result["native_slots"].items()])
-                sample += f'<p><a href="powerpoint/{html.escape(result["sample_deck"]["file"], quote=True)}">Open the editable {result["sample_deck"]["slides"]}-slide preview</a>. Chart values are illustrative. Native PowerPoint acceptance remains pending.</p>'
-                sample += f'<p><a href="powerpoint/{html.escape(result["sample_deck"]["template_file"], quote=True)}">Open the reusable PowerPoint template ({result["sample_deck"]["layouts"]} layouts)</a></p>'
+        if 'diagnostic_contrast' in result:
+            sample += '<h3>ANSI foreground and background examples</h3>' + table([
+                {**check, 'ratio': round(check['ratio'], 3)} for check in result['diagnostic_contrast']])
+        if result.get('semantic_findings'):
+            sample += '<h3>Native role differentiation</h3><pre>' + html.escape(json.dumps(result['semantic_findings'], indent=2)) + '</pre>'
         pieces += [f'<div style="{style}">{sample}</div>', tiles(t),
                    "<details><summary>Contrast, provenance and omissions</summary>",
                    table([{**c, "ratio": round(c["ratio"], 3)} for c in result["checks"]]),
